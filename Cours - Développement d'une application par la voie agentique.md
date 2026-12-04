@@ -1996,6 +1996,7 @@ Les mots utilisés dans cette version, avec leur équivalent dans le métier, ce
 #informaticien
 
 - **opencode** : site officiel, documentation et installation. [https://opencode.ai](https://opencode.ai) (documentation : [https://opencode.ai/docs](https://opencode.ai/docs)).
+- **opencode-primer** : documentation complémentaire sur opencode, sous forme de guide : installation, agents, skills, plugins, MCP, OpenCode Zen et usage headless en intégration continue. Licence MIT. [https://github.com/wesammustafa/opencode-primer](https://github.com/wesammustafa/opencode-primer).
 - **opencode-litellm** : dépôt GitHub du plugin `opencode-plugin-litellm`, qui relie opencode à une passerelle LiteLLM et découvre automatiquement les modèles qu'elle sert. [https://github.com/yuseferi/opencode-litellm](https://github.com/yuseferi/opencode-litellm).
 - **ECC** : ensemble de skills, d'agents, de règles de mémoire et de sécurité destiné à optimiser les harnais d'agents (Claude Code, Codex, opencode, Cursor…). Licence MIT. [https://github.com/affaan-m/ECC](https://github.com/affaan-m/ECC).
 - **oh-my-opencode-slim** : plugin d'orchestration d'agents pour opencode. Un agent orchestrateur découpe le travail et le délègue, en tâches de fond, à une équipe d'agents spécialisés (exploration du code, documentation, revue d'architecture, implémentation), chacun sur le modèle de son choix. Licence MIT. [https://github.com/alvinunreal/oh-my-opencode-slim](https://github.com/alvinunreal/oh-my-opencode-slim).
@@ -2005,6 +2006,7 @@ Les mots utilisés dans cette version, avec leur équivalent dans le métier, ce
 #généraliste
 
 - **opencode** : le site de l'assistant utilisé dans ce cours, avec sa documentation et son installation. [https://opencode.ai](https://opencode.ai) (documentation : [https://opencode.ai/docs](https://opencode.ai/docs)).
+- **opencode-primer** : documentation complémentaire sur opencode, sous forme de guide pas à pas (en anglais). [https://github.com/wesammustafa/opencode-primer](https://github.com/wesammustafa/opencode-primer).
 - **opencode-litellm** : la page GitHub du module complémentaire (plugin) qui relie opencode à la passerelle des modèles de l'INSA et trouve tout seul la liste des modèles disponibles. [https://github.com/yuseferi/opencode-litellm](https://github.com/yuseferi/opencode-litellm).
 - **ECC** : une grande collection de fiches de savoir-faire (skills), d'assistants et de réglages prêts à l'emploi, pour améliorer le fonctionnement d'opencode et d'outils semblables. [https://github.com/affaan-m/ECC](https://github.com/affaan-m/ECC).
 - **oh-my-opencode-slim** : un module complémentaire qui organise une équipe d'assistants dans opencode. Un assistant « chef d'orchestre » découpe le travail et le confie à des assistants spécialisés. [https://github.com/alvinunreal/oh-my-opencode-slim](https://github.com/alvinunreal/oh-my-opencode-slim).

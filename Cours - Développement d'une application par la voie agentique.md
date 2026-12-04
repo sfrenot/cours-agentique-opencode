@@ -1991,6 +1991,7 @@ Les mots utilisés dans cette version, avec leur équivalent dans le métier, ce
 - **opencode-litellm** : dépôt GitHub du plugin `opencode-plugin-litellm`, qui relie opencode à une passerelle LiteLLM et découvre automatiquement les modèles qu'elle sert. [https://github.com/yuseferi/opencode-litellm](https://github.com/yuseferi/opencode-litellm).
 - **ECC** : ensemble de skills, d'agents, de règles de mémoire et de sécurité destiné à optimiser les harnais d'agents (Claude Code, Codex, opencode, Cursor…). Licence MIT. [https://github.com/affaan-m/ECC](https://github.com/affaan-m/ECC).
 - **oh-my-opencode-slim** : plugin d'orchestration d'agents pour opencode. Un agent orchestrateur découpe le travail et le délègue, en tâches de fond, à une équipe d'agents spécialisés (exploration du code, documentation, revue d'architecture, implémentation), chacun sur le modèle de son choix. Licence MIT. [https://github.com/alvinunreal/oh-my-opencode-slim](https://github.com/alvinunreal/oh-my-opencode-slim).
+- **OpenSandbox** : environnement d'exécution isolé (bac à sable) pour agents. Le code, les commandes, les fichiers, voire un navigateur ou un bureau, tournent dans des conteneurs Docker ou des micro-VM sur Kubernetes, avec un contrôle des accès réseau sortants. Une alternative plus robuste à notre exécution déportée par `remote-python`. SDK, CLI `osb` et serveur MCP. Licence Apache 2.0. [https://github.com/opensandbox-group/OpenSandbox](https://github.com/opensandbox-group/OpenSandbox).
 
 ### Références
 #généraliste

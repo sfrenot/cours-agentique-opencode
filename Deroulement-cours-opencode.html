@@ -165,6 +165,7 @@ html{scroll-behavior:smooth}
     <li><a href="#retenir">Points à retenir</a></li>
     <li><a href="#catalogue">Catalogue d'exercices</a></li>
     <li><a href="#memo">Mémo des commandes</a></li>
+    <li><a href="#etendre">Étendre opencode</a></li>
     <li><a href="#refs">Références</a></li>
   </ol>
   </div>
@@ -1616,17 +1617,7 @@ Pourquoi as-tu modifié cette ligne ? Qu'est-ce qui casse si je l'enlève ?</cod
 </div>
 </div>
 
-<h2 id="refs">Références</h2>
-<ul>
-<li><b>opencode</b> : site officiel, documentation et installation. <a href="https://opencode.ai">https://opencode.ai</a> (documentation : <a href="https://opencode.ai/docs">https://opencode.ai/docs</a>).</li>
-<li><b>opencode-primer</b> : documentation complémentaire sur opencode, sous forme de guide : installation, agents, skills, plugins, MCP, OpenCode Zen et usage headless en intégration continue. Licence MIT. <a href="https://github.com/wesammustafa/opencode-primer">https://github.com/wesammustafa/opencode-primer</a>.</li>
-<li><b>opencode-litellm</b> : dépôt GitHub du plugin <code>opencode-plugin-litellm</code>, qui relie opencode à une passerelle LiteLLM et découvre automatiquement les modèles qu'elle sert. <a href="https://github.com/yuseferi/opencode-litellm">https://github.com/yuseferi/opencode-litellm</a>.</li>
-<li><b>ECC</b> : ensemble de skills, d'agents, de règles de mémoire et de sécurité destiné à optimiser les harnais d'agents (Claude Code, Codex, opencode, Cursor…). Licence MIT. <a href="https://github.com/affaan-m/ECC">https://github.com/affaan-m/ECC</a>.</li>
-<li><b>oh-my-opencode-slim</b> : plugin d'orchestration d'agents pour opencode. Un agent orchestrateur découpe le travail et le délègue, en tâches de fond, à une équipe d'agents spécialisés (exploration du code, documentation, revue d'architecture, implémentation), chacun sur le modèle de son choix. Licence MIT. <a href="https://github.com/alvinunreal/oh-my-opencode-slim">https://github.com/alvinunreal/oh-my-opencode-slim</a>.</li>
-<li><b>OpenSandbox</b> : environnement d'exécution isolé (bac à sable) pour agents. Le code, les commandes, les fichiers, voire un navigateur ou un bureau, tournent dans des conteneurs Docker ou des micro-VM sur Kubernetes, avec un contrôle des accès réseau sortants. Une alternative plus robuste à notre exécution déportée par <code>remote-python</code>. SDK, CLI <code>osb</code> et serveur MCP. Licence Apache 2.0. <a href="https://github.com/opensandbox-group/OpenSandbox">https://github.com/opensandbox-group/OpenSandbox</a>.</li>
-<li><b>Le guide du SDLC fondé sur l'IA</b> (Anthropic, août 2026) : le cycle de développement logiciel repensé pour les agents, en six étapes (Plan, Design, Build, Test, Deploy, Maintain). Chaque étape produit un artefact versionné que la suivante relit (<code>intent.md</code>, <code>spec.md</code>, <code>plan.md</code>, diff, revue, rapport d'incident). L'humain reste dans la boucle, et la gouvernance passe par les hooks, les permissions et la protection des branches. C'est la démarche des mini-projets (<code>SPEC.md</code>, Plan puis Build, vérification indépendante) à l'échelle d'une équipe. <a href="https://claude.com/fr/resources/articles/the-ai-native-sdlc-playbook">https://claude.com/fr/resources/articles/the-ai-native-sdlc-playbook</a>.</li>
-</ul>
-
+<h2 id="etendre">Étendre opencode</h2>
 <figure id="fig-i9">
 <svg viewBox="0 0 900 400" role="img" aria-label="Arbre de décision pour étendre opencode. Une tâche répétable se déclenche de trois façons. Si l'utilisateur tape /nom : une commande (simple modèle de prompt) ou un agent (rôle complet avec permissions). Si le modèle la découvre par sa description : une skill. Si un événement d'opencode la déclenche : un plugin (code JS/TS local) ou un serveur MCP (outil externe).">
   <rect class="box" x="300" y="10" width="300" height="40" rx="20"/><text x="450" y="35" text-anchor="middle">Une tâche répétable à confier à opencode</text>
@@ -1654,6 +1645,18 @@ Pourquoi as-tu modifié cette ligne ? Qu'est-ce qui casse si je l'enlève ?</cod
 </svg>
 <figcaption><b>Figure I9 · Étendre opencode : cinq points d'extension.</b> On choisit selon ce qui déclenche la tâche. Ces mécanismes se combinent : un flux de travail abouti en associe souvent deux ou trois. Les skills sont aussi lues dans <code>.agents/skills/</code>, comme dans ce cours. Schéma traduit d'après « Extending OpenCode » du guide <a href="https://github.com/wesammustafa/opencode-primer">opencode-primer</a> (licence MIT).</figcaption>
 </figure>
+
+<h2 id="refs">Références</h2>
+<ul>
+<li><b>opencode</b> : site officiel, documentation et installation. <a href="https://opencode.ai">https://opencode.ai</a> (documentation : <a href="https://opencode.ai/docs">https://opencode.ai/docs</a>).</li>
+<li><b>opencode-primer</b> : documentation complémentaire sur opencode, sous forme de guide : installation, agents, skills, plugins, MCP, OpenCode Zen et usage headless en intégration continue. Licence MIT. <a href="https://github.com/wesammustafa/opencode-primer">https://github.com/wesammustafa/opencode-primer</a>.</li>
+<li><b>opencode-litellm</b> : dépôt GitHub du plugin <code>opencode-plugin-litellm</code>, qui relie opencode à une passerelle LiteLLM et découvre automatiquement les modèles qu'elle sert. <a href="https://github.com/yuseferi/opencode-litellm">https://github.com/yuseferi/opencode-litellm</a>.</li>
+<li><b>ECC</b> : ensemble de skills, d'agents, de règles de mémoire et de sécurité destiné à optimiser les harnais d'agents (Claude Code, Codex, opencode, Cursor…). Licence MIT. <a href="https://github.com/affaan-m/ECC">https://github.com/affaan-m/ECC</a>.</li>
+<li><b>oh-my-opencode-slim</b> : plugin d'orchestration d'agents pour opencode. Un agent orchestrateur découpe le travail et le délègue, en tâches de fond, à une équipe d'agents spécialisés (exploration du code, documentation, revue d'architecture, implémentation), chacun sur le modèle de son choix. Licence MIT. <a href="https://github.com/alvinunreal/oh-my-opencode-slim">https://github.com/alvinunreal/oh-my-opencode-slim</a>.</li>
+<li><b>OpenSandbox</b> : environnement d'exécution isolé (bac à sable) pour agents. Le code, les commandes, les fichiers, voire un navigateur ou un bureau, tournent dans des conteneurs Docker ou des micro-VM sur Kubernetes, avec un contrôle des accès réseau sortants. Une alternative plus robuste à notre exécution déportée par <code>remote-python</code>. SDK, CLI <code>osb</code> et serveur MCP. Licence Apache 2.0. <a href="https://github.com/opensandbox-group/OpenSandbox">https://github.com/opensandbox-group/OpenSandbox</a>.</li>
+<li><b>Le guide du SDLC fondé sur l'IA</b> (Anthropic, août 2026) : le cycle de développement logiciel repensé pour les agents, en six étapes (Plan, Design, Build, Test, Deploy, Maintain). Chaque étape produit un artefact versionné que la suivante relit (<code>intent.md</code>, <code>spec.md</code>, <code>plan.md</code>, diff, revue, rapport d'incident). L'humain reste dans la boucle, et la gouvernance passe par les hooks, les permissions et la protection des branches. C'est la démarche des mini-projets (<code>SPEC.md</code>, Plan puis Build, vérification indépendante) à l'échelle d'une équipe. <a href="https://claude.com/fr/resources/articles/the-ai-native-sdlc-playbook">https://claude.com/fr/resources/articles/the-ai-native-sdlc-playbook</a>.</li>
+</ul>
+
 
 </div><!-- fin version informaticien -->
 

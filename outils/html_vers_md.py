@@ -325,6 +325,7 @@ PAIRES = [
     ("Catalogue des exercices", "catalogue", None),
     ("Lexique", None, "gp-lexique"),
     ("Mémo des commandes", "memo", "gp-memo"),
+    ("Étendre opencode", "etendre", None),
     ("Références", "refs", "gp-refs"),
 ]
 

@@ -1627,6 +1627,34 @@ Pourquoi as-tu modifié cette ligne ? Qu'est-ce qui casse si je l'enlève ?</cod
 <li><b>Le guide du SDLC fondé sur l'IA</b> (Anthropic, août 2026) : le cycle de développement logiciel repensé pour les agents, en six étapes (Plan, Design, Build, Test, Deploy, Maintain). Chaque étape produit un artefact versionné que la suivante relit (<code>intent.md</code>, <code>spec.md</code>, <code>plan.md</code>, diff, revue, rapport d'incident). L'humain reste dans la boucle, et la gouvernance passe par les hooks, les permissions et la protection des branches. C'est la démarche des mini-projets (<code>SPEC.md</code>, Plan puis Build, vérification indépendante) à l'échelle d'une équipe. <a href="https://claude.com/fr/resources/articles/the-ai-native-sdlc-playbook">https://claude.com/fr/resources/articles/the-ai-native-sdlc-playbook</a>.</li>
 </ul>
 
+<figure id="fig-i9">
+<svg viewBox="0 0 900 400" role="img" aria-label="Arbre de décision pour étendre opencode. Une tâche répétable se déclenche de trois façons. Si l'utilisateur tape /nom : une commande (simple modèle de prompt) ou un agent (rôle complet avec permissions). Si le modèle la découvre par sa description : une skill. Si un événement d'opencode la déclenche : un plugin (code JS/TS local) ou un serveur MCP (outil externe).">
+  <rect class="box" x="300" y="10" width="300" height="40" rx="20"/><text x="450" y="35" text-anchor="middle">Une tâche répétable à confier à opencode</text>
+  <line class="ln" x1="450" y1="50" x2="450" y2="78" marker-end="url(#ah)"/>
+  <rect class="box" x="330" y="80" width="240" height="40" rx="4"/><text class="ttl" x="450" y="105" text-anchor="middle">Comment se déclenche-t-elle ?</text>
+  <line class="ln" x1="400" y1="120" x2="230" y2="178" marker-end="url(#ah)"/><text class="lbl" x="300" y="146" text-anchor="end">l'utilisateur tape /nom</text>
+  <line class="ln-acc" x1="450" y1="120" x2="450" y2="298" marker-end="url(#aha)"/><text class="lbl" x="458" y="212">le modèle la découvre</text><text class="lbl" x="458" y="226">par sa description</text>
+  <line class="ln" x1="500" y1="120" x2="670" y2="178" marker-end="url(#ah)"/><text class="lbl" x="600" y="146">un événement dans opencode</text>
+  <rect class="box" x="50" y="180" width="260" height="50" rx="4"/><text x="180" y="201" text-anchor="middle">Simple modèle de prompt,</text><text x="180" y="219" text-anchor="middle">ou rôle complet avec permissions ?</text>
+  <rect class="box" x="590" y="180" width="260" height="50" rx="4"/><text x="720" y="210" text-anchor="middle">Code local ou système externe ?</text>
+  <line class="ln" x1="140" y1="230" x2="98" y2="298" marker-end="url(#ah)"/><text class="lbl" x="112" y="268" text-anchor="end">modèle de prompt</text>
+  <line class="ln" x1="220" y1="230" x2="262" y2="298" marker-end="url(#ah)"/><text class="lbl" x="250" y="268">rôle complet</text>
+  <line class="ln" x1="680" y1="230" x2="638" y2="298" marker-end="url(#ah)"/><text class="lbl" x="652" y="268" text-anchor="end">JS/TS local</text>
+  <line class="ln" x1="760" y1="230" x2="802" y2="298" marker-end="url(#ah)"/><text class="lbl" x="790" y="268">outil externe</text>
+  <rect class="box" x="6" y="300" width="168" height="64" rx="6"/><text class="ttl" x="90" y="320" text-anchor="middle">Commande</text><text class="mono" x="90" y="338" text-anchor="middle">.opencode/commands/</text><text class="mono" x="90" y="354" text-anchor="middle">NOM.md</text>
+  <text class="lbl" x="90" y="384" text-anchor="middle">tapée : /nom</text>
+  <rect class="box" x="186" y="300" width="168" height="64" rx="6"/><text class="ttl" x="270" y="320" text-anchor="middle">Agent</text><text class="mono" x="270" y="338" text-anchor="middle">.opencode/agents/</text><text class="mono" x="270" y="354" text-anchor="middle">NOM.md</text>
+  <text class="lbl" x="270" y="384" text-anchor="middle">Shift+Tab ou @nom</text>
+  <rect class="box-acc" x="366" y="300" width="168" height="64" rx="6"/><text class="ttl acc" x="450" y="320" text-anchor="middle">Skill</text><text class="mono" x="450" y="338" text-anchor="middle">.opencode/skills/</text><text class="mono" x="450" y="354" text-anchor="middle">NOM/SKILL.md</text>
+  <text class="lbl" x="450" y="384" text-anchor="middle">selon sa description</text>
+  <rect class="box" x="546" y="300" width="168" height="64" rx="6"/><text class="ttl" x="630" y="320" text-anchor="middle">Plugin</text><text class="mono" x="630" y="338" text-anchor="middle">.opencode/plugins/</text><text class="mono" x="630" y="354" text-anchor="middle">NOM.js</text>
+  <text class="lbl" x="630" y="384" text-anchor="middle">sur événement</text>
+  <rect class="box" x="726" y="300" width="168" height="64" rx="6"/><text class="ttl" x="810" y="320" text-anchor="middle">Serveur MCP</text><text class="mono" x="810" y="338" text-anchor="middle">opencode.json</text><text class="mono" x="810" y="354" text-anchor="middle">→ mcp</text>
+  <text class="lbl" x="810" y="384" text-anchor="middle">appel d'un outil externe</text>
+</svg>
+<figcaption><b>Figure I9 · Étendre opencode : cinq points d'extension.</b> On choisit selon ce qui déclenche la tâche. Ces mécanismes se combinent : un flux de travail abouti en associe souvent deux ou trois. Les skills sont aussi lues dans <code>.agents/skills/</code>, comme dans ce cours. Schéma traduit d'après « Extending OpenCode » du guide <a href="https://github.com/wesammustafa/opencode-primer">opencode-primer</a> (licence MIT).</figcaption>
+</figure>
+
 </div><!-- fin version informaticien -->
 
 <!-- =================================================================== -->

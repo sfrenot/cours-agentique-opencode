@@ -101,7 +101,7 @@ def jetons_clairs(source):
 
 
 def css_svg(source, jetons):
-    regles = re.findall(r"^svg(?:\.patron)? ([^{]+\{[^}]*\})", source, re.M)
+    regles = re.findall(r"^svg ([^{]+\{[^}]*\})", source, re.M)
     patron = re.findall(r"^svg\.patron ([^{]+\{[^}]*\})", source, re.M)
     css = "svg{font-family:" + jetons["f-body"] + "}\ntext{fill:" + jetons["fg"] + ";font-size:13px}\n"
     for r in regles:

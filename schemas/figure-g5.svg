@@ -19,11 +19,6 @@ text{fill:currentColor;font-size:13px}
 .blue{fill:#1f5fd6}
 .arrowhead-blue{fill:#1f5fd6}
 .deny{fill:#b3261e}
-text{font-size:5.5px}
-.cut{fill:#e1f0f1;stroke:currentColor;stroke-width:.6}
-.erase{stroke:#e1f0f1;stroke-width:1.2}
-.fold{stroke:#0b6b73;stroke-width:.6;stroke-dasharray:2 1.5}
-.dim{stroke:currentColor;stroke-width:.4}
 .face{fill:#ffffff;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round}
 .face-in{fill:#d9dee3;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round}
 .face-acc{fill:#e1f0f1;stroke:#0b6b73;stroke-width:1.5;stroke-linejoin:round}

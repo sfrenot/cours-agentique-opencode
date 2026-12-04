@@ -2003,6 +2003,9 @@ Les mots utilisés dans cette version, avec leur équivalent dans le métier, ce
 - **OpenSandbox** : environnement d'exécution isolé (bac à sable) pour agents. Le code, les commandes, les fichiers, voire un navigateur ou un bureau, tournent dans des conteneurs Docker ou des micro-VM sur Kubernetes, avec un contrôle des accès réseau sortants. Une alternative plus robuste à notre exécution déportée par `remote-python`. SDK, CLI `osb` et serveur MCP. Licence Apache 2.0. [https://github.com/opensandbox-group/OpenSandbox](https://github.com/opensandbox-group/OpenSandbox).
 - **Le guide du SDLC fondé sur l'IA** (Anthropic, août 2026) : le cycle de développement logiciel repensé pour les agents, en six étapes (Plan, Design, Build, Test, Deploy, Maintain). Chaque étape produit un artefact versionné que la suivante relit (`intent.md`, `spec.md`, `plan.md`, diff, revue, rapport d'incident). L'humain reste dans la boucle, et la gouvernance passe par les hooks, les permissions et la protection des branches. C'est la démarche des mini-projets (`SPEC.md`, Plan puis Build, vérification indépendante) à l'échelle d'une équipe. [https://claude.com/fr/resources/articles/the-ai-native-sdlc-playbook](https://claude.com/fr/resources/articles/the-ai-native-sdlc-playbook).
 
+![[schemas/figure-i9.svg]]
+**Figure I9 · Étendre opencode : cinq points d'extension.** On choisit selon ce qui déclenche la tâche. Ces mécanismes se combinent : un flux de travail abouti en associe souvent deux ou trois. Les skills sont aussi lues dans `.agents/skills/`, comme dans ce cours. Schéma traduit d'après « Extending OpenCode » du guide [opencode-primer](https://github.com/wesammustafa/opencode-primer) (licence MIT).
+
 ### Références
 #généraliste
 

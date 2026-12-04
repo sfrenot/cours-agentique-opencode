@@ -1197,7 +1197,7 @@ Exemple : *Lance 3 assistants pour comparer le prix des yaourts chez Auchan, Lec
 | 0:20–0:45 | TP : E14, sessions | Exercice E14 |
 | 0:45–1:20 | TP : E15, diagnostic d'une configuration cassée | Exercice E15 |
 | 1:20–1:40 | E16 : l'échelle de réinitialisation | Tableau E16 |
-| 1:40–2:50 | Mini-projet au choix : E17 (quiz), E18 (boîte en papier) ou E19 (emploi du temps) | Exercices E17 à E19 |
+| 1:40–2:50 | Mini-projet au choix : E17 (quiz), E18 (boîte en papier), E19 (emploi du temps) ou E20 (bioscience) | Exercices E17 à E20 |
 | 2:50–3:00 | Bilan : agile ou ingénierie ? | Discussion |
 
 > [!note]
@@ -1376,7 +1376,7 @@ Dans opencode, `/pair` (ou `/web`) sert à **relier un autre appareil** au serve
 ### Mini-projets
 #informaticien
 
-Deux projets plus longs, à mener en binôme en S4 à la place du quiz ou en travail personnel. Ils suivent la même démarche : une spécification écrite à la main, un plan validé en agent Plan, une réalisation par petites étapes, puis une vérification qui ne dépend pas du modèle (une règle graduée, un script de contrôle).
+Trois projets plus longs, à mener en binôme en S4 à la place du quiz ou en travail personnel. Ils suivent la même démarche : une spécification écrite à la main, un plan validé en agent Plan, une réalisation par petites étapes, puis une vérification qui ne dépend pas du modèle (une règle graduée, un script de contrôle).
 
 > [!note]
 > **Règle commune.** Le modèle est mauvais en géométrie et en combinatoire. On ne lui demande donc ni de « calculer » un patron ni de « trouver » un emploi du temps de tête. On lui fait écrire le fichier ou le programme qui le fait, et on vérifie le résultat avec un outil.
@@ -1628,10 +1628,80 @@ Deux projets plus longs, à mener en binôme en S4 à la place du quiz ou en tra
 > > - Le retour arrière simple suffit pour une semaine et quelques groupes. Au-delà, on peut demander à l'agent de passer à OR-Tools (`uv run --with ortools`) : `verif.py` reste inchangé et sert de test.
 > > - La préférence « pas de trous » se traite après coup : compter les trous par groupe dans `verif.py`, puis essayer plusieurs ordres de créneaux et garder le meilleur.
 
+> [!question] E20 · Bioscience : analyser des séquences d'ADN avec des skills métier (projet · 90 min)
+> À faire en utilisant : [https://github.com/GPTomics/bioSkills](https://github.com/GPTomics/bioSkills).
+>
+> Ce dépôt (licence MIT, archivé, donc sans mises à jour) rassemble plus de 60 catégories de skills de bio-informatique, écrites pour les agents de code, dont opencode. Chaque skill décrit les bonnes pratiques et des exemples de code Biopython, R ou ligne de commande. Le projet consiste à installer **seulement** les skills utiles, puis à faire analyser un petit fichier de séquences ADN au format FASTA, avec une vérification indépendante.
+>
+> **Installation ciblée**
+>
+> ```
+> git clone https://github.com/GPTomics/bioSkills.git ~/bioSkills
+> cd ~/bioSkills
+> ./install-opencode.sh --list                    # catalogue des skills
+> ./install-opencode.sh --categories "sequence-io,sequence-manipulation"
+>                                                 # → ~/.config/opencode/skills/bio-*
+> ```
+>
+> Vérifier dans opencode avec `/skills`. Lire auparavant un `SKILL.md`, par exemple `sequence-io/sequence-statistics/SKILL.md` : l'en-tête annonce l'outil utilisé (`primary_tool: Bio.SeqIO`) et les prérequis.
+>
+> > [!note]
+> > **Pourquoi pas tout installer ?** La description de chaque skill installée est ajoutée au contexte. Avec plusieurs centaines de skills, un modèle de 110k tokens perd de la place et choisit moins bien. Deux catégories suffisent ici. Après le projet : `./install-opencode.sh --uninstall`.
+>
+> **Fichier fourni**
+>
+> ```
+> # sequences.fasta
+> >gene1 exemple court
+> ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG
+> >gene2 debut du gene thrL d'E. coli
+> ATGAAACGCATTAGCACCACCATTACCACCACCATCACCATTACCACAGGTAACGGTGCGGGCTGA
+> >gene3 avec un site EcoRI
+> ATGGAATTCCTGGCTAAAGAATTCGGTTAA
+> ```
+>
+> **Travail demandé**
+>
+> 1. Écrire `SPEC.md` à la main : pour chaque séquence, la longueur, le taux de GC (en %, une décimale), le brin complémentaire inverse, la traduction en protéine jusqu'au premier codon stop, et la position (à partir de 1) des sites EcoRI `GAATTC`. Sortie : `resultats.csv`.
+> 2. En Build, demander `analyse.py` en citant les skills (*utilise les skills bio-sequence-statistics, bio-reverse-complement et bio-transcription-translation*). L'exécuter par `remote-python` avec `uv run --with biopython`, puis rapatrier `resultats.csv`.
+> 3. Dans une **nouvelle session**, faire écrire `verif.py` **sans Biopython** (table du code génétique écrite dans le fichier) à partir de `SPEC.md` seul, et comparer les deux résultats.
+> 4. Bonus : demander un graphique du taux de GC par séquence (skill `data-visualization`, à installer à part).
+>
+> > [!success]- Correction
+> > Résultats attendus :
+> >
+> > | Séquence | Longueur | GC % | Protéine (jusqu'au stop) | EcoRI |
+> > |---|---|---|---|---|
+> > | `gene1` | 39 | 56,4 | `MAIVMGR` | aucun |
+> > | `gene2` | 66 | 51,5 | `MKRISTTITTTITITTGNGAG` | aucun |
+> > | `gene3` | 30 | 36,7 | `MEFLAKEFG` | 4 et 19 |
+> >
+> > Complémentaire inverse de `gene1` : `CTATCGGGCACCCTTTCAGCGGCCCATTACAATGGCCAT`.
+> >
+> > Cœur de `analyse.py` :
+> >
+> > ```
+> > from Bio import SeqIO
+> > from Bio.SeqUtils import gc_fraction
+> >
+> > for r in SeqIO.parse("sequences.fasta", "fasta"):
+> >     s = r.seq
+> >     sites = [i + 1 for i in range(len(s)) if str(s).startswith("GAATTC", i)]
+> >     print(r.id, len(s), round(100 * gc_fraction(s), 1),
+> >           s.reverse_complement(), s.translate(to_stop=True), sites)
+> > ```
+> >
+> > Points de cours :
+> >
+> > - `gene1` contient un codon stop au milieu (`TGA`, en 8e position) : la traduction complète donne `MAIVMGR*KGAR*`. Sans `to_stop=True`, ou si `SPEC.md` est flou sur ce point, les deux programmes divergent. C'est le cas que la vérification doit faire apparaître.
+> > - Les positions d'EcoRI sont un piège classique : Python compte à partir de 0, la biologie à partir de 1. `SPEC.md` doit le dire.
+> > - Les skills contiennent des commandes `pip install` : sur la machine d'accès, Python est interdit par les permissions. L'agent doit passer par `remote-python` et `uv run --with biopython`. Un refus de permission n'est pas une panne.
+> > - Une skill métier donne au petit modèle les bons noms de fonctions (`gc_fraction` plutôt que l'ancien `GC`, retiré de Biopython), mais ne remplace pas la vérification.
+
 ### Projets
 #généraliste
 
-Deux projets à mener en binôme. Les deux suivent la même démarche : on écrit d'abord ce que l'on veut, on fait préparer un plan, on avance par petites étapes et on vérifie le résultat avec un moyen qui ne dépend pas de l'IA (une règle graduée, un programme de contrôle).
+Trois projets à mener en binôme. Tous suivent la même démarche : on écrit d'abord ce que l'on veut, on fait préparer un plan, on avance par petites étapes et on vérifie le résultat avec un moyen qui ne dépend pas de l'IA (une règle graduée, un programme de contrôle).
 
 > [!note]
 > **À savoir.** Ces modèles sont mauvais en géométrie et en casse-tête. On ne leur demande donc pas de « trouver » la solution de tête : on leur fait fabriquer le fichier ou le programme qui la produit, et on vérifie.
@@ -1714,6 +1784,37 @@ Deux projets à mener en binôme. Les deux suivent la même démarche : on écri
 > > - Essayez d'ajouter une absence qui rend l'emploi du temps impossible : le programme doit le dire clairement, plutôt que de produire un emploi du temps faux.
 > > - Le code complet des deux programmes se trouve dans la version « Informaticien » du cours (exercice E19).
 
+> [!question] P3 · Bioscience : analyser des séquences d'ADN (projet · 90 min)
+> À faire en utilisant : [https://github.com/GPTomics/bioSkills](https://github.com/GPTomics/bioSkills).
+>
+> Ce dépôt rassemble des fiches de savoir-faire (skills, voir la séance 2) en biologie : lire des fichiers de séquences, calculer des statistiques, traduire un gène en protéine, etc. On en installe quelques-unes, puis on fait analyser trois courtes séquences d'ADN par l'assistant.
+>
+> **Le fichier fourni**
+>
+> Un fichier `sequences.fasta`, au format texte habituel en biologie : une ligne de titre qui commence par `>`, puis la séquence.
+>
+> ```
+> >gene1 exemple court
+> ATGGCCATTGTAATGGGCCGCTGAAAGGGTGCCCGATAG
+> >gene2 debut du gene thrL d'E. coli
+> ATGAAACGCATTAGCACCACCATTACCACCACCATCACCATTACCACAGGTAACGGTGCGGGCTGA
+> >gene3 avec un site EcoRI
+> ATGGAATTCCTGGCTAAAGAATTCGGTTAA
+> ```
+>
+> **Étapes**
+>
+> 1. Demandez à l'assistant : *Récupère le dépôt https://github.com/GPTomics/bioSkills dans ~/bioSkills et installe seulement les catégories sequence-io et sequence-manipulation pour opencode. Explique-moi ce que tu fais avant de lancer une commande.* Vérifiez ensuite avec `/skills`.
+> 2. Faites écrire un cahier des charges `SPEC.md` : pour chaque séquence, sa longueur, son taux de GC (la part des lettres G et C), la protéine obtenue jusqu'au premier « stop », et la position du motif `GAATTC` (en comptant à partir de 1).
+> 3. Demandez un programme qui produit ces résultats en utilisant les fiches installées, et faites-le exécuter par l'assistant de calcul (vu en G13).
+> 4. Dans une **nouvelle conversation** (`/clear`), faites écrire un second programme de vérification, sans les fiches, à partir du seul `SPEC.md`, et comparez.
+>
+> > [!success]- Ce qu'il faut obtenir
+> > - Longueurs 39, 66 et 30 ; taux de GC 56,4 %, 51,5 % et 36,7 %.
+> > - Protéines : `MAIVMGR`, `MKRISTTITTTITITTGNGAG` et `MEFLAKEFG`. Le motif `GAATTC` n'apparaît que dans `gene3`, aux positions 4 et 19.
+> > - La première séquence contient un « stop » au milieu. Si les deux programmes ne s'arrêtent pas au même endroit, c'est que le cahier des charges n'était pas assez précis : c'est justement ce que la vérification doit révéler.
+> > - N'installez pas toutes les fiches : chacune occupe un peu de la mémoire de travail de l'assistant. Le détail est dans la version « Informaticien » (exercice E20).
+
 ## Points à retenir
 
 ### Points à retenir
@@ -1789,6 +1890,7 @@ Trois habitudes qui comptent plus que la connaissance des commandes, parce que l
 | E17 | Quiz en approche ingénierie | Synthèse | Projet |
 | E18 | Boîte en papier de 5 cm avec couvercle lié | Spécification géométrique, vérification physique | Mini-projet |
 | E19 | Emploi du temps d'un département | Solveur et vérificateur séparés, exécution distante | Mini-projet |
+| E20 | Bioscience : séquences d'ADN avec bioSkills | Skills métier tierces, vérification indépendante | Mini-projet |
 
 ## Lexique
 

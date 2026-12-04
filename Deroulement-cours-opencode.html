@@ -513,6 +513,7 @@ opencode run -m opencode/big-pickle "Dis bonjour en une phrase."</code></pre>
 </ul>
 </details>
 </div>
+<div class="note"><p><b>Le préfixe <code>!</code> : lancer une commande shell depuis le prompt.</b> Un message qui commence par <code>!</code> n'est pas envoyé au modèle : opencode exécute la commande dans le dossier du projet (<code>!ls -la</code>, <code>!git status</code>, <code>!cat erreur.log</code>), affiche sa sortie et l'ajoute à la session comme un résultat d'outil. Le modèle la voit donc au tour suivant, sans avoir eu à appeler lui-même <code>bash</code>. C'est pratique pour lui montrer un état ou une erreur, mais la sortie consomme du contexte : préférer des commandes courtes et non interactives (pas de <code>vim</code> ni de <code>top</code>).</p></div>
 
 <div class="ex" id="e2">
 <h4><span class="id">E2</span> Le mode headless : <code>opencode run</code> <span class="lvl">découverte · 15 min</span></h4>
@@ -1589,6 +1590,7 @@ Pourquoi as-tu modifié cette ligne ? Qu'est-ce qui casse si je l'enlève ?</cod
 <tr><td><code>/models</code></td><td>Choisir le modèle</td></tr>
 <tr><td><code>/init</code></td><td>Générer <code>AGENTS.md</code></td></tr>
 <tr><td><code>@fichier</code></td><td>Joindre un fichier au message</td></tr>
+<tr><td><code>!commande</code></td><td>Exécuter une commande shell, sortie ajoutée à la session</td></tr>
 <tr><td><kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Changer d'agent primaire (Plan / Build)</td></tr>
 <tr><td><code>/undo</code> · <code>/redo</code></td><td>Annuler ou rétablir un tour et ses fichiers</td></tr>
 <tr><td><code>/compact</code></td><td>Résumer l'historique</td></tr>
@@ -1814,6 +1816,7 @@ opencode</code></pre>
 </ul>
 </details>
 </div>
+<div class="note"><p><b>Le point d'exclamation <code>!</code>.</b> Un message qui commence par <code>!</code> n'est pas une question pour l'assistant : c'est une commande pour la fenêtre de commande, lancée sans quitter opencode. Par exemple <code>!ls</code> affiche la liste des fichiers du dossier. Le résultat s'affiche et l'assistant le voit aussi : vous pouvez ensuite lui demander « Que contient ce dossier ? ».</p></div>
 
 <div class="ex" id="gp-g2">
 <h4><span class="id">G2</span> Une liste de courses à cocher <span class="lvl">application · 50 min</span></h4>
@@ -2496,6 +2499,7 @@ ATGGAATTCCTGGCTAAAGAATTCGGTTAA</code></pre>
 <div class="tbl"><table><tbody>
 <tr><td><code>/models</code></td><td>Choisir le modèle</td></tr>
 <tr><td><code>@fichier</code></td><td>Joindre un fichier à la question</td></tr>
+<tr><td><code>!commande</code></td><td>Lancer une commande sans quitter l'assistant</td></tr>
 <tr><td><kbd>Shift</kbd>+<kbd>Tab</kbd></td><td>Passer de Plan (préparer) à Build (agir)</td></tr>
 <tr><td><code>/undo</code> · <code>/redo</code></td><td>Annuler ou rétablir</td></tr>
 <tr><td><code>/btw …</code></td><td>Question à côté, sans effet sur la conversation</td></tr>

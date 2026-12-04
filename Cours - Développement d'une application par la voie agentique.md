@@ -219,6 +219,9 @@ La réponse finale peut arriver tout de suite, comme lorsqu'on interroge un mote
 > > - Mesure rapide : `wc -c` sur les deux exports. Le compteur de tokens de la barre latérale montre aussi l'écart.
 > > - **Ce qu'il faut retenir :** le modèle a reçu plus que la phrase tapée, et c'est le harnais qui a ajouté ce texte. Dans les deux cas, la réponse « qui es-tu » dépend aussi du prompt système d'opencode, invisible à l'écran.
 
+> [!note]
+> **Le préfixe `!` : lancer une commande shell depuis le prompt.** Un message qui commence par `!` n'est pas envoyé au modèle : opencode exécute la commande dans le dossier du projet (`!ls -la`, `!git status`, `!cat erreur.log`), affiche sa sortie et l'ajoute à la session comme un résultat d'outil. Le modèle la voit donc au tour suivant, sans avoir eu à appeler lui-même `bash`. C'est pratique pour lui montrer un état ou une erreur, mais la sortie consomme du contexte : préférer des commandes courtes et non interactives (pas de `vim` ni de `top`).
+
 > [!question] E2 · Le mode headless : `opencode run` (découverte · 15 min)
 > Sans ouvrir le TUI, demander à l'agent de compter les fichiers `.md` du dossier courant, une fois en sortie texte et une fois en sortie JSON. Repérer dans le JSON les appels d'outils.
 >
@@ -373,6 +376,9 @@ Le nombre d'allers-retours change d'une fois à l'autre : on ne peut pas prévoi
 > > - Dans le second, l'assistant déclenche un outil de lecture de fichier (l'action `read`) pour lire le contenu de `greeting.md`, puis le joint à la question. On voit cet appel d'outil dans l'enregistrement, qui est plus long alors que la question est la même.
 > > - Notez aussi que les deux réponses à la même question peuvent ne pas avoir le même niveau de détail. Le modèle ne répond jamais deux fois exactement de la même façon, et il n'a pas reçu le même texte dans les deux cas.
 > > - Ce qu'il faut retenir : le modèle reçoit toujours plus que ce que vous tapez. opencode ajoute ses propres règles et le contenu des fichiers. C'est le sujet de la séance 2.
+
+> [!note]
+> **Le point d'exclamation `!`.** Un message qui commence par `!` n'est pas une question pour l'assistant : c'est une commande pour la fenêtre de commande, lancée sans quitter opencode. Par exemple `!ls` affiche la liste des fichiers du dossier. Le résultat s'affiche et l'assistant le voit aussi : vous pouvez ensuite lui demander « Que contient ce dossier ? ».
 
 > [!question] G2 · Une liste de courses à cocher (application · 50 min)
 > Créez un dossier `courses`, entrez-y et ouvrez opencode, comme dans G1. Copiez cette consigne :
@@ -1933,6 +1939,7 @@ Les mots utilisés dans cette version, avec leur équivalent dans le métier, ce
 | `/models` | Choisir le modèle |
 | `/init` | Générer `AGENTS.md` |
 | `@fichier` | Joindre un fichier au message |
+| `!commande` | Exécuter une commande shell, sortie ajoutée à la session |
 | <kbd>Shift</kbd>+<kbd>Tab</kbd> | Changer d'agent primaire (Plan / Build) |
 | `/undo` · `/redo` | Annuler ou rétablir un tour et ses fichiers |
 | `/compact` | Résumer l'historique |
@@ -1975,6 +1982,7 @@ Les mots utilisés dans cette version, avec leur équivalent dans le métier, ce
 |---|---|
 | `/models` | Choisir le modèle |
 | `@fichier` | Joindre un fichier à la question |
+| `!commande` | Lancer une commande sans quitter l'assistant |
 | <kbd>Shift</kbd>+<kbd>Tab</kbd> | Passer de Plan (préparer) à Build (agir) |
 | `/undo` · `/redo` | Annuler ou rétablir |
 | `/btw …` | Question à côté, sans effet sur la conversation |

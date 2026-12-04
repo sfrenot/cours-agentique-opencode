@@ -1879,3 +1879,17 @@ Les mots utilisés dans cette version, avec leur équivalent dans le métier, ce
 | `/sessions` · `/resume` | Retrouver ou reprendre une conversation |
 | `/clear` | Nouvelle conversation |
 | `/export` | Enregistrer la conversation |
+
+## Références
+
+### Références
+#informaticien
+
+- **opencode** : site officiel, documentation et installation. [https://opencode.ai](https://opencode.ai) (documentation : [https://opencode.ai/docs](https://opencode.ai/docs)).
+- **opencode-litellm** : dépôt GitHub du plugin `opencode-plugin-litellm`, qui relie opencode à une passerelle LiteLLM et découvre automatiquement les modèles qu'elle sert. [https://github.com/yuseferi/opencode-litellm](https://github.com/yuseferi/opencode-litellm).
+
+### Références
+#généraliste
+
+- **opencode** : le site de l'assistant utilisé dans ce cours, avec sa documentation et son installation. [https://opencode.ai](https://opencode.ai) (documentation : [https://opencode.ai/docs](https://opencode.ai/docs)).
+- **opencode-litellm** : la page GitHub du module complémentaire (plugin) qui relie opencode à la passerelle des modèles de l'INSA et trouve tout seul la liste des modèles disponibles. [https://github.com/yuseferi/opencode-litellm](https://github.com/yuseferi/opencode-litellm).

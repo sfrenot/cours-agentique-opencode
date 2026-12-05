@@ -223,6 +223,7 @@ html{scroll-behavior:smooth}
       <li><b>Une connexion à distance depuis votre ordinateur</b> vers la machine d'accès, dont le nom vous est donné avec votre accès, en étant connecté au VPN de l'INSA. Ouvrez la fenêtre de commande de votre ordinateur (Terminal sur macOS et Linux, Terminal ou PowerShell sur Windows) et tapez <code>ssh &lt;login&gt;@&lt;machine-acces&gt;</code>.</li>
     </ul>
     <p>Sous Windows, vérifiez que la commande <code>ssh</code> est disponible : Paramètres → Système → Fonctionnalités facultatives → « Client OpenSSH ».</p>
+    <p><b>Plusieurs sur une même machine.</b> Si vous êtes plusieurs sur une même machine, vous devez lancer opencode avec l'option standalone active : tapez <code>opencode --standalone</code> au lieu de <code>opencode</code>. Sinon, l'assistant d'un autre participant peut occuper la place du vôtre et opencode refuse de démarrer.</p>
   </div>
   <div class="note" data-v="expert" id="prerequis">
     <p><b>Prérequis.</b> Avant la première séance, chaque participant doit avoir obtenu son accès auprès de Stéphane Frénot. Il donne accès à un environnement opencode et aux modèles du cours. Il y a deux voies d'accès :</p>
@@ -232,6 +233,7 @@ html{scroll-behavior:smooth}
     </ul>
     <p>On peut aussi travailler depuis son éditeur, par exemple VS Code avec l'extension Remote-SSH : terminal, fichiers et éditeur sur la machine d'accès dans la même fenêtre. Vérification : <code>ssh &lt;login&gt;@&lt;machine-acces&gt;</code>, puis <code>opencode models | grep wired</code>.</p>
     <p>Installation d'opencode sur un autre poste : voir le site <a href="https://opencode.ai">opencode.ai</a>. Il est déjà installé sur la machine d'accès et sur le bureau virtuel.</p>
+    <p><b>Plusieurs sur une même machine.</b> Si vous êtes plusieurs sur une même machine, vous devez lancer opencode avec l'option standalone active : <code>opencode --standalone</code> (aussi pour <code>opencode run</code>). Par défaut, opencode se connecte à un service de fond propre à chaque compte, mais qui écoute pour tous sur le même port (<code>127.0.0.1:49374</code>) : le premier lancé l'occupe et le service des autres ne démarre pas (« Managed service port 49374 … is already in use »). Avec <code>--standalone</code>, chaque lancement a son serveur privé sur un port libre. Pour en faire le comportement par défaut du compte : <code>opencode service set disabled true</code>.</p>
   </div>
 </header>
 

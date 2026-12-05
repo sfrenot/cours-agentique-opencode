@@ -26,6 +26,8 @@ Déroulé des séances, schémas d'appui et exercices corrigés. On travaille av
 > On peut aussi travailler depuis son éditeur, par exemple VS Code avec l'extension Remote-SSH : terminal, fichiers et éditeur sur la machine d'accès dans la même fenêtre. Vérification : `ssh <login>@<machine-acces>`, puis `opencode models | grep wired`.
 >
 > Installation d'opencode sur un autre poste : voir le site [opencode.ai](https://opencode.ai). Il est déjà installé sur la machine d'accès et sur le bureau virtuel.
+>
+> **Plusieurs sur une même machine.** Si vous êtes plusieurs sur une même machine, vous devez lancer opencode avec l'option standalone active : `opencode --standalone` (aussi pour `opencode run`). Par défaut, opencode se connecte à un service de fond propre à chaque compte, mais qui écoute pour tous sur le même port (`127.0.0.1:49374`) : le premier lancé l'occupe et le service des autres ne démarre pas (« Managed service port 49374 … is already in use »). Avec `--standalone`, chaque lancement a son serveur privé sur un port libre. Pour en faire le comportement par défaut du compte : `opencode service set disabled true`.
 
 ### Version Généraliste
 #généraliste
@@ -41,6 +43,8 @@ Une initiation pour celles et ceux qui ne sont pas informaticiens : confier de p
 > - **Une connexion à distance depuis votre ordinateur** vers la machine d'accès, dont le nom vous est donné avec votre accès, en étant connecté au VPN de l'INSA. Ouvrez la fenêtre de commande de votre ordinateur (Terminal sur macOS et Linux, Terminal ou PowerShell sur Windows) et tapez `ssh <login>@<machine-acces>`.
 >
 > Sous Windows, vérifiez que la commande `ssh` est disponible : Paramètres → Système → Fonctionnalités facultatives → « Client OpenSSH ».
+>
+> **Plusieurs sur une même machine.** Si vous êtes plusieurs sur une même machine, vous devez lancer opencode avec l'option standalone active : tapez `opencode --standalone` au lieu de `opencode`. Sinon, l'assistant d'un autre participant peut occuper la place du vôtre et opencode refuse de démarrer.
 
 ## Plan général
 

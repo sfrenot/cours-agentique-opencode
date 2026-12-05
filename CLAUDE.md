@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Nature du dépôt
 
-Ce n'est pas un dépôt de code : c'est un dépôt git de supports de cours, servant à préparer un cours/TP de l'INSA de Lyon sur le **développement agentique avec opencode** (4 séances). Pas de build, lint ni tests. Le dépôt est `/Users/sfrenot/cours/Agentique`, public sur GitHub (`sfrenot/cours-agentique-opencode`) et servi par GitHub Pages (https://sfrenot.github.io/cours-agentique-opencode/, `index.html` redirige vers la page du cours). Le dossier Obsidian `~/Documents/Obsidian Vault/IA/Cours Agentique` est un lien symbolique vers ce dépôt, pour que Stéphane édite le markdown dans Obsidian.
+Ce n'est pas un dépôt de code : c'est un dépôt git de supports de cours, servant à préparer un cours/TP de l'INSA de Lyon sur le **développement agentique avec opencode** (4 séances). Pas de build, lint ni tests. Le dépôt est le dossier Obsidian `~/Documents/Obsidian Vault/IA/Cours Agentique` (depuis le 05/12/2026 ; l'ancien emplacement `/Users/sfrenot/cours/Agentique` n'existe plus), public sur GitHub (`sfrenot/cours-agentique-opencode`) et servi par GitHub Pages (https://sfrenot.github.io/cours-agentique-opencode/, `index.html` redirige vers la page du cours). Stéphane y édite directement le markdown dans Obsidian.
 
 Stéphane a demandé (26/11/2026) que chaque modification validée soit **commitée et poussée automatiquement** sur `main` : après chaque changement, faire `git commit` puis `git push` sans redemander. Exception : jamais de réécriture d'historique ni de `push --force` sans son accord explicite.
 
@@ -12,7 +12,7 @@ Stéphane a demandé (26/11/2026) que chaque modification validée soit **commit
 
 | Fichier | Rôle |
 |---|---|
-| `Deroulement-cours-opencode.html` | **Référence** : la page du cours, deux versions basculées par un bouton : « Informaticien » (éléments `data-v="expert"`) et « Généraliste », pour les non-informaticiens (éléments `data-v="gp"`, ids préfixés `gp-`). Publiée aussi comme artifact : https://claude.ai/artifact/Rx2FmVLM7Y9pthaLLGaowN (republier avec le même `file_path`, en joignant `images/opencode-lancement.png` via `files`). |
+| `Deroulement-cours-opencode.html` | **Référence** : la page du cours, deux versions basculées par un bouton : « Informaticien » (éléments `data-v="expert"`) et « Généraliste », pour les non-informaticiens (éléments `data-v="gp"`, ids préfixés `gp-`). Publiée aussi comme artifact : https://claude.ai/artifact/Rx2FmVLM7Y9pthaLLGaowN (slug `ca0a0224-5797-47e0-a8ea-8c5973399a01` ; republier `index.html` avec `publish_files` depuis le chemin absolu du fichier : l'image `images/opencode-lancement.png` est déjà en ligne et conservée). |
 | `Cours - Développement d'une application par la voie agentique.md` | **Miroir de la page**, généré par `python3 outils/html_vers_md.py` (exercices en callouts Obsidian, schémas dans `schemas/*.svg`). |
 | `outils/html_vers_md.py` | Régénère le markdown et `schemas/` à partir de la page. |
 | `images/`, `schemas/` | Capture d'écran d'opencode ; schémas SVG exportés de la page (ne pas éditer à la main). |

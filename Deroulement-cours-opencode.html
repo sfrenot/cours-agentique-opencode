@@ -183,14 +183,13 @@ html{scroll-behavior:smooth}
     <li><a href="#gp-skills">Fiches de savoir-faire</a></li>
     <li><a href="#gp-s3">3 · Assistants spécialisés</a></li>
     <li><a href="#gp-s4">4 · Reprendre et réparer</a></li>
-    <li><a href="#gp-g16">G16 · Faire du ménage</a></li>
-    <li><a href="#gp-g17">G17 · Quiz d'ingénierie</a></li>
   </ol>
   <p>Projets</p>
   <ol>
     <li><a href="#gp-p1">Boîte en papier</a></li>
     <li><a href="#gp-p2">Emploi du temps</a></li>
     <li><a href="#gp-p3">Bioscience</a></li>
+    <li><a href="#gp-p4">Quiz d'ingénierie</a></li>
   </ol>
   <p>Annexes</p>
   <ol>
@@ -2259,7 +2258,7 @@ Ne devine jamais le contenu d'une page que tu n'as pas lue.</code></pre>
 <tr><td class="t">0:00–0:30</td><td>Exercice G14 : retrouver son travail</td></tr>
 <tr><td class="t">0:30–1:00</td><td>Exercice G15 : quand ça ne marche plus</td></tr>
 <tr><td class="t">1:00–1:15</td><td>Exercice G16 : faire du ménage (sessions, serveur de fond, <code>/pair</code>)</td></tr>
-<tr><td class="t">1:15–2:50</td><td>Projet au choix : le quiz d'ingénierie (G17), ou un projet P1 à P3 (boîte en papier, emploi du temps, bioscience)</td></tr>
+<tr><td class="t">1:15–2:50</td><td>Projet au choix : P1 à P4 (boîte en papier, emploi du temps, bioscience, quiz d'ingénierie)</td></tr>
 <tr><td class="t">2:50–3:00</td><td>Bilan : au fil de la conversation ou avec un cahier des charges ?</td></tr>
 </tbody></table></div>
 
@@ -2309,38 +2308,10 @@ opencode session delete &lt;sessionId&gt;     # supprime la conversation qui por
 <p><b>À vous :</b> listez les conversations du dossier <code>courses</code> et supprimez-en une dont vous n'avez plus besoin. Vérifiez ensuite avec <code>/sessions</code> dans opencode qu'elle a disparu.</p>
 </div>
 
-<div class="ex" id="gp-g17">
-<h4><span class="id">G17</span> Un quiz d'ingénierie avec un cahier des charges <span class="lvl">projet · 70 min</span></h4>
-<p>À deux, dans un dossier <code>quiz</code>, écrivez un fichier <code>SPEC.md</code> qui propose la génération d'un QCM dans un domaine d'ingénierie, à choisir dans la liste des départements de spécialité de l'INSA de Lyon : Biosciences (BS), Génie civil et urbanisme (GCU), Génie électrique (GE), Génie énergétique et environnement (GEN), Génie industriel (GI), Génie mécanique (GM), Informatique (IF), Science et génie des matériaux (SGM), Télécommunications, services et usages (TC).</p>
-<ol>
-<li>Rédigez <code>SPEC.md</code> vous-mêmes, en une demi-page au plus : le domaine choisi, le nombre de questions, ce qui se passe quand on répond, ce qui s'affiche à la fin. Vous pouvez demander à l'assistant de relire votre texte, mais pas de l'écrire à votre place.</li>
-<li>Passez en mode Plan (<kbd>Shift</kbd>+<kbd>Tab</kbd>) et demandez : <i>Lis SPEC.md et propose un plan en petites étapes.</i></li>
-<li>Passez en mode Build et faites réaliser le plan étape par étape. Après chaque étape, récupérez la page comme en G2 et vérifiez-la dans votre navigateur. Utilisez <code>/undo</code> si une étape se passe mal.</li>
-<li><b>Relisez les questions et les bonnes réponses</b> : l'assistant peut se tromper sur le fond. Corrigez celles qui sont fausses.</li>
-</ol>
-<details><summary>Ce qu'il faut obtenir</summary>
-<p>Un exemple de cahier des charges :</p>
-<pre><code># Quiz de génie électrique
-
-Une page index.html qui pose 5 questions à choix multiple
-sur le génie électrique (loi d'Ohm, puissance, condensateur, transformateur, diode).
-
-- Une question à la fois, 3 réponses possibles.
-- Après un clic : vert si c'est juste, rouge sinon, puis un bouton "Suivante".
-- À la fin : le score "x / 5" et un bouton "Recommencer".
-- Tout dans un seul fichier, en français, sans rien télécharger d'internet.</code></pre>
-<ul>
-<li>Avec un cahier des charges précis, l'assistant fait moins d'allers-retours et respecte mieux les consignes (un seul fichier, 5 questions, le score à la fin).</li>
-<li>Comparez avec un autre binôme qui a fait le même quiz <b>sans</b> cahier des charges, au fil de la conversation : nombre d'échanges, nombre de corrections, respect des consignes. C'est le sujet du bilan de la séance.</li>
-<li>Une question fausse dans le quiz rappelle que l'assistant rédige avec assurance même quand il se trompe : c'est à vous de vérifier le contenu.</li>
-<li>La version « Informaticien » du cours détaille la même démarche (exercice E17), avec une grille de notation.</li>
-</ul>
-</details>
-</div>
 
 <!-- ============ GP PROJETS ============ -->
 <h2 id="gp-projets">Projets</h2>
-<p>Trois projets à mener en binôme. Tous suivent la même démarche : on écrit d'abord ce que l'on veut, on fait préparer un plan, on avance par petites étapes et on vérifie le résultat avec un moyen qui ne dépend pas de l'IA (une règle graduée, un programme de contrôle).</p>
+<p>Quatre projets à mener en binôme. Tous suivent la même démarche : on écrit d'abord ce que l'on veut, on fait préparer un plan, on avance par petites étapes et on vérifie le résultat avec un moyen qui ne dépend pas de l'IA (une règle graduée, un programme de contrôle).</p>
 <div class="note"><p><b>À savoir.</b> Ces modèles sont mauvais en géométrie et en casse-tête. On ne leur demande donc pas de « trouver » la solution de tête : on leur fait fabriquer le fichier ou le programme qui la produit, et on vérifie.</p></div>
 
 <div class="ex" id="gp-p1">
@@ -2507,6 +2478,35 @@ ATGGAATTCCTGGCTAAAGAATTCGGTTAA</code></pre>
 </details>
 </div>
 
+
+<div class="ex" id="gp-p4">
+<h4><span class="id">P4</span> Un quiz d'ingénierie avec un cahier des charges <span class="lvl">projet · 70 min</span></h4>
+<p>À deux, dans un dossier <code>quiz</code>, écrivez un fichier <code>SPEC.md</code> qui propose la génération d'un QCM dans un domaine d'ingénierie, à choisir dans la liste des départements de spécialité de l'INSA de Lyon : Biosciences (BS), Génie civil et urbanisme (GCU), Génie électrique (GE), Génie énergétique et environnement (GEN), Génie industriel (GI), Génie mécanique (GM), Informatique (IF), Science et génie des matériaux (SGM), Télécommunications, services et usages (TC).</p>
+<ol>
+<li>Rédigez <code>SPEC.md</code> vous-mêmes, en une demi-page au plus : le domaine choisi, le nombre de questions, ce qui se passe quand on répond, ce qui s'affiche à la fin. Vous pouvez demander à l'assistant de relire votre texte, mais pas de l'écrire à votre place.</li>
+<li>Passez en mode Plan (<kbd>Shift</kbd>+<kbd>Tab</kbd>) et demandez : <i>Lis SPEC.md et propose un plan en petites étapes.</i></li>
+<li>Passez en mode Build et faites réaliser le plan étape par étape. Après chaque étape, récupérez la page comme en G2 et vérifiez-la dans votre navigateur. Utilisez <code>/undo</code> si une étape se passe mal.</li>
+<li><b>Relisez les questions et les bonnes réponses</b> : l'assistant peut se tromper sur le fond. Corrigez celles qui sont fausses.</li>
+</ol>
+<details><summary>Ce qu'il faut obtenir</summary>
+<p>Un exemple de cahier des charges :</p>
+<pre><code># Quiz de génie électrique
+
+Une page index.html qui pose 5 questions à choix multiple
+sur le génie électrique (loi d'Ohm, puissance, condensateur, transformateur, diode).
+
+- Une question à la fois, 3 réponses possibles.
+- Après un clic : vert si c'est juste, rouge sinon, puis un bouton "Suivante".
+- À la fin : le score "x / 5" et un bouton "Recommencer".
+- Tout dans un seul fichier, en français, sans rien télécharger d'internet.</code></pre>
+<ul>
+<li>Avec un cahier des charges précis, l'assistant fait moins d'allers-retours et respecte mieux les consignes (un seul fichier, 5 questions, le score à la fin).</li>
+<li>Comparez avec un autre binôme qui a fait le même quiz <b>sans</b> cahier des charges, au fil de la conversation : nombre d'échanges, nombre de corrections, respect des consignes. C'est le sujet du bilan de la séance.</li>
+<li>Une question fausse dans le quiz rappelle que l'assistant rédige avec assurance même quand il se trompe : c'est à vous de vérifier le contenu.</li>
+<li>La version « Informaticien » du cours détaille la même démarche (exercice E17), avec une grille de notation.</li>
+</ul>
+</details>
+</div>
 
 <!-- ============ GP À RETENIR ============ -->
 <h2 id="gp-retenir">Points à retenir</h2>

@@ -76,8 +76,8 @@ Aucune connaissance en programmation n'est demandée. Les quelques commandes à 
 | Séance | Thème | Ce que vous apprenez | Ce que vous emportez |
 |---|---|---|---|
 | 1 | **Découvrir l'assistant** | Poser une question ou confier une tâche, voir l'assistant travailler | Une petite page web créée par l'assistant |
-| 2 | **Ce que l'assistant voit et retient** | La mémoire de travail, la fiche de consignes, les autorisations, le retour en arrière, les fiches de savoir-faire | Votre fiche de consignes |
-| 3 | **Des assistants spécialisés** | Préparer avant d'agir, confier une recherche à un petit assistant | Un assistant de recherche sur le web |
+| 2 | **Ce que l'assistant voit et retient** | La mémoire de travail, la fiche de consignes, les autorisations, le retour en arrière | Votre fiche de consignes |
+| 3 | **Des assistants spécialisés** | Les fiches de savoir-faire, préparer avant d'agir, confier une recherche à un petit assistant | Un assistant de recherche sur le web |
 | 4 | **Reprendre et réparer** | Retrouver une conversation, redémarrer proprement, mener un projet | Un quiz, une boîte en papier, un emploi du temps ou une analyse d'ADN |
 
 > [!note]
@@ -737,7 +737,7 @@ On range donc dans une skill un savoir-faire précis et occasionnel. La descript
 | 1:05–1:35 | Exercice G7 : demander la permission |
 | 1:35–2:00 | Exercice G8 : revenir en arrière |
 | 2:00–2:25 | Exercice G9 : une question à côté avec `/btw` |
-| 2:25–3:00 | Les fiches de savoir-faire. Exercice G10 : une recette sur mesure |
+| 2:25–3:00 | Bilan de la séance et rattrapage des exercices |
 
 #### Ce que le modèle reçoit à chaque fois
 
@@ -819,111 +819,6 @@ Notre modèle comparé à une IA du commerce :
 > > - La réponse s'affiche dans une fenêtre à part. Elle n'est pas ajoutée à la conversation, et la mémoire de travail ne grossit pas.
 > > - Le modèle répond avec ce qu'il sait déjà de la conversation. Il ne fait aucune action : il n'ouvre aucun fichier et ne modifie rien.
 > > - C'est l'outil idéal pour demander une explication sans risque. Si la réponse demande de lire un fichier pas encore ouvert, posez une question normale.
-
-#### Les fiches de savoir-faire (skills)
-
-La fiche de consignes (G6) est relue à chaque étape : elle occupe toujours de la place dans la mémoire de travail. Pour un savoir-faire dont on ne se sert que de temps en temps, opencode propose des **fiches de savoir-faire**, appelées *skills*. L'assistant ne garde en mémoire que leur titre et une phrase qui dit à quoi elles servent. Il ne sort la fiche complète que lorsqu'une demande correspond à cette phrase, comme on ouvre un livre de recettes à la bonne page seulement quand on cuisine.
-
-> [!question] G10 · Une recette sur mesure (réglage · 35 min)
-> Créez un dossier `cuisine`, ouvrez opencode et choisissez le modèle **Qwen 3.8** avec `/models`. Demandez-lui de créer la fiche de savoir-faire :
->
-> ```
-> Crée une skill recette-ajustee dans le projet, dans le fichier
-> .agents/skills/recette-ajustee/SKILL.md, avec exactement ce contenu :
-> ```
->
-> ```
-> ---
-> name: recette-ajustee
-> description: Adapte une recette de cuisine à un nombre de personnes et produit la liste de courses. À utiliser dès qu'on demande d'ajuster une recette, de changer le nombre de personnes ou de préparer les courses d'un repas.
-> ---
-> 1. Calcule le coefficient : personnes voulues ÷ personnes de la recette.
-> 2. Multiplie chaque quantité. Arrondis à l'unité ce qui ne se coupe pas
->    (œufs, citrons, pincées) ; arrondis les grammes à 10 g près.
-> 3. Écris la recette ajustée, puis la liste de courses regroupée par rayon :
->    frais, épicerie, fruits et légumes.
-> 4. Termine par une ligne : « Coefficient appliqué : × … ».
-> ```
->
-> Quittez et rouvrez opencode, puis tapez `/skills` : la fiche `recette-ajustee` doit apparaître. Demandez ensuite :
->
-> ```
-> Voici ma recette de crêpes pour 4 personnes : 250 g de farine, 3 œufs,
-> 50 cl de lait, 1 pincée de sel. Adapte-la pour 10 personnes et fais-moi
-> la liste de courses.
-> ```
->
-> > [!success]- Ce qu'il faut observer
-> > Vous devez obtenir à peu près ceci :
-> >
-> > ```
-> > Crêpes pour 10 personnes
-> > - 630 g de farine
-> > - 8 œufs
-> > - 125 cl de lait (1,25 l)
-> > - 3 pincées de sel
-> >
-> > Liste de courses
-> > - Frais : 8 œufs, 1,25 l de lait
-> > - Épicerie : 630 g de farine, sel
-> > - Fruits et légumes : rien
-> >
-> > Coefficient appliqué : × 2,5
-> > ```
-> >
-> > - L'assistant a reconnu une demande de cuisine et a sorti la fiche au bon moment. Dans l'enregistrement de la conversation (`/export`), on voit l'action `skill` juste avant la réponse.
-> > - Les règles de la fiche sont respectées : 8 œufs et non 7,5, la farine arrondie à 630 g, les courses rangées par rayon, et la ligne finale du coefficient.
-> > - Faites la même demande dans un autre dossier, sans la fiche : la présentation change, et des « 7,5 œufs » peuvent apparaître.
-> > - Si l'assistant n'utilise pas la fiche, demandez-le explicitement : *Utilise la skill recette-ajustee.* La phrase de description est essentielle : c'est elle qui permet à l'assistant de savoir quand sortir la fiche.
-
-> [!question] G10b · Trouver une fiche de savoir-faire toute faite (pour aller plus loin · 25 min)
-> Des fiches de savoir-faire écrites par d'autres sont partagées sur internet. Avec le Qwen 3.8, demandez (la demande se fait en anglais, la langue de ces fiches) :
->
-> ```
-> find a skill for png processing
-> ```
->
-> Regardez ce que fait l'assistant. **Avant d'accepter l'installation**, demandez-lui : *Montre-moi le contenu de cette skill et explique-moi ce qu'elle fait.* Une fois la fiche installée, tapez `/skills`, puis demandez : *Réduis l'image photo.png de moitié.*
->
-> > [!success]- Ce qu'il faut observer
-> > - L'assistant utilise une fiche déjà installée, `find-skills`, qui sait chercher d'autres fiches. Il cherche sur GitHub, un grand site de partage, et trouve `image-manipulation-image-magick`, qui retouche des images.
-> > - En lisant la fiche, on découvre qu'elle a besoin d'un logiciel, ImageMagick. Il n'est pas installé sur la machine d'accès : la réduction de l'image échoue. Une fiche explique comment faire, mais elle n'apporte pas l'outil.
-> > - Une fiche trouvée sur internet a été écrite par un inconnu, et l'assistant suivra ses instructions. Lisez-la toujours avant de l'installer, et gardez les autorisations « demander » de l'exercice G7 : elles vous laissent le dernier mot.
-
-> [!question] G10c · La recette dans un tableur Excel (pour aller plus loin · 35 min · après la séance 3)
-> On ajoute une deuxième fiche de savoir-faire, pour les fichiers Excel, puis on s'en sert pour mettre la recette de G10 dans un tableur.
->
-> 1. Dans le dossier `cuisine`, avec le Qwen 3.8, demandez : `find a skill for excel files`. Faites-vous expliquer la fiche trouvée avant d'accepter son installation, puis tapez `/skills`.
-> 2. Demandez ensuite :
->
-> ```
-> À partir de la recette de crêpes ajustée pour 10 personnes, fabrique un
-> fichier recette.xlsx avec deux feuilles :
-> - "Recette" : le nombre de personnes de la recette (4) et le nombre voulu (10),
->   le coefficient, puis un tableau Ingrédient / Unité / Pour 4 / Pour 10, où la
->   colonne Pour 10 est calculée par des formules à partir du coefficient ;
-> - "Courses" : la liste de courses par rayon, qui reprend les quantités de la
->   feuille Recette.
-> ```
->
-> Récupérez le fichier `recette.xlsx` sur votre ordinateur, comme la page web de G2, et ouvrez-le dans Excel ou LibreOffice. Changez le nombre de personnes voulues : que se passe-t-il ?
->
-> > [!success]- Ce qu'il faut observer
-> > - L'assistant trouve la fiche `xlsx`, publiée par Anthropic. En la lisant, on découvre qu'elle a besoin du langage Python et de modules spécialisés. Sur la machine d'accès, l'assistant n'a pas le droit de lancer Python : il écrit le programme et le fait exécuter sur le serveur de l'INSA par l'assistant de calcul (G13), qui rapporte le fichier.
-> > - La fiche impose ses règles : par exemple, des **formules** plutôt que des nombres recopiés. Le tableau ressemble à ceci :
-> >
-> > | Cellule | Contenu | Valeur affichée |
-> > |---|---|---|
-> > | B1 | Personnes de la recette | 4 |
-> > | B2 | Personnes voulues | 10 |
-> > | B3 | `=B2/B1` | 2,5 |
-> > | D6 | Farine : `=ROUND(C6*$B$3,-1)` | 630 |
-> > | D7 | Œufs : `=ROUNDUP(C7*$B$3,0)` | 8 |
-> > | D8 | Lait (cl) : `=C8*$B$3` | 125 |
-> > | D9 | Sel (pincées) : `=ROUNDUP(C9*$B$3,0)` | 3 |
-> >
-> > - Si vous remplacez 10 par 6 dans la case B2, toutes les quantités et la liste de courses se mettent à jour d'elles-mêmes : c'est l'intérêt des formules.
-> > - Une étape de vérification de la fiche a besoin d'un logiciel absent de la machine (LibreOffice). Ce n'est pas grave ici : le tableur refait les calculs à l'ouverture du fichier. Mais c'est une nouvelle preuve qu'une fiche toute faite suppose des outils qu'il faut avoir.
 
 ## Séance 3
 
@@ -1110,16 +1005,123 @@ Le vocabulaire n'est pas normalisé. Ce qui distingue les mécanismes, c'est le 
 #généraliste
 
 > [!abstract] À la fin de la séance, vous savez
+> - donner à l'assistant une fiche de savoir-faire qu'il ne sort qu'au besoin ;
 > - faire préparer un plan avant de laisser l'assistant agir ;
 > - expliquer pourquoi on confie une partie du travail à un assistant spécialisé ;
 > - créer un assistant de recherche sur le web avec le petit modèle.
 
 | Durée | Activité |
 |---|---|
-| 0:00–0:30 | Plusieurs assistants, plusieurs rôles |
-| 0:30–1:10 | Exercice G11 : préparer avant d'agir |
-| 1:10–2:20 | Exercice G12 : un assistant de recherche sur le web |
-| 2:20–3:00 | G13 : démonstration, confier un calcul à une autre machine |
+| 0:00–0:35 | Les fiches de savoir-faire. Exercice G10 : une recette sur mesure |
+| 0:35–1:00 | Plusieurs assistants, plusieurs rôles |
+| 1:00–1:35 | Exercice G11 : préparer avant d'agir |
+| 1:35–2:35 | Exercice G12 : un assistant de recherche sur le web |
+| 2:35–3:00 | G13 : démonstration, confier un calcul à une autre machine |
+
+#### Les fiches de savoir-faire (skills)
+
+La fiche de consignes (G6) est relue à chaque étape : elle occupe toujours de la place dans la mémoire de travail. Pour un savoir-faire dont on ne se sert que de temps en temps, opencode propose des **fiches de savoir-faire**, appelées *skills*. L'assistant ne garde en mémoire que leur titre et une phrase qui dit à quoi elles servent. Il ne sort la fiche complète que lorsqu'une demande correspond à cette phrase, comme on ouvre un livre de recettes à la bonne page seulement quand on cuisine.
+
+> [!question] G10 · Une recette sur mesure (réglage · 35 min)
+> Créez un dossier `cuisine`, ouvrez opencode et choisissez le modèle **Qwen 3.8** avec `/models`. Demandez-lui de créer la fiche de savoir-faire :
+>
+> ```
+> Crée une skill recette-ajustee dans le projet, dans le fichier
+> .agents/skills/recette-ajustee/SKILL.md, avec exactement ce contenu :
+> ```
+>
+> ```
+> ---
+> name: recette-ajustee
+> description: Adapte une recette de cuisine à un nombre de personnes et produit la liste de courses. À utiliser dès qu'on demande d'ajuster une recette, de changer le nombre de personnes ou de préparer les courses d'un repas.
+> ---
+> 1. Calcule le coefficient : personnes voulues ÷ personnes de la recette.
+> 2. Multiplie chaque quantité. Arrondis à l'unité ce qui ne se coupe pas
+>    (œufs, citrons, pincées) ; arrondis les grammes à 10 g près.
+> 3. Écris la recette ajustée, puis la liste de courses regroupée par rayon :
+>    frais, épicerie, fruits et légumes.
+> 4. Termine par une ligne : « Coefficient appliqué : × … ».
+> ```
+>
+> Quittez et rouvrez opencode, puis tapez `/skills` : la fiche `recette-ajustee` doit apparaître. Demandez ensuite :
+>
+> ```
+> Voici ma recette de crêpes pour 4 personnes : 250 g de farine, 3 œufs,
+> 50 cl de lait, 1 pincée de sel. Adapte-la pour 10 personnes et fais-moi
+> la liste de courses.
+> ```
+>
+> > [!success]- Ce qu'il faut observer
+> > Vous devez obtenir à peu près ceci :
+> >
+> > ```
+> > Crêpes pour 10 personnes
+> > - 630 g de farine
+> > - 8 œufs
+> > - 125 cl de lait (1,25 l)
+> > - 3 pincées de sel
+> >
+> > Liste de courses
+> > - Frais : 8 œufs, 1,25 l de lait
+> > - Épicerie : 630 g de farine, sel
+> > - Fruits et légumes : rien
+> >
+> > Coefficient appliqué : × 2,5
+> > ```
+> >
+> > - L'assistant a reconnu une demande de cuisine et a sorti la fiche au bon moment. Dans l'enregistrement de la conversation (`/export`), on voit l'action `skill` juste avant la réponse.
+> > - Les règles de la fiche sont respectées : 8 œufs et non 7,5, la farine arrondie à 630 g, les courses rangées par rayon, et la ligne finale du coefficient.
+> > - Faites la même demande dans un autre dossier, sans la fiche : la présentation change, et des « 7,5 œufs » peuvent apparaître.
+> > - Si l'assistant n'utilise pas la fiche, demandez-le explicitement : *Utilise la skill recette-ajustee.* La phrase de description est essentielle : c'est elle qui permet à l'assistant de savoir quand sortir la fiche.
+
+> [!question] G10b · Trouver une fiche de savoir-faire toute faite (pour aller plus loin · 25 min)
+> Des fiches de savoir-faire écrites par d'autres sont partagées sur internet. Avec le Qwen 3.8, demandez (la demande se fait en anglais, la langue de ces fiches) :
+>
+> ```
+> find a skill for png processing
+> ```
+>
+> Regardez ce que fait l'assistant. **Avant d'accepter l'installation**, demandez-lui : *Montre-moi le contenu de cette skill et explique-moi ce qu'elle fait.* Une fois la fiche installée, tapez `/skills`, puis demandez : *Réduis l'image photo.png de moitié.*
+>
+> > [!success]- Ce qu'il faut observer
+> > - L'assistant utilise une fiche déjà installée, `find-skills`, qui sait chercher d'autres fiches. Il cherche sur GitHub, un grand site de partage, et trouve `image-manipulation-image-magick`, qui retouche des images.
+> > - En lisant la fiche, on découvre qu'elle a besoin d'un logiciel, ImageMagick. Il n'est pas installé sur la machine d'accès : la réduction de l'image échoue. Une fiche explique comment faire, mais elle n'apporte pas l'outil.
+> > - Une fiche trouvée sur internet a été écrite par un inconnu, et l'assistant suivra ses instructions. Lisez-la toujours avant de l'installer, et gardez les autorisations « demander » de l'exercice G7 : elles vous laissent le dernier mot.
+
+> [!question] G10c · La recette dans un tableur Excel (pour aller plus loin · 35 min · après G13)
+> On ajoute une deuxième fiche de savoir-faire, pour les fichiers Excel, puis on s'en sert pour mettre la recette de G10 dans un tableur.
+>
+> 1. Dans le dossier `cuisine`, avec le Qwen 3.8, demandez : `find a skill for excel files`. Faites-vous expliquer la fiche trouvée avant d'accepter son installation, puis tapez `/skills`.
+> 2. Demandez ensuite :
+>
+> ```
+> À partir de la recette de crêpes ajustée pour 10 personnes, fabrique un
+> fichier recette.xlsx avec deux feuilles :
+> - "Recette" : le nombre de personnes de la recette (4) et le nombre voulu (10),
+>   le coefficient, puis un tableau Ingrédient / Unité / Pour 4 / Pour 10, où la
+>   colonne Pour 10 est calculée par des formules à partir du coefficient ;
+> - "Courses" : la liste de courses par rayon, qui reprend les quantités de la
+>   feuille Recette.
+> ```
+>
+> Récupérez le fichier `recette.xlsx` sur votre ordinateur, comme la page web de G2, et ouvrez-le dans Excel ou LibreOffice. Changez le nombre de personnes voulues : que se passe-t-il ?
+>
+> > [!success]- Ce qu'il faut observer
+> > - L'assistant trouve la fiche `xlsx`, publiée par Anthropic. En la lisant, on découvre qu'elle a besoin du langage Python et de modules spécialisés. Sur la machine d'accès, l'assistant n'a pas le droit de lancer Python : il écrit le programme et le fait exécuter sur le serveur de l'INSA par l'assistant de calcul (G13), qui rapporte le fichier.
+> > - La fiche impose ses règles : par exemple, des **formules** plutôt que des nombres recopiés. Le tableau ressemble à ceci :
+> >
+> > | Cellule | Contenu | Valeur affichée |
+> > |---|---|---|
+> > | B1 | Personnes de la recette | 4 |
+> > | B2 | Personnes voulues | 10 |
+> > | B3 | `=B2/B1` | 2,5 |
+> > | D6 | Farine : `=ROUND(C6*$B$3,-1)` | 630 |
+> > | D7 | Œufs : `=ROUNDUP(C7*$B$3,0)` | 8 |
+> > | D8 | Lait (cl) : `=C8*$B$3` | 125 |
+> > | D9 | Sel (pincées) : `=ROUNDUP(C9*$B$3,0)` | 3 |
+> >
+> > - Si vous remplacez 10 par 6 dans la case B2, toutes les quantités et la liste de courses se mettent à jour d'elles-mêmes : c'est l'intérêt des formules.
+> > - Une étape de vérification de la fiche a besoin d'un logiciel absent de la machine (LibreOffice). Ce n'est pas grave ici : le tableur refait les calculs à l'ouverture du fichier. Mais c'est une nouvelle preuve qu'une fiche toute faite suppose des outils qu'il faut avoir.
 
 #### Plusieurs assistants, plusieurs rôles
 
@@ -1132,13 +1134,13 @@ Exemple : *Lance 3 assistants pour comparer le prix des yaourts chez Auchan, Lec
 
 #### Exercices
 
-> [!question] G11 · Préparer avant d'agir (manipulation · 40 min)
+> [!question] G11 · Préparer avant d'agir (manipulation · 35 min)
 > Dans un nouveau dossier `convertisseur`, ouvrez opencode, appuyez sur <kbd>Shift</kbd>+<kbd>Tab</kbd> (touche majuscule et touche tabulation) pour passer en mode **Plan** et demandez : *Prépare le plan d'une page web qui convertit des euros en dollars, avec un taux fixe de 1 € = 1,10 $.* Vérifiez qu'aucun fichier n'a été créé. Repassez en mode **Build** avec <kbd>Shift</kbd>+<kbd>Tab</kbd> et demandez : *Applique le plan.*
 >
 > > [!success]- Ce qu'il faut observer
 > > En mode Plan, l'assistant décrit ce qu'il compte faire (un seul fichier, un champ en euros, le résultat en dollars, la formule) sans rien écrire. En mode Build, il garde le plan en mémoire et l'exécute. Relire le plan avant de dire « applique » permet de corriger un malentendu avant qu'il ne coûte du temps.
 
-> [!question] G12 · Un assistant de recherche sur le web (réglage · 70 min)
+> [!question] G12 · Un assistant de recherche sur le web (réglage · 60 min)
 > Un assistant spécialisé se décrit dans un simple fichier texte. Plutôt que de l'écrire vous-même, demandez à l'assistant principal de le créer :
 >
 > ```
@@ -1182,7 +1184,7 @@ Exemple : *Lance 3 assistants pour comparer le prix des yaourts chez Auchan, Lec
 > > - L'assistant principal confie la recherche à `web-explore` et reçoit seulement sa réponse courte.
 > > - Le petit modèle se trompe plus souvent. Il faut lui donner des étapes numérotées, simples et peu nombreuses : c'est pourquoi on garde vos instructions 1, 2 et 3.
 
-> [!question] G13 · Confier un calcul à une autre machine (démonstration · 40 min)
+> [!question] G13 · Confier un calcul à une autre machine (démonstration · 25 min)
 > Sur la machine de TP, l'assistant n'a pas le droit de lancer lui-même des programmes Python. Un assistant spécialisé, préparé par l'enseignant, envoie le programme au serveur de l'INSA, le lance là-bas et rapporte le résultat. Démonstration : à partir d'un fichier de notes, l'assistant écrit un petit programme de calcul de moyenne et le fait exécuter à distance.
 >
 > > [!success]- Ce qu'il faut observer
@@ -1826,7 +1828,7 @@ Quatre projets à mener en binôme. Tous suivent la même démarche : on écrit 
 > [!question] P4 · Bioscience : analyser des séquences d'ADN (projet · 90 min)
 > À faire en utilisant : [https://github.com/GPTomics/bioSkills](https://github.com/GPTomics/bioSkills).
 >
-> Ce dépôt rassemble des fiches de savoir-faire (skills, voir la séance 2) en biologie : lire des fichiers de séquences, calculer des statistiques, traduire un gène en protéine, etc. On en installe quelques-unes, puis on fait analyser trois courtes séquences d'ADN par l'assistant.
+> Ce dépôt rassemble des fiches de savoir-faire (skills, voir la séance 3) en biologie : lire des fichiers de séquences, calculer des statistiques, traduire un gène en protéine, etc. On en installe quelques-unes, puis on fait analyser trois courtes séquences d'ADN par l'assistant.
 >
 > **Le fichier fourni**
 >

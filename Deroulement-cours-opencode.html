@@ -181,7 +181,6 @@ html{scroll-behavior:smooth}
   <ol>
     <li><a href="#gp-s1">1 · Découvrir l'assistant</a></li>
     <li><a href="#gp-s2">2 · Ce qu'il voit et retient</a></li>
-    <li><a href="#gp-skills">Fiches de savoir-faire</a></li>
     <li><a href="#gp-s3">3 · Assistants spécialisés</a></li>
     <li><a href="#gp-s4">4 · Reprendre et réparer</a></li>
   </ol>
@@ -1678,8 +1677,8 @@ Pourquoi as-tu modifié cette ligne ? Qu'est-ce qui casse si je l'enlève ?</cod
 <thead><tr><th>Séance</th><th>Thème</th><th>Ce que vous apprenez</th><th>Ce que vous emportez</th></tr></thead>
 <tbody>
 <tr><td class="t">1</td><td><b>Découvrir l'assistant</b></td><td>Poser une question ou confier une tâche, voir l'assistant travailler</td><td>Une petite page web créée par l'assistant</td></tr>
-<tr><td class="t">2</td><td><b>Ce que l'assistant voit et retient</b></td><td>La mémoire de travail, la fiche de consignes, les autorisations, le retour en arrière, les fiches de savoir-faire</td><td>Votre fiche de consignes</td></tr>
-<tr><td class="t">3</td><td><b>Des assistants spécialisés</b></td><td>Préparer avant d'agir, confier une recherche à un petit assistant</td><td>Un assistant de recherche sur le web</td></tr>
+<tr><td class="t">2</td><td><b>Ce que l'assistant voit et retient</b></td><td>La mémoire de travail, la fiche de consignes, les autorisations, le retour en arrière</td><td>Votre fiche de consignes</td></tr>
+<tr><td class="t">3</td><td><b>Des assistants spécialisés</b></td><td>Les fiches de savoir-faire, préparer avant d'agir, confier une recherche à un petit assistant</td><td>Un assistant de recherche sur le web</td></tr>
 <tr><td class="t">4</td><td><b>Reprendre et réparer</b></td><td>Retrouver une conversation, redémarrer proprement, mener un projet</td><td>Un quiz, une boîte en papier, un emploi du temps ou une analyse d'ADN</td></tr>
 </tbody></table></div>
 <div class="note"><p>Un mot vous semble obscur ? Le <a href="#gp-lexique">lexique</a> en fin de cours donne, pour chaque terme, le mot employé ici et le mot du métier.</p></div>
@@ -1953,7 +1952,7 @@ que tu repères dans le code.</code></pre>
 <tr><td class="t">1:05–1:35</td><td>Exercice G7 : demander la permission</td></tr>
 <tr><td class="t">1:35–2:00</td><td>Exercice G8 : revenir en arrière</td></tr>
 <tr><td class="t">2:00–2:25</td><td>Exercice G9 : une question à côté avec <code>/btw</code></td></tr>
-<tr><td class="t">2:25–3:00</td><td>Les fiches de savoir-faire. Exercice G10 : une recette sur mesure</td></tr>
+<tr><td class="t">2:25–3:00</td><td>Bilan de la séance et rattrapage des exercices</td></tr>
 </tbody></table></div>
 
 <h3>Ce que le modèle reçoit à chaque fois</h3>
@@ -2052,6 +2051,24 @@ que tu repères dans le code.</code></pre>
 </details>
 </div>
 
+<!-- ============ GP S3 ============ -->
+<h2 id="gp-s3">Séance 3 · Des assistants spécialisés</h2>
+<div class="goals"><h4>À la fin de la séance, vous savez</h4><ul>
+<li>donner à l'assistant une fiche de savoir-faire qu'il ne sort qu'au besoin ;</li>
+<li>faire préparer un plan avant de laisser l'assistant agir ;</li>
+<li>expliquer pourquoi on confie une partie du travail à un assistant spécialisé ;</li>
+<li>créer un assistant de recherche sur le web avec le petit modèle.</li>
+</ul></div>
+<div class="tbl"><table>
+<thead><tr><th>Durée</th><th>Activité</th></tr></thead>
+<tbody>
+<tr><td class="t">0:00–0:35</td><td>Les fiches de savoir-faire. Exercice G10 : une recette sur mesure</td></tr>
+<tr><td class="t">0:35–1:00</td><td>Plusieurs assistants, plusieurs rôles</td></tr>
+<tr><td class="t">1:00–1:35</td><td>Exercice G11 : préparer avant d'agir</td></tr>
+<tr><td class="t">1:35–2:35</td><td>Exercice G12 : un assistant de recherche sur le web</td></tr>
+<tr><td class="t">2:35–3:00</td><td>G13 : démonstration, confier un calcul à une autre machine</td></tr>
+</tbody></table></div>
+
 <h3 id="gp-skills">Les fiches de savoir-faire (skills)</h3>
 <p>La fiche de consignes (G6) est relue à chaque étape : elle occupe toujours de la place dans la mémoire de travail. Pour un savoir-faire dont on ne se sert que de temps en temps, opencode propose des <b>fiches de savoir-faire</b>, appelées <i>skills</i>. L'assistant ne garde en mémoire que leur titre et une phrase qui dit à quoi elles servent. Il ne sort la fiche complète que lorsqu'une demande correspond à cette phrase, comme on ouvre un livre de recettes à la bonne page seulement quand on cuisine.</p>
 
@@ -2112,7 +2129,7 @@ Coefficient appliqué : × 2,5</code></pre>
 </div>
 
 <div class="ex" id="gp-g10c">
-<h4><span class="id">G10c</span> La recette dans un tableur Excel <span class="lvl">pour aller plus loin · 35 min · après la séance 3</span></h4>
+<h4><span class="id">G10c</span> La recette dans un tableur Excel <span class="lvl">pour aller plus loin · 35 min · après G13</span></h4>
 <p>On ajoute une deuxième fiche de savoir-faire, pour les fichiers Excel, puis on s'en sert pour mettre la recette de G10 dans un tableur.</p>
 <ol>
 <li>Dans le dossier <code>cuisine</code>, avec le Qwen 3.8, demandez : <code>find a skill for excel files</code>. Faites-vous expliquer la fiche trouvée avant d'accepter son installation, puis tapez <code>/skills</code>.</li>
@@ -2149,22 +2166,6 @@ fichier recette.xlsx avec deux feuilles :
 </details>
 </div>
 
-<!-- ============ GP S3 ============ -->
-<h2 id="gp-s3">Séance 3 · Des assistants spécialisés</h2>
-<div class="goals"><h4>À la fin de la séance, vous savez</h4><ul>
-<li>faire préparer un plan avant de laisser l'assistant agir ;</li>
-<li>expliquer pourquoi on confie une partie du travail à un assistant spécialisé ;</li>
-<li>créer un assistant de recherche sur le web avec le petit modèle.</li>
-</ul></div>
-<div class="tbl"><table>
-<thead><tr><th>Durée</th><th>Activité</th></tr></thead>
-<tbody>
-<tr><td class="t">0:00–0:30</td><td>Plusieurs assistants, plusieurs rôles</td></tr>
-<tr><td class="t">0:30–1:10</td><td>Exercice G11 : préparer avant d'agir</td></tr>
-<tr><td class="t">1:10–2:20</td><td>Exercice G12 : un assistant de recherche sur le web</td></tr>
-<tr><td class="t">2:20–3:00</td><td>G13 : démonstration, confier un calcul à une autre machine</td></tr>
-</tbody></table></div>
-
 <h3>Plusieurs assistants, plusieurs rôles</h3>
 <p>opencode a deux modes principaux, que l'on change avec les touches <kbd>Shift</kbd>+<kbd>Tab</kbd> : <b>Plan</b> réfléchit et propose sans rien toucher, <b>Build</b> agit. Il peut aussi confier une partie du travail à des <b>assistants spécialisés</b>. Chacun a sa propre mémoire de travail et ses propres autorisations, et il peut utiliser un autre modèle.</p>
 <figure id="fig-g6">
@@ -2191,7 +2192,7 @@ fichier recette.xlsx avec deux feuilles :
 
 <h3>Exercices</h3>
 <div class="ex" id="gp-g11">
-<h4><span class="id">G11</span> Préparer avant d'agir <span class="lvl">manipulation · 40 min</span></h4>
+<h4><span class="id">G11</span> Préparer avant d'agir <span class="lvl">manipulation · 35 min</span></h4>
 <p>Dans un nouveau dossier <code>convertisseur</code>, ouvrez opencode, appuyez sur <kbd>Shift</kbd>+<kbd>Tab</kbd> (touche majuscule et touche tabulation) pour passer en mode <b>Plan</b> et demandez : <i>Prépare le plan d'une page web qui convertit des euros en dollars, avec un taux fixe de 1 € = 1,10 $.</i> Vérifiez qu'aucun fichier n'a été créé. Repassez en mode <b>Build</b> avec <kbd>Shift</kbd>+<kbd>Tab</kbd> et demandez : <i>Applique le plan.</i></p>
 <details><summary>Ce qu'il faut observer</summary>
 <p>En mode Plan, l'assistant décrit ce qu'il compte faire (un seul fichier, un champ en euros, le résultat en dollars, la formule) sans rien écrire. En mode Build, il garde le plan en mémoire et l'exécute. Relire le plan avant de dire « applique » permet de corriger un malentendu avant qu'il ne coûte du temps.</p>
@@ -2199,7 +2200,7 @@ fichier recette.xlsx avec deux feuilles :
 </div>
 
 <div class="ex" id="gp-g12">
-<h4><span class="id">G12</span> Un assistant de recherche sur le web <span class="lvl">réglage · 70 min</span></h4>
+<h4><span class="id">G12</span> Un assistant de recherche sur le web <span class="lvl">réglage · 60 min</span></h4>
 <p>Un assistant spécialisé se décrit dans un simple fichier texte. Plutôt que de l'écrire vous-même, demandez à l'assistant principal de le créer :</p>
 <pre><code>Crée un agent web-explore qui permet de chercher et résumer des pages web
 sans modifier les fichiers. Pose-moi les questions de permission et choisis
@@ -2239,7 +2240,7 @@ Ne devine jamais le contenu d'une page que tu n'as pas lue.</code></pre>
 </div>
 
 <div class="ex" id="gp-g13">
-<h4><span class="id">G13</span> Confier un calcul à une autre machine <span class="lvl">démonstration · 40 min</span></h4>
+<h4><span class="id">G13</span> Confier un calcul à une autre machine <span class="lvl">démonstration · 25 min</span></h4>
 <p>Sur la machine de TP, l'assistant n'a pas le droit de lancer lui-même des programmes Python. Un assistant spécialisé, préparé par l'enseignant, envoie le programme au serveur de l'INSA, le lance là-bas et rapporte le résultat. Démonstration : à partir d'un fichier de notes, l'assistant écrit un petit programme de calcul de moyenne et le fait exécuter à distance.</p>
 <details><summary>Ce qu'il faut observer</summary>
 <p>Le travail se partage en trois temps : l'assistant principal écrit le programme, l'assistant de calcul l'exécute ailleurs sans pouvoir le modifier, puis le résultat revient. Si le calcul échoue, c'est l'assistant principal qui corrige. Ce partage des rôles est réutilisé dans le projet « emploi du temps ».</p>
@@ -2482,7 +2483,7 @@ Découpe = trait plein. Pli = trait pointillé.
 <div class="ex" id="gp-p4">
 <h4><span class="id">P4</span> Bioscience : analyser des séquences d'ADN <span class="lvl">projet · 90 min</span></h4>
 <p>À faire en utilisant : <a href="https://github.com/GPTomics/bioSkills">https://github.com/GPTomics/bioSkills</a>.</p>
-<p>Ce dépôt rassemble des fiches de savoir-faire (skills, voir <a href="#gp-skills">la séance 2</a>) en biologie : lire des fichiers de séquences, calculer des statistiques, traduire un gène en protéine, etc. On en installe quelques-unes, puis on fait analyser trois courtes séquences d'ADN par l'assistant.</p>
+<p>Ce dépôt rassemble des fiches de savoir-faire (skills, voir <a href="#gp-skills">la séance 3</a>) en biologie : lire des fichiers de séquences, calculer des statistiques, traduire un gène en protéine, etc. On en installe quelques-unes, puis on fait analyser trois courtes séquences d'ADN par l'assistant.</p>
 <h4>Le fichier fourni</h4>
 <p>Un fichier <code>sequences.fasta</code>, au format texte habituel en biologie : une ligne de titre qui commence par <code>&gt;</code>, puis la séquence.</p>
 <pre><code>&gt;gene1 exemple court

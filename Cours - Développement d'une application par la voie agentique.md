@@ -78,7 +78,7 @@ Aucune connaissance en programmation n'est demandée. Les quelques commandes à 
 | 1 | **Découvrir l'assistant** | Poser une question ou confier une tâche, voir l'assistant travailler | Une petite page web créée par l'assistant |
 | 2 | **Ce que l'assistant voit et retient** | La mémoire de travail, la fiche de consignes, les autorisations, le retour en arrière, les fiches de savoir-faire | Votre fiche de consignes |
 | 3 | **Des assistants spécialisés** | Préparer avant d'agir, confier une recherche à un petit assistant | Un assistant de recherche sur le web |
-| 4 | **Reprendre et réparer** | Retrouver une conversation, redémarrer proprement, mener un projet | Une boîte en papier ou un emploi du temps |
+| 4 | **Reprendre et réparer** | Retrouver une conversation, redémarrer proprement, mener un projet | Un quiz, une boîte en papier, un emploi du temps ou une analyse d'ADN |
 
 > [!note]
 > Un mot vous semble obscur ? Le lexique en fin de cours donne, pour chaque terme, le mot employé ici et le mot du métier.
@@ -1326,8 +1326,8 @@ Exemple : *Lance 3 assistants pour comparer le prix des yaourts chez Auchan, Lec
 |---|---|
 | 0:00–0:30 | Exercice G14 : retrouver son travail |
 | 0:30–1:00 | Exercice G15 : quand ça ne marche plus |
-| 1:00–1:15 | Faire du ménage : sessions, serveur de fond, `/pair` |
-| 1:15–2:50 | Projet au choix : boîte en papier ou emploi du temps |
+| 1:00–1:15 | Exercice G16 : faire du ménage (sessions, serveur de fond, `/pair`) |
+| 1:15–2:50 | Projet au choix : le quiz d'ingénierie (G17), ou un projet P1 à P3 (boîte en papier, emploi du temps, bioscience) |
 | 2:50–3:00 | Bilan : au fil de la conversation ou avec un cahier des charges ? |
 
 > [!question] G14 · Retrouver son travail (manipulation · 30 min)
@@ -1356,32 +1356,61 @@ Exemple : *Lance 3 assistants pour comparer le prix des yaourts chez Auchan, Lec
 > >
 > > Deux réflexes : **faire une copie** d'un fichier de réglages avant de le modifier (vous pouvez demander à l'assistant de le faire), et **ne jamais supprimer** vous-même les dossiers d'opencode, car vos conversations y sont rangées.
 
-#### Faire du ménage
+> [!question] G16 · Faire du ménage (manipulation · 15 min)
+> Au fil des séances, opencode accumule des conversations et laisse tourner un programme en arrière-plan. Voici comment repartir proprement. Ces commandes se tapent dans la fenêtre de commande, pas dans opencode.
+>
+> **Supprimer des conversations enregistrées**
+>
+> ```
+> opencode session list                   # liste les conversations du dossier, avec leur identifiant
+> opencode session delete <sessionId>     # supprime la conversation qui porte cet identifiant
+> ```
+>
+> Remplacez `<sessionId>` par l'identifiant affiché par la première commande. Comme pour `/sessions`, la liste ne montre que les conversations du dossier dans lequel vous êtes.
+>
+> **Repartir de zéro**
+>
+> À chaque démarrage, opencode lance un serveur qui continue de tourner en arrière-plan, même quand on a fermé la fenêtre. Pour être sûr de repartir de zéro, arrêtez tous les programmes opencode :
+>
+> ```
+> pkill -f opencode
+> ```
+>
+> Cette commande ferme aussi toutes vos fenêtres opencode encore ouvertes : enregistrez votre travail avant. Elle n'arrête que vos propres programmes, pas ceux des autres utilisateurs de la machine. Le serveur redémarre tout seul au prochain lancement d'`opencode`, et vos conversations enregistrées sont conservées.
+>
+> **La commande `/pair`**
+>
+> Dans opencode, `/pair` (ou `/web`) sert à **relier un autre appareil** au serveur d'opencode. Elle affiche une adresse de connexion qui contient un code. En l'ouvrant dans un navigateur, on retrouve ses conversations ailleurs que dans la fenêtre de commande. Cette adresse donne accès à votre opencode : ne la partagez pas.
+>
+> **À vous :** listez les conversations du dossier `courses` et supprimez-en une dont vous n'avez plus besoin. Vérifiez ensuite avec `/sessions` dans opencode qu'elle a disparu.
 
-Au fil des séances, opencode accumule des conversations et laisse tourner un programme en arrière-plan. Voici comment repartir proprement. Ces commandes se tapent dans la fenêtre de commande, pas dans opencode.
-
-##### Supprimer des conversations enregistrées
-
-```
-opencode session list                   # liste les conversations du dossier, avec leur identifiant
-opencode session delete <sessionId>     # supprime la conversation qui porte cet identifiant
-```
-
-Remplacez `<sessionId>` par l'identifiant affiché par la première commande. Comme pour `/sessions`, la liste ne montre que les conversations du dossier dans lequel vous êtes.
-
-##### Repartir de zéro
-
-À chaque démarrage, opencode lance un serveur qui continue de tourner en arrière-plan, même quand on a fermé la fenêtre. Pour être sûr de repartir de zéro, arrêtez tous les programmes opencode :
-
-```
-pkill -f opencode
-```
-
-Cette commande ferme aussi toutes vos fenêtres opencode encore ouvertes : enregistrez votre travail avant. Elle n'arrête que vos propres programmes, pas ceux des autres utilisateurs de la machine. Le serveur redémarre tout seul au prochain lancement d'`opencode`, et vos conversations enregistrées sont conservées.
-
-##### La commande `/pair`
-
-Dans opencode, `/pair` (ou `/web`) sert à **relier un autre appareil** au serveur d'opencode. Elle affiche une adresse de connexion qui contient un code. En l'ouvrant dans un navigateur, on retrouve ses conversations ailleurs que dans la fenêtre de commande. Cette adresse donne accès à votre opencode : ne la partagez pas.
+> [!question] G17 · Un quiz d'ingénierie avec un cahier des charges (projet · 70 min)
+> À deux, dans un dossier `quiz`, écrivez un fichier `SPEC.md` qui propose la génération d'un QCM dans un domaine d'ingénierie, à choisir dans la liste des départements de spécialité de l'INSA de Lyon : Biosciences (BS), Génie civil et urbanisme (GCU), Génie électrique (GE), Génie énergétique et environnement (GEN), Génie industriel (GI), Génie mécanique (GM), Informatique (IF), Science et génie des matériaux (SGM), Télécommunications, services et usages (TC).
+>
+> 1. Rédigez `SPEC.md` vous-mêmes, en une demi-page au plus : le domaine choisi, le nombre de questions, ce qui se passe quand on répond, ce qui s'affiche à la fin. Vous pouvez demander à l'assistant de relire votre texte, mais pas de l'écrire à votre place.
+> 2. Passez en mode Plan (<kbd>Shift</kbd>+<kbd>Tab</kbd>) et demandez : *Lis SPEC.md et propose un plan en petites étapes.*
+> 3. Passez en mode Build et faites réaliser le plan étape par étape. Après chaque étape, récupérez la page comme en G2 et vérifiez-la dans votre navigateur. Utilisez `/undo` si une étape se passe mal.
+> 4. **Relisez les questions et les bonnes réponses** : l'assistant peut se tromper sur le fond. Corrigez celles qui sont fausses.
+>
+> > [!success]- Ce qu'il faut obtenir
+> > Un exemple de cahier des charges :
+> >
+> > ```
+> > # Quiz de génie électrique
+> >
+> > Une page index.html qui pose 5 questions à choix multiple
+> > sur le génie électrique (loi d'Ohm, puissance, condensateur, transformateur, diode).
+> >
+> > - Une question à la fois, 3 réponses possibles.
+> > - Après un clic : vert si c'est juste, rouge sinon, puis un bouton "Suivante".
+> > - À la fin : le score "x / 5" et un bouton "Recommencer".
+> > - Tout dans un seul fichier, en français, sans rien télécharger d'internet.
+> > ```
+> >
+> > - Avec un cahier des charges précis, l'assistant fait moins d'allers-retours et respecte mieux les consignes (un seul fichier, 5 questions, le score à la fin).
+> > - Comparez avec un autre binôme qui a fait le même quiz **sans** cahier des charges, au fil de la conversation : nombre d'échanges, nombre de corrections, respect des consignes. C'est le sujet du bilan de la séance.
+> > - Une question fausse dans le quiz rappelle que l'assistant rédige avec assurance même quand il se trompe : c'est à vous de vérifier le contenu.
+> > - La version « Informaticien » du cours détaille la même démarche (exercice E17), avec une grille de notation.
 
 ## Mini-projets
 

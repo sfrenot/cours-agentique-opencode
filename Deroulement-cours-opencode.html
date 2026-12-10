@@ -183,7 +183,8 @@ html{scroll-behavior:smooth}
     <li><a href="#gp-skills">Fiches de savoir-faire</a></li>
     <li><a href="#gp-s3">3 · Assistants spécialisés</a></li>
     <li><a href="#gp-s4">4 · Reprendre et réparer</a></li>
-    <li><a href="#gp-menage">Faire du ménage</a></li>
+    <li><a href="#gp-g16">G16 · Faire du ménage</a></li>
+    <li><a href="#gp-g17">G17 · Quiz d'ingénierie</a></li>
   </ol>
   <p>Projets</p>
   <ol>
@@ -1679,7 +1680,7 @@ Pourquoi as-tu modifié cette ligne ? Qu'est-ce qui casse si je l'enlève ?</cod
 <tr><td class="t">1</td><td><b>Découvrir l'assistant</b></td><td>Poser une question ou confier une tâche, voir l'assistant travailler</td><td>Une petite page web créée par l'assistant</td></tr>
 <tr><td class="t">2</td><td><b>Ce que l'assistant voit et retient</b></td><td>La mémoire de travail, la fiche de consignes, les autorisations, le retour en arrière, les fiches de savoir-faire</td><td>Votre fiche de consignes</td></tr>
 <tr><td class="t">3</td><td><b>Des assistants spécialisés</b></td><td>Préparer avant d'agir, confier une recherche à un petit assistant</td><td>Un assistant de recherche sur le web</td></tr>
-<tr><td class="t">4</td><td><b>Reprendre et réparer</b></td><td>Retrouver une conversation, redémarrer proprement, mener un projet</td><td>Une boîte en papier ou un emploi du temps</td></tr>
+<tr><td class="t">4</td><td><b>Reprendre et réparer</b></td><td>Retrouver une conversation, redémarrer proprement, mener un projet</td><td>Un quiz, une boîte en papier, un emploi du temps ou une analyse d'ADN</td></tr>
 </tbody></table></div>
 <div class="note"><p>Un mot vous semble obscur ? Le <a href="#gp-lexique">lexique</a> en fin de cours donne, pour chaque terme, le mot employé ici et le mot du métier.</p></div>
 
@@ -2257,8 +2258,8 @@ Ne devine jamais le contenu d'une page que tu n'as pas lue.</code></pre>
 <tbody>
 <tr><td class="t">0:00–0:30</td><td>Exercice G14 : retrouver son travail</td></tr>
 <tr><td class="t">0:30–1:00</td><td>Exercice G15 : quand ça ne marche plus</td></tr>
-<tr><td class="t">1:00–1:15</td><td>Faire du ménage : sessions, serveur de fond, <code>/pair</code></td></tr>
-<tr><td class="t">1:15–2:50</td><td>Projet au choix : boîte en papier ou emploi du temps</td></tr>
+<tr><td class="t">1:00–1:15</td><td>Exercice G16 : faire du ménage (sessions, serveur de fond, <code>/pair</code>)</td></tr>
+<tr><td class="t">1:15–2:50</td><td>Projet au choix : le quiz d'ingénierie (G17), ou un projet P1 à P3 (boîte en papier, emploi du temps, bioscience)</td></tr>
 <tr><td class="t">2:50–3:00</td><td>Bilan : au fil de la conversation ou avec un cahier des charges ?</td></tr>
 </tbody></table></div>
 
@@ -2292,7 +2293,8 @@ Ne devine jamais le contenu d'une page que tu n'as pas lue.</code></pre>
 </details>
 </div>
 
-<h3 id="gp-menage">Faire du ménage</h3>
+<div class="ex" id="gp-g16">
+<h4><span class="id">G16</span> Faire du ménage <span class="lvl">manipulation · 15 min</span></h4>
 <p>Au fil des séances, opencode accumule des conversations et laisse tourner un programme en arrière-plan. Voici comment repartir proprement. Ces commandes se tapent dans la fenêtre de commande, pas dans opencode.</p>
 <h4>Supprimer des conversations enregistrées</h4>
 <pre><code>opencode session list                   # liste les conversations du dossier, avec leur identifiant
@@ -2304,6 +2306,37 @@ opencode session delete &lt;sessionId&gt;     # supprime la conversation qui por
 <p>Cette commande ferme aussi toutes vos fenêtres opencode encore ouvertes : enregistrez votre travail avant. Elle n'arrête que vos propres programmes, pas ceux des autres utilisateurs de la machine. Le serveur redémarre tout seul au prochain lancement d'<code>opencode</code>, et vos conversations enregistrées sont conservées.</p>
 <h4>La commande <code>/pair</code></h4>
 <p>Dans opencode, <code>/pair</code> (ou <code>/web</code>) sert à <b>relier un autre appareil</b> au serveur d'opencode. Elle affiche une adresse de connexion qui contient un code. En l'ouvrant dans un navigateur, on retrouve ses conversations ailleurs que dans la fenêtre de commande. Cette adresse donne accès à votre opencode : ne la partagez pas.</p>
+<p><b>À vous :</b> listez les conversations du dossier <code>courses</code> et supprimez-en une dont vous n'avez plus besoin. Vérifiez ensuite avec <code>/sessions</code> dans opencode qu'elle a disparu.</p>
+</div>
+
+<div class="ex" id="gp-g17">
+<h4><span class="id">G17</span> Un quiz d'ingénierie avec un cahier des charges <span class="lvl">projet · 70 min</span></h4>
+<p>À deux, dans un dossier <code>quiz</code>, écrivez un fichier <code>SPEC.md</code> qui propose la génération d'un QCM dans un domaine d'ingénierie, à choisir dans la liste des départements de spécialité de l'INSA de Lyon : Biosciences (BS), Génie civil et urbanisme (GCU), Génie électrique (GE), Génie énergétique et environnement (GEN), Génie industriel (GI), Génie mécanique (GM), Informatique (IF), Science et génie des matériaux (SGM), Télécommunications, services et usages (TC).</p>
+<ol>
+<li>Rédigez <code>SPEC.md</code> vous-mêmes, en une demi-page au plus : le domaine choisi, le nombre de questions, ce qui se passe quand on répond, ce qui s'affiche à la fin. Vous pouvez demander à l'assistant de relire votre texte, mais pas de l'écrire à votre place.</li>
+<li>Passez en mode Plan (<kbd>Shift</kbd>+<kbd>Tab</kbd>) et demandez : <i>Lis SPEC.md et propose un plan en petites étapes.</i></li>
+<li>Passez en mode Build et faites réaliser le plan étape par étape. Après chaque étape, récupérez la page comme en G2 et vérifiez-la dans votre navigateur. Utilisez <code>/undo</code> si une étape se passe mal.</li>
+<li><b>Relisez les questions et les bonnes réponses</b> : l'assistant peut se tromper sur le fond. Corrigez celles qui sont fausses.</li>
+</ol>
+<details><summary>Ce qu'il faut obtenir</summary>
+<p>Un exemple de cahier des charges :</p>
+<pre><code># Quiz de génie électrique
+
+Une page index.html qui pose 5 questions à choix multiple
+sur le génie électrique (loi d'Ohm, puissance, condensateur, transformateur, diode).
+
+- Une question à la fois, 3 réponses possibles.
+- Après un clic : vert si c'est juste, rouge sinon, puis un bouton "Suivante".
+- À la fin : le score "x / 5" et un bouton "Recommencer".
+- Tout dans un seul fichier, en français, sans rien télécharger d'internet.</code></pre>
+<ul>
+<li>Avec un cahier des charges précis, l'assistant fait moins d'allers-retours et respecte mieux les consignes (un seul fichier, 5 questions, le score à la fin).</li>
+<li>Comparez avec un autre binôme qui a fait le même quiz <b>sans</b> cahier des charges, au fil de la conversation : nombre d'échanges, nombre de corrections, respect des consignes. C'est le sujet du bilan de la séance.</li>
+<li>Une question fausse dans le quiz rappelle que l'assistant rédige avec assurance même quand il se trompe : c'est à vous de vérifier le contenu.</li>
+<li>La version « Informaticien » du cours détaille la même démarche (exercice E17), avec une grille de notation.</li>
+</ul>
+</details>
+</div>
 
 <!-- ============ GP PROJETS ============ -->
 <h2 id="gp-projets">Projets</h2>

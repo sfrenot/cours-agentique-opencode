@@ -1274,9 +1274,9 @@ Exemple : *Lance 3 assistants pour comparer le prix des yaourts chez Auchan, Lec
 > > On **déplace** plutôt qu'on ne supprime : un retour arrière reste possible. On arrête le service avant de toucher à la base, sinon il la réécrit. `opencode uninstall` conserve volontairement sessions, configuration et état. Au niveau 6, il faut refaire `opencode auth login` si les identifiants étaient stockés là.
 
 > [!question] E17 · Mini-projet : un quiz en approche ingénierie (projet · 70 min)
-> Par binôme, dans un dossier `quiz/` vierge :
+> Par binôme, dans un dossier `quiz/` vierge, écrire un fichier `SPEC.md` qui propose la génération d'un QCM dans un domaine d'ingénierie à choisir dans la liste des départements de spécialité de l'INSA de Lyon : Biosciences (BS), Génie civil et urbanisme (GCU), Génie électrique (GE), Génie énergétique et environnement (GEN), Génie industriel (GI), Génie mécanique (GM), Informatique (IF), Science et génie des matériaux (SGM), Télécommunications, services et usages (TC).
 >
-> 1. Écrire à la main `SPEC.md` (une demi-page au plus) et `AGENTS.md`, en reprenant E5.
+> 1. Écrire à la main `SPEC.md` (une demi-page au plus), qui fixe le domaine choisi, et `AGENTS.md`, en reprenant E5.
 > 2. En agent Plan : *Lis SPEC.md et propose un plan en étapes de moins de 50 lignes de code chacune.*
 > 3. En Build : réaliser étape par étape, vérifier dans le navigateur après chaque étape et utiliser `/undo` si besoin.
 > 4. Option : ajouter `check.py`, qui valide le fichier `questions.json`, et le faire exécuter par `remote-python`.
@@ -1287,7 +1287,9 @@ Exemple : *Lance 3 assistants pour comparer le prix des yaourts chez Auchan, Lec
 > > # Quiz HTML
 > >
 > > ## But
-> > Une page index.html autonome (aucune bibliothèque) qui pose 5 questions à choix multiple.
+> > Une page index.html autonome (aucune bibliothèque) qui pose 5 questions à choix multiple
+> > sur un domaine d'ingénierie : ici le Génie électrique (GE) de l'INSA de Lyon
+> > (loi d'Ohm, puissance, condensateur, transformateur, diode).
 > >
 > > ## Données
 > > questions.json : [{"q": "...", "choix": ["a","b","c"], "bonne": 1}, ...]

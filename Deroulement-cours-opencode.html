@@ -1152,9 +1152,9 @@ opencode service restart  # recharger après un changement de config globale</co
 
 <div class="ex" id="e17">
 <h4><span class="id">E17</span> Mini-projet : un quiz en approche ingénierie <span class="lvl">projet · 70 min</span></h4>
-<p>Par binôme, dans un dossier <code>quiz/</code> vierge :</p>
+<p>Par binôme, dans un dossier <code>quiz/</code> vierge, écrire un fichier <code>SPEC.md</code> qui propose la génération d'un QCM dans un domaine d'ingénierie à choisir dans la liste des départements de spécialité de l'INSA de Lyon : Biosciences (BS), Génie civil et urbanisme (GCU), Génie électrique (GE), Génie énergétique et environnement (GEN), Génie industriel (GI), Génie mécanique (GM), Informatique (IF), Science et génie des matériaux (SGM), Télécommunications, services et usages (TC).</p>
 <ol>
-<li>Écrire à la main <code>SPEC.md</code> (une demi-page au plus) et <code>AGENTS.md</code>, en reprenant E5.</li>
+<li>Écrire à la main <code>SPEC.md</code> (une demi-page au plus), qui fixe le domaine choisi, et <code>AGENTS.md</code>, en reprenant E5.</li>
 <li>En agent Plan : <i>Lis SPEC.md et propose un plan en étapes de moins de 50 lignes de code chacune.</i></li>
 <li>En Build : réaliser étape par étape, vérifier dans le navigateur après chaque étape et utiliser <code>/undo</code> si besoin.</li>
 <li>Option : ajouter <code>check.py</code>, qui valide le fichier <code>questions.json</code>, et le faire exécuter par <code>remote-python</code>.</li>
@@ -1164,7 +1164,9 @@ opencode service restart  # recharger après un changement de config globale</co
 <pre><code># Quiz HTML
 
 ## But
-Une page index.html autonome (aucune bibliothèque) qui pose 5 questions à choix multiple.
+Une page index.html autonome (aucune bibliothèque) qui pose 5 questions à choix multiple
+sur un domaine d'ingénierie : ici le Génie électrique (GE) de l'INSA de Lyon
+(loi d'Ohm, puissance, condensateur, transformateur, diode).
 
 ## Données
 questions.json : [{"q": "...", "choix": ["a","b","c"], "bonne": 1}, ...]

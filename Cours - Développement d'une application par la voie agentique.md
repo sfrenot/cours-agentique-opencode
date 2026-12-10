@@ -1327,7 +1327,7 @@ Exemple : *Lance 3 assistants pour comparer le prix des yaourts chez Auchan, Lec
 | 0:00–0:30 | Exercice G14 : retrouver son travail |
 | 0:30–1:00 | Exercice G15 : quand ça ne marche plus |
 | 1:00–1:15 | Exercice G16 : faire du ménage (sessions, serveur de fond, `/pair`) |
-| 1:15–2:50 | Projet au choix : P1 à P4 (boîte en papier, emploi du temps, bioscience, quiz d'ingénierie) |
+| 1:15–2:50 | Projet au choix : P1 à P4 (quiz d'ingénierie, boîte en papier, emploi du temps, bioscience) |
 | 2:50–3:00 | Bilan : au fil de la conversation ou avec un cahier des charges ? |
 
 > [!question] G14 · Retrouver son travail (manipulation · 30 min)
@@ -1718,7 +1718,35 @@ Quatre projets à mener en binôme. Tous suivent la même démarche : on écrit 
 > [!note]
 > **À savoir.** Ces modèles sont mauvais en géométrie et en casse-tête. On ne leur demande donc pas de « trouver » la solution de tête : on leur fait fabriquer le fichier ou le programme qui la produit, et on vérifie.
 
-> [!question] P1 · Une boîte en papier de 5 cm avec couvercle attaché (projet · 90 min)
+> [!question] P1 · Un quiz d'ingénierie avec un cahier des charges (projet · 70 min)
+> À deux, dans un dossier `quiz`, écrivez un fichier `SPEC.md` qui propose la génération d'un QCM dans un domaine d'ingénierie, à choisir dans la liste des départements de spécialité de l'INSA de Lyon : Biosciences (BS), Génie civil et urbanisme (GCU), Génie électrique (GE), Génie énergétique et environnement (GEN), Génie industriel (GI), Génie mécanique (GM), Informatique (IF), Science et génie des matériaux (SGM), Télécommunications, services et usages (TC).
+>
+> 1. Rédigez `SPEC.md` vous-mêmes, en une demi-page au plus : le domaine choisi, le nombre de questions, ce qui se passe quand on répond, ce qui s'affiche à la fin. Vous pouvez demander à l'assistant de relire votre texte, mais pas de l'écrire à votre place.
+> 2. Passez en mode Plan (<kbd>Shift</kbd>+<kbd>Tab</kbd>) et demandez : *Lis SPEC.md et propose un plan en petites étapes.*
+> 3. Passez en mode Build et faites réaliser le plan étape par étape. Après chaque étape, récupérez la page comme en G2 et vérifiez-la dans votre navigateur. Utilisez `/undo` si une étape se passe mal.
+> 4. **Relisez les questions et les bonnes réponses** : l'assistant peut se tromper sur le fond. Corrigez celles qui sont fausses.
+>
+> > [!success]- Ce qu'il faut obtenir
+> > Un exemple de cahier des charges :
+> >
+> > ```
+> > # Quiz de génie électrique
+> >
+> > Une page index.html qui pose 5 questions à choix multiple
+> > sur le génie électrique (loi d'Ohm, puissance, condensateur, transformateur, diode).
+> >
+> > - Une question à la fois, 3 réponses possibles.
+> > - Après un clic : vert si c'est juste, rouge sinon, puis un bouton "Suivante".
+> > - À la fin : le score "x / 5" et un bouton "Recommencer".
+> > - Tout dans un seul fichier, en français, sans rien télécharger d'internet.
+> > ```
+> >
+> > - Avec un cahier des charges précis, l'assistant fait moins d'allers-retours et respecte mieux les consignes (un seul fichier, 5 questions, le score à la fin).
+> > - Comparez avec un autre binôme qui a fait le même quiz **sans** cahier des charges, au fil de la conversation : nombre d'échanges, nombre de corrections, respect des consignes. C'est le sujet du bilan de la séance.
+> > - Une question fausse dans le quiz rappelle que l'assistant rédige avec assurance même quand il se trompe : c'est à vous de vérifier le contenu.
+> > - La version « Informaticien » du cours détaille la même démarche (exercice E17), avec une grille de notation.
+
+> [!question] P2 · Une boîte en papier de 5 cm avec couvercle attaché (projet · 90 min)
 > Faire produire un patron à imprimer, à taille réelle, d'une boîte en forme de cube de 5 cm de côté. Le couvercle est attaché au dos de la boîte et se ferme par un rabat glissé à l'avant. On découpe, on plie, on colle : la boîte doit se fermer.
 >
 > ![[schemas/figure-g7a.svg]]
@@ -1752,7 +1780,7 @@ Quatre projets à mener en binôme. Tous suivent la même démarche : on écrit 
 > >
 > > Pourquoi donner les positions ? Un petit modèle ne sait pas « imaginer » un patron, mais il recopie très bien un tableau. Erreurs fréquentes : un dessin en pixels au lieu de millimètres (la boîte imprimée n'a pas la bonne taille), un couvercle attaché au fond au lieu du dos, des pattes de collage oubliées, une impression réduite par le navigateur. La règle graduée détecte trois de ces quatre erreurs.
 
-> [!question] P2 · L'emploi du temps d'un département (projet · 2 × 90 min)
+> [!question] P3 · L'emploi du temps d'un département (projet · 2 × 90 min)
 > Construire l'emploi du temps d'une semaine pour plusieurs groupes d'étudiants, à partir de trois tableaux : les cours, les salles et les absences des enseignants. Les contraintes ci-dessous sont un exemple. Elles seront remplacées par celles du département.
 >
 > **Les règles à respecter (exemple)**
@@ -1795,7 +1823,7 @@ Quatre projets à mener en binôme. Tous suivent la même démarche : on écrit 
 > > - Essayez d'ajouter une absence qui rend l'emploi du temps impossible : le programme doit le dire clairement, plutôt que de produire un emploi du temps faux.
 > > - Le code complet des deux programmes se trouve dans la version « Informaticien » du cours (exercice E19).
 
-> [!question] P3 · Bioscience : analyser des séquences d'ADN (projet · 90 min)
+> [!question] P4 · Bioscience : analyser des séquences d'ADN (projet · 90 min)
 > À faire en utilisant : [https://github.com/GPTomics/bioSkills](https://github.com/GPTomics/bioSkills).
 >
 > Ce dépôt rassemble des fiches de savoir-faire (skills, voir la séance 2) en biologie : lire des fichiers de séquences, calculer des statistiques, traduire un gène en protéine, etc. On en installe quelques-unes, puis on fait analyser trois courtes séquences d'ADN par l'assistant.
@@ -1825,34 +1853,6 @@ Quatre projets à mener en binôme. Tous suivent la même démarche : on écrit 
 > > - Protéines : `MAIVMGR`, `MKRISTTITTTITITTGNGAG` et `MEFLAKEFG`. Le motif `GAATTC` n'apparaît que dans `gene3`, aux positions 4 et 19.
 > > - La première séquence contient un « stop » au milieu. Si les deux programmes ne s'arrêtent pas au même endroit, c'est que le cahier des charges n'était pas assez précis : c'est justement ce que la vérification doit révéler.
 > > - N'installez pas toutes les fiches : chacune occupe un peu de la mémoire de travail de l'assistant. Le détail est dans la version « Informaticien » (exercice E20).
-
-> [!question] P4 · Un quiz d'ingénierie avec un cahier des charges (projet · 70 min)
-> À deux, dans un dossier `quiz`, écrivez un fichier `SPEC.md` qui propose la génération d'un QCM dans un domaine d'ingénierie, à choisir dans la liste des départements de spécialité de l'INSA de Lyon : Biosciences (BS), Génie civil et urbanisme (GCU), Génie électrique (GE), Génie énergétique et environnement (GEN), Génie industriel (GI), Génie mécanique (GM), Informatique (IF), Science et génie des matériaux (SGM), Télécommunications, services et usages (TC).
->
-> 1. Rédigez `SPEC.md` vous-mêmes, en une demi-page au plus : le domaine choisi, le nombre de questions, ce qui se passe quand on répond, ce qui s'affiche à la fin. Vous pouvez demander à l'assistant de relire votre texte, mais pas de l'écrire à votre place.
-> 2. Passez en mode Plan (<kbd>Shift</kbd>+<kbd>Tab</kbd>) et demandez : *Lis SPEC.md et propose un plan en petites étapes.*
-> 3. Passez en mode Build et faites réaliser le plan étape par étape. Après chaque étape, récupérez la page comme en G2 et vérifiez-la dans votre navigateur. Utilisez `/undo` si une étape se passe mal.
-> 4. **Relisez les questions et les bonnes réponses** : l'assistant peut se tromper sur le fond. Corrigez celles qui sont fausses.
->
-> > [!success]- Ce qu'il faut obtenir
-> > Un exemple de cahier des charges :
-> >
-> > ```
-> > # Quiz de génie électrique
-> >
-> > Une page index.html qui pose 5 questions à choix multiple
-> > sur le génie électrique (loi d'Ohm, puissance, condensateur, transformateur, diode).
-> >
-> > - Une question à la fois, 3 réponses possibles.
-> > - Après un clic : vert si c'est juste, rouge sinon, puis un bouton "Suivante".
-> > - À la fin : le score "x / 5" et un bouton "Recommencer".
-> > - Tout dans un seul fichier, en français, sans rien télécharger d'internet.
-> > ```
-> >
-> > - Avec un cahier des charges précis, l'assistant fait moins d'allers-retours et respecte mieux les consignes (un seul fichier, 5 questions, le score à la fin).
-> > - Comparez avec un autre binôme qui a fait le même quiz **sans** cahier des charges, au fil de la conversation : nombre d'échanges, nombre de corrections, respect des consignes. C'est le sujet du bilan de la séance.
-> > - Une question fausse dans le quiz rappelle que l'assistant rédige avec assurance même quand il se trompe : c'est à vous de vérifier le contenu.
-> > - La version « Informaticien » du cours détaille la même démarche (exercice E17), avec une grille de notation.
 
 ## Points à retenir
 

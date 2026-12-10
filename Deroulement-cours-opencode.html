@@ -150,7 +150,6 @@ html{scroll-behavior:smooth}
   <ol>
     <li><a href="#s1">1 · Du prompt à l'agent</a></li>
     <li><a href="#s2">2 · Harnais et contexte</a></li>
-    <li><a href="#skills">Les skills</a></li>
     <li><a href="#s3">3 · Outils et agents</a></li>
     <li><a href="#s4">4 · État, maintenance, projet</a></li>
   </ol>
@@ -245,9 +244,9 @@ html{scroll-behavior:smooth}
 <thead><tr><th>Séance</th><th>Thème</th><th>Notions clés</th><th>Livrable de fin de séance</th></tr></thead>
 <tbody>
 <tr><td class="t">S1</td><td><b>Du prompt à l'agent</b></td><td>4 niveaux d'interaction, approche agile / ingénierie, boucle agentique, TUI et mode headless</td><td>Page HTML « compteur » générée par l'agent</td></tr>
-<tr><td class="t">S2</td><td><b>Harnais et contexte</b></td><td>Ce que voit le LLM, tokens et fenêtre, compaction, <code>AGENTS.md</code>, permissions, <code>/undo</code>, skills</td><td><code>AGENTS.md</code> et <code>opencode.json</code> de projet</td></tr>
-<tr><td class="t">S3</td><td><b>Outils et agents</b></td><td>Outils minimaux, agents Plan/Build, sous-agents, modèle léger, extensions (skills, MCP, plugins)</td><td>Deux sous-agents : <code>web-explore</code> et <code>remote-python</code></td></tr>
-<tr><td class="t">S4</td><td><b>État, maintenance, projet</b></td><td>Sessions et base, service de fond, diagnostic, réinitialisation graduée</td><td>Mini-projet au choix (quiz, boîte en papier, emploi du temps) réalisé à partir d'une spécification</td></tr>
+<tr><td class="t">S2</td><td><b>Harnais et contexte</b></td><td>Ce que voit le LLM, tokens et fenêtre, compaction, <code>AGENTS.md</code>, permissions, <code>/undo</code></td><td><code>AGENTS.md</code> et <code>opencode.json</code> de projet</td></tr>
+<tr><td class="t">S3</td><td><b>Outils et agents</b></td><td>Skills, outils minimaux, agents Plan/Build, sous-agents, modèle léger, extensions (MCP, plugins)</td><td>Deux sous-agents : <code>web-explore</code> et <code>remote-python</code></td></tr>
+<tr><td class="t">S4</td><td><b>État, maintenance, projet</b></td><td>Sessions et base, service de fond, diagnostic, réinitialisation graduée</td><td>Mini-projet au choix (quiz, boîte en papier, emploi du temps, bioscience) réalisé à partir d'une spécification</td></tr>
 </tbody></table></div>
 
 <div class="goals"><h4>Objectifs du cours</h4><ul>
@@ -604,7 +603,7 @@ et deux boutons : "+1" et "Remise à zéro". Moins de 60 lignes.</code></pre>
 <tr><td class="t">1:15–1:50</td><td>TP : E6, permissions de projet</td><td>Exercice E6</td></tr>
 <tr><td class="t">1:50–2:05</td><td>TP : E7, <code>/undo</code> et <code>/redo</code></td><td>Exercice E7</td></tr>
 <tr><td class="t">2:05–2:30</td><td>TP : E8, mesurer et compacter le contexte</td><td>Exercice E8</td></tr>
-<tr><td class="t">2:30–3:00</td><td>Les skills. TP : E9, une skill de cuisine</td><td>Exercice E9</td></tr>
+<tr><td class="t">2:30–3:00</td><td>Bilan de la séance et rattrapage des exercices</td><td>—</td></tr>
 </tbody></table></div>
 
 <h3>Harnais et contexte</h3>
@@ -758,6 +757,29 @@ et deux boutons : "+1" et "Remise à zéro". Moins de 60 lignes.</code></pre>
 </ul>
 <p>C'est l'outil adapté pour demander une explication en cours de travail. Le contexte ne grossit pas, et l'agent ne se met pas à modifier le code à partir d'une simple question. S'il faut lire un fichier qui n'est pas encore dans le contexte, posez une question normale.</p>
 
+<!-- ============ S3 ============ -->
+<h2 id="s3">Séance 3 · Outils, agents et orchestration</h2>
+<div class="goals"><h4>À la fin de la séance, l'étudiant sait</h4><ul>
+<li>écrire une skill, chargée à la demande, et en installer une existante ;</li>
+<li>alterner entre les agents primaires Plan et Build ;</li>
+<li>décrire un sous-agent dans un fichier Markdown : modèle, permissions, procédure ;</li>
+<li>confier une tâche simple à un modèle de 0,8 milliard de paramètres ;</li>
+<li>déporter l'exécution de code sur une machine tierce.</li>
+</ul></div>
+
+<h3>Déroulé</h3>
+<div class="tbl"><table>
+<thead><tr><th>Durée</th><th>Activité</th><th>Support</th></tr></thead>
+<tbody>
+<tr><td class="t">0:00–0:30</td><td>Les skills. TP : E9, une skill de cuisine</td><td>Exercice E9</td></tr>
+<tr><td class="t">0:30–0:45</td><td>Retour sur E3 : la liste des outils d'opencode et leur statut</td><td>Tableau des outils du cours</td></tr>
+<tr><td class="t">0:45–1:05</td><td>Agents primaires (<kbd>Shift</kbd>+<kbd>Tab</kbd>) et sous-agents (<code>explore</code>, <code>general</code>, puis les nôtres)</td><td>Schéma 4, E10</td></tr>
+<tr><td class="t">1:05–1:45</td><td>TP : E11, sous-agent d'exploration web sur le 0,8b</td><td>Exercice E11</td></tr>
+<tr><td class="t">1:45–2:25</td><td>TP : E12, sous-agent d'exécution Python distante</td><td>Exercice E12</td></tr>
+<tr><td class="t">2:25–2:50</td><td>TP : E13, orchestration complète</td><td>Exercice E13</td></tr>
+<tr><td class="t">2:50–3:00</td><td>Extensions : skills, MCP, plugins. Comment choisir ?</td><td>Discussion</td></tr>
+</tbody></table></div>
+
 <h3 id="skills">Les skills : un savoir-faire chargé à la demande</h3>
 <p>Une skill est un dossier qui contient un fichier <code>SKILL.md</code> : un en-tête (<code>name</code>, <code>description</code>) suivi d'instructions. Au démarrage, opencode ne place dans le contexte que le <b>nom et la description</b> de chaque skill. Quand une demande correspond à la description, le modèle appelle l'outil <code>skill</code>, et c'est seulement à ce moment que les instructions entrent dans le contexte.</p>
 <div class="tbl"><table>
@@ -821,7 +843,7 @@ Coefficient appliqué : × 2,5</code></pre>
 <li>La demande déclenche la skill <code>find-skills</code>, si elle est installée (c'est le cas sur la machine d'accès, dans <code>~/.agents/skills/</code>). Elle décrit l'écosystème des skills (<a href="https://skills.sh/">skills.sh</a>) et son CLI <code>npx skills find</code> / <code>npx skills add</code>.</li>
 <li><code>npx</code> n'est pas installé sur la machine d'accès : l'agent se rabat sur GitHub et trouve <code>github/awesome-copilot@image-manipulation-image-magick</code> (format <code>propriétaire/dépôt@skill</code>). Il l'installe dans <code>~/.agents/skills/image-manipulation-image-magick/SKILL.md</code>.</li>
 <li>L'en-tête de la skill contient : <code>compatibility: Requires ImageMagick installed and available as magick on PATH</code>. Or ImageMagick n'est pas installé sur la machine d'accès : la demande de redimensionnement échoue (<code>magick</code> introuvable). Une skill apporte un savoir-faire, pas les outils qu'il utilise.</li>
-<li>Deux issues : demander l'installation d'ImageMagick à l'administrateur, ou faire exécuter les commandes sur une autre machine, comme le sous-agent <code>remote-python</code> de la séance 3.</li>
+<li>Deux issues : demander l'installation d'ImageMagick à l'administrateur, ou faire exécuter les commandes sur une autre machine, comme le sous-agent <code>remote-python</code> écrit plus loin dans cette séance (E12).</li>
 <li><b>Sécurité.</b> Une skill trouvée sur internet est écrite par un inconnu, et elle entre dans le contexte avec autorité. Elle peut faire lancer des commandes. On la lit avant de l'installer, comme un script, et les permissions (<code>"*": "ask"</code>) restent le filet de sécurité.</li>
 </ul>
 </details>
@@ -866,27 +888,6 @@ fichier recette.xlsx avec deux feuilles :
 </ul>
 </details>
 </div>
-
-<!-- ============ S3 ============ -->
-<h2 id="s3">Séance 3 · Outils, agents et orchestration</h2>
-<div class="goals"><h4>À la fin de la séance, l'étudiant sait</h4><ul>
-<li>alterner entre les agents primaires Plan et Build ;</li>
-<li>décrire un sous-agent dans un fichier Markdown : modèle, permissions, procédure ;</li>
-<li>confier une tâche simple à un modèle de 0,8 milliard de paramètres ;</li>
-<li>déporter l'exécution de code sur une machine tierce.</li>
-</ul></div>
-
-<h3>Déroulé</h3>
-<div class="tbl"><table>
-<thead><tr><th>Durée</th><th>Activité</th><th>Support</th></tr></thead>
-<tbody>
-<tr><td class="t">0:00–0:20</td><td>Retour sur E3 : la liste des outils d'opencode et leur statut</td><td>Tableau des outils du cours</td></tr>
-<tr><td class="t">0:20–0:45</td><td>Agents primaires (<kbd>Shift</kbd>+<kbd>Tab</kbd>) et sous-agents (<code>explore</code>, <code>general</code>, puis les nôtres)</td><td>Schéma 4, E10</td></tr>
-<tr><td class="t">0:45–1:30</td><td>TP : E11, sous-agent d'exploration web sur le 0,8b</td><td>Exercice E11</td></tr>
-<tr><td class="t">1:30–2:20</td><td>TP : E12, sous-agent d'exécution Python distante</td><td>Exercice E12</td></tr>
-<tr><td class="t">2:20–2:45</td><td>TP : E13, orchestration complète</td><td>Exercice E13</td></tr>
-<tr><td class="t">2:45–3:00</td><td>Extensions : skills, MCP, plugins. Comment choisir ?</td><td>Discussion</td></tr>
-</tbody></table></div>
 
 <h3>Les outils d'opencode et leur statut</h3>
 <p>Dans la boucle, le LLM demande implicitement des actions au CLI. Leur nombre est limité : il n'est pas nécessaire de savoir faire beaucoup de choses pour pouvoir tout faire. Exemple sur la machine de préparation, pour l'agent Build :</p>
@@ -952,7 +953,7 @@ fichier recette.xlsx avec deux feuilles :
 </div>
 
 <div class="ex" id="e11">
-<h4><span class="id">E11</span> Sous-agent d'exploration web sur le modèle 0,8b <span class="lvl">agent · 45 min</span></h4>
+<h4><span class="id">E11</span> Sous-agent d'exploration web sur le modèle 0,8b <span class="lvl">agent · 40 min</span></h4>
 <p>Écrire le fichier agent d'un sous-agent <code>web-explore</code> qui fonctionne avec <code>litellm/ll_wired-qwen3.5:0.8b</code>, en lecture seule, avec uniquement les outils web et de lecture. Le tester depuis Build : <i>Utilise web-explore pour trouver la commande d'installation d'opencode sur opencode.ai.</i></p>
 <details><summary>Correction</summary>
 <p>Fichier <code>~/.config/opencode/agents/web-explore.md</code> (ou <code>.opencode/agents/</code> dans le projet) :</p>
@@ -990,7 +991,7 @@ et tu n'exécutes aucune commande.
 </div>
 
 <div class="ex" id="e12">
-<h4><span class="id">E12</span> Sous-agent d'exécution Python distante <span class="lvl">agent · 50 min</span></h4>
+<h4><span class="id">E12</span> Sous-agent d'exécution Python distante <span class="lvl">agent · 40 min</span></h4>
 <p>La configuration globale interdit <code>python*</code>, <code>pip*</code>, <code>uv *</code> et <code>pytest*</code> en local. Écrire un sous-agent <code>remote-python</code> qui copie le projet sur la machine indiquée dans sa description, y exécute le script avec <code>uv</code> et rapporte la sortie. Il ne modifie aucun fichier.</p>
 <details><summary>Correction</summary>
 <p>Squelette de <code>~/.config/opencode/agents/remote-python.md</code>. Remplacer <code>LOGIN</code> par son identifiant sur <code>serveurllm</code>, après avoir installé sa clé SSH avec <code>ssh-copy-id</code> pour que <code>BatchMode</code> fonctionne.</p>

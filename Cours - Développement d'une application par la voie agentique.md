@@ -56,9 +56,9 @@ Le cours progresse de l'usage vers la compréhension, puis vers la maîtrise. On
 | Séance | Thème | Notions clés | Livrable de fin de séance |
 |---|---|---|---|
 | S1 | **Du prompt à l'agent** | 4 niveaux d'interaction, approche agile / ingénierie, boucle agentique, TUI et mode headless | Page HTML « compteur » générée par l'agent |
-| S2 | **Harnais et contexte** | Ce que voit le LLM, tokens et fenêtre, compaction, `AGENTS.md`, permissions, `/undo`, skills | `AGENTS.md` et `opencode.json` de projet |
-| S3 | **Outils et agents** | Outils minimaux, agents Plan/Build, sous-agents, modèle léger, extensions (skills, MCP, plugins) | Deux sous-agents : `web-explore` et `remote-python` |
-| S4 | **État, maintenance, projet** | Sessions et base, service de fond, diagnostic, réinitialisation graduée | Mini-projet au choix (quiz, boîte en papier, emploi du temps) réalisé à partir d'une spécification |
+| S2 | **Harnais et contexte** | Ce que voit le LLM, tokens et fenêtre, compaction, `AGENTS.md`, permissions, `/undo` | `AGENTS.md` et `opencode.json` de projet |
+| S3 | **Outils et agents** | Skills, outils minimaux, agents Plan/Build, sous-agents, modèle léger, extensions (MCP, plugins) | Deux sous-agents : `web-explore` et `remote-python` |
+| S4 | **État, maintenance, projet** | Sessions et base, service de fond, diagnostic, réinitialisation graduée | Mini-projet au choix (quiz, boîte en papier, emploi du temps, bioscience) réalisé à partir d'une spécification |
 
 > [!abstract] Objectifs du cours
 > - Programmer des applications simples mais démonstratives par la voie agentique.
@@ -482,7 +482,7 @@ Le nombre d'allers-retours change d'une fois à l'autre : on ne peut pas prévoi
 | 1:15–1:50 | TP : E6, permissions de projet | Exercice E6 |
 | 1:50–2:05 | TP : E7, `/undo` et `/redo` | Exercice E7 |
 | 2:05–2:30 | TP : E8, mesurer et compacter le contexte | Exercice E8 |
-| 2:30–3:00 | Les skills. TP : E9, une skill de cuisine | Exercice E9 |
+| 2:30–3:00 | Bilan de la séance et rattrapage des exercices | — |
 
 #### Harnais et contexte
 
@@ -606,121 +606,6 @@ Le fichier `AGENTS.md` pilote ce contexte : il indique les informations pertinen
 
 C'est l'outil adapté pour demander une explication en cours de travail. Le contexte ne grossit pas, et l'agent ne se met pas à modifier le code à partir d'une simple question. S'il faut lire un fichier qui n'est pas encore dans le contexte, posez une question normale.
 
-#### Les skills : un savoir-faire chargé à la demande
-
-Une skill est un dossier qui contient un fichier `SKILL.md` : un en-tête (`name`, `description`) suivi d'instructions. Au démarrage, opencode ne place dans le contexte que le **nom et la description** de chaque skill. Quand une demande correspond à la description, le modèle appelle l'outil `skill`, et c'est seulement à ce moment que les instructions entrent dans le contexte.
-
-|   | `AGENTS.md` | Skill |
-|---|---|---|
-| **Chargé** | À chaque appel | À la demande, quand le modèle le décide |
-| **Contenu** | Règles générales du projet | Procédure précise pour une tâche donnée |
-| **Coût en contexte** | Tout le texte, tout le temps | La description seule, puis le texte quand la skill sert |
-| **Déclenchement** | Automatique | Par le modèle, d'après la description |
-
-On range donc dans une skill un savoir-faire précis et occasionnel. La description fait tout le travail de déclenchement : elle doit reprendre les mots que l'utilisateur emploiera. Pour charger les skills de façon fiable, on utilise le Qwen 3.8 (27b).
-
-> [!question] E9 · Une skill de cuisine : `recette-ajustee` (configuration · 30 min)
-> Dans un dossier `cuisine/`, créer le fichier `.agents/skills/recette-ajustee/SKILL.md` :
->
-> ```
-> ---
-> name: recette-ajustee
-> description: Adapte une recette de cuisine à un nombre de personnes et produit la liste de courses. À utiliser dès qu'on demande d'ajuster une recette, de changer le nombre de personnes ou de préparer les courses d'un repas.
-> ---
-> 1. Calcule le coefficient : personnes voulues ÷ personnes de la recette.
-> 2. Multiplie chaque quantité. Arrondis à l'unité ce qui ne se coupe pas
->    (œufs, citrons, pincées) ; arrondis les grammes à 10 g près.
-> 3. Écris la recette ajustée, puis la liste de courses regroupée par rayon :
->    frais, épicerie, fruits et légumes.
-> 4. Termine par une ligne : « Coefficient appliqué : × … ».
-> ```
->
-> Lancer `opencode` avec le modèle `litellm/ll_wired-qwen3.8:27b-mlx` et vérifier avec `/skills` que la skill est reconnue. Demander ensuite :
->
-> ```
-> Voici ma recette de crêpes pour 4 personnes : 250 g de farine, 3 œufs,
-> 50 cl de lait, 1 pincée de sel. Adapte-la pour 10 personnes et fais-moi
-> la liste de courses.
-> ```
->
-> Refaire la même demande dans un dossier sans la skill, puis comparer les deux exports (`/export`).
->
-> > [!success]- Correction
-> > Résultat attendu avec la skill :
-> >
-> > ```
-> > Crêpes pour 10 personnes
-> > - 630 g de farine
-> > - 8 œufs
-> > - 125 cl de lait (1,25 l)
-> > - 3 pincées de sel
-> >
-> > Liste de courses
-> > - Frais : 8 œufs, 1,25 l de lait
-> > - Épicerie : 630 g de farine, sel
-> > - Fruits et légumes : rien
-> >
-> > Coefficient appliqué : × 2,5
-> > ```
-> >
-> > - Dans l'export, un appel à l'outil `skill` (avec `recette-ajustee`) précède la réponse : les instructions sont entrées dans le contexte à ce moment-là, pas avant.
-> > - Les règles sont appliquées : 7,5 œufs arrondis à 8, 625 g de farine arrondis à 630 g, liste rangée par rayon, ligne finale du coefficient.
-> > - Sans la skill, le format change d'une fois à l'autre, et l'on voit souvent « 7,5 œufs » ou une liste de courses non classée.
-> > - Si le modèle ne charge pas la skill, deux réglages : enrichir la description avec les mots de la demande (« recette », « personnes », « courses »), ou demander explicitement *Utilise la skill recette-ajustee*.
-
-> [!question] E9b · Trouver et installer une skill existante (pour aller plus loin · 25 min)
-> Avec le Qwen 3.8, demander simplement :
->
-> ```
-> find a skill for png processing
-> ```
->
-> Suivre ce que fait l'agent, puis, **avant d'accepter l'installation**, lui faire afficher le `SKILL.md` trouvé. Une fois la skill installée, vérifier avec `/skills`, puis demander : *Redimensionne photo.png à 50 %.*
->
-> > [!success]- Correction
-> > - La demande déclenche la skill `find-skills`, si elle est installée (c'est le cas sur la machine d'accès, dans `~/.agents/skills/`). Elle décrit l'écosystème des skills ([skills.sh](https://skills.sh/)) et son CLI `npx skills find` / `npx skills add`.
-> > - `npx` n'est pas installé sur la machine d'accès : l'agent se rabat sur GitHub et trouve `github/awesome-copilot@image-manipulation-image-magick` (format `propriétaire/dépôt@skill`). Il l'installe dans `~/.agents/skills/image-manipulation-image-magick/SKILL.md`.
-> > - L'en-tête de la skill contient : `compatibility: Requires ImageMagick installed and available as magick on PATH`. Or ImageMagick n'est pas installé sur la machine d'accès : la demande de redimensionnement échoue (`magick` introuvable). Une skill apporte un savoir-faire, pas les outils qu'il utilise.
-> > - Deux issues : demander l'installation d'ImageMagick à l'administrateur, ou faire exécuter les commandes sur une autre machine, comme le sous-agent `remote-python` de la séance 3.
-> > - **Sécurité.** Une skill trouvée sur internet est écrite par un inconnu, et elle entre dans le contexte avec autorité. Elle peut faire lancer des commandes. On la lit avant de l'installer, comme un script, et les permissions (`"*": "ask"`) restent le filet de sécurité.
-
-> [!question] E9c · Une skill Excel : la recette en tableur (pour aller plus loin · 35 min · après E13)
-> Ajouter une skill de traitement de fichiers Excel, puis l'utiliser sur la recette de E9 :
->
-> 1. Avec le Qwen 3.8, dans le dossier `cuisine/` : `find a skill for excel files`. Lire le `SKILL.md` proposé avant d'accepter l'installation, puis vérifier avec `/skills`.
-> 2. Demander ensuite :
->
-> ```
-> À partir de la recette de crêpes ajustée pour 10 personnes, fabrique un
-> fichier recette.xlsx avec deux feuilles :
-> - "Recette" : le nombre de personnes de la recette (4) et le nombre voulu (10),
->   le coefficient, puis un tableau Ingrédient / Unité / Pour 4 / Pour 10, où la
->   colonne Pour 10 est calculée par des formules à partir du coefficient ;
-> - "Courses" : la liste de courses par rayon, qui reprend les quantités de la
->   feuille Recette.
-> ```
->
-> Récupérer `recette.xlsx` sur son poste, l'ouvrir dans Excel ou LibreOffice, puis changer le nombre de personnes voulues.
->
-> > [!success]- Correction
-> > - `find-skills` propose la skill `xlsx` du dépôt `anthropics/skills` (`anthropics/skills@xlsx`). Elle s'installe dans `~/.agents/skills/xlsx/` avec un `SKILL.md`, une licence et un dossier `scripts/` (dont `recalc.py`).
-> > - Sa lecture montre ses prérequis : Python avec `openpyxl` et `pandas`, et LibreOffice pour recalculer les formules. Sur la machine d'accès, Python est interdit par les permissions (`python*: deny`), `openpyxl` n'est pas installé et LibreOffice non plus.
-> > - L'agent écrit donc le script (par exemple `creer_recette.py`) et le confie au sous-agent `remote-python` (E12), qui l'exécute sur `serveurllm` avec `~/.local/bin/uv run --with openpyxl creer_recette.py`, puis rapatrie `recette.xlsx` avec `scp`. D'où le prérequis : avoir fait E12 et E13.
-> > - La skill impose ses règles, et c'est tout son intérêt : police Arial, **formules plutôt que valeurs calculées**, hypothèses documentées. Feuille « Recette » attendue :
-> >
-> > | Cellule | Contenu | Valeur affichée |
-> > |---|---|---|
-> > | B1 | Personnes de la recette | 4 |
-> > | B2 | Personnes voulues | 10 |
-> > | B3 | `=B2/B1` | 2,5 |
-> > | D6 | Farine : `=ROUND(C6*$B$3,-1)` | 630 |
-> > | D7 | Œufs : `=ROUNDUP(C7*$B$3,0)` | 8 |
-> > | D8 | Lait (cl) : `=C8*$B$3` | 125 |
-> > | D9 | Sel (pincées) : `=ROUNDUP(C9*$B$3,0)` | 3 |
-> >
-> > - La feuille « Courses » renvoie à ces cellules (`=Recette!D7`…) plutôt que de recopier les nombres. En passant B2 de 10 à 6, toute la recette et la liste de courses se recalculent à l'ouverture.
-> > - L'étape de recalcul de la skill (`recalc.py`, qui appelle LibreOffice) échoue faute de LibreOffice. Ce n'est pas bloquant : Excel ou LibreOffice recalculent les formules à l'ouverture du fichier. C'est un nouvel exemple de skill dont un outil manque, comme ImageMagick en E9b.
-
 ### Séance 2 · Ce que l'assistant voit et retient
 #généraliste
 
@@ -826,6 +711,7 @@ Notre modèle comparé à une IA du commerce :
 #informaticien
 
 > [!abstract] À la fin de la séance, l'étudiant sait
+> - écrire une skill, chargée à la demande, et en installer une existante ;
 > - alterner entre les agents primaires Plan et Build ;
 > - décrire un sous-agent dans un fichier Markdown : modèle, permissions, procédure ;
 > - confier une tâche simple à un modèle de 0,8 milliard de paramètres ;
@@ -835,12 +721,128 @@ Notre modèle comparé à une IA du commerce :
 
 | Durée | Activité | Support |
 |---|---|---|
-| 0:00–0:20 | Retour sur E3 : la liste des outils d'opencode et leur statut | Tableau des outils du cours |
-| 0:20–0:45 | Agents primaires (<kbd>Shift</kbd>+<kbd>Tab</kbd>) et sous-agents (`explore`, `general`, puis les nôtres) | Schéma 4, E10 |
-| 0:45–1:30 | TP : E11, sous-agent d'exploration web sur le 0,8b | Exercice E11 |
-| 1:30–2:20 | TP : E12, sous-agent d'exécution Python distante | Exercice E12 |
-| 2:20–2:45 | TP : E13, orchestration complète | Exercice E13 |
-| 2:45–3:00 | Extensions : skills, MCP, plugins. Comment choisir ? | Discussion |
+| 0:00–0:30 | Les skills. TP : E9, une skill de cuisine | Exercice E9 |
+| 0:30–0:45 | Retour sur E3 : la liste des outils d'opencode et leur statut | Tableau des outils du cours |
+| 0:45–1:05 | Agents primaires (<kbd>Shift</kbd>+<kbd>Tab</kbd>) et sous-agents (`explore`, `general`, puis les nôtres) | Schéma 4, E10 |
+| 1:05–1:45 | TP : E11, sous-agent d'exploration web sur le 0,8b | Exercice E11 |
+| 1:45–2:25 | TP : E12, sous-agent d'exécution Python distante | Exercice E12 |
+| 2:25–2:50 | TP : E13, orchestration complète | Exercice E13 |
+| 2:50–3:00 | Extensions : skills, MCP, plugins. Comment choisir ? | Discussion |
+
+#### Les skills : un savoir-faire chargé à la demande
+
+Une skill est un dossier qui contient un fichier `SKILL.md` : un en-tête (`name`, `description`) suivi d'instructions. Au démarrage, opencode ne place dans le contexte que le **nom et la description** de chaque skill. Quand une demande correspond à la description, le modèle appelle l'outil `skill`, et c'est seulement à ce moment que les instructions entrent dans le contexte.
+
+|   | `AGENTS.md` | Skill |
+|---|---|---|
+| **Chargé** | À chaque appel | À la demande, quand le modèle le décide |
+| **Contenu** | Règles générales du projet | Procédure précise pour une tâche donnée |
+| **Coût en contexte** | Tout le texte, tout le temps | La description seule, puis le texte quand la skill sert |
+| **Déclenchement** | Automatique | Par le modèle, d'après la description |
+
+On range donc dans une skill un savoir-faire précis et occasionnel. La description fait tout le travail de déclenchement : elle doit reprendre les mots que l'utilisateur emploiera. Pour charger les skills de façon fiable, on utilise le Qwen 3.8 (27b).
+
+> [!question] E9 · Une skill de cuisine : `recette-ajustee` (configuration · 30 min)
+> Dans un dossier `cuisine/`, créer le fichier `.agents/skills/recette-ajustee/SKILL.md` :
+>
+> ```
+> ---
+> name: recette-ajustee
+> description: Adapte une recette de cuisine à un nombre de personnes et produit la liste de courses. À utiliser dès qu'on demande d'ajuster une recette, de changer le nombre de personnes ou de préparer les courses d'un repas.
+> ---
+> 1. Calcule le coefficient : personnes voulues ÷ personnes de la recette.
+> 2. Multiplie chaque quantité. Arrondis à l'unité ce qui ne se coupe pas
+>    (œufs, citrons, pincées) ; arrondis les grammes à 10 g près.
+> 3. Écris la recette ajustée, puis la liste de courses regroupée par rayon :
+>    frais, épicerie, fruits et légumes.
+> 4. Termine par une ligne : « Coefficient appliqué : × … ».
+> ```
+>
+> Lancer `opencode` avec le modèle `litellm/ll_wired-qwen3.8:27b-mlx` et vérifier avec `/skills` que la skill est reconnue. Demander ensuite :
+>
+> ```
+> Voici ma recette de crêpes pour 4 personnes : 250 g de farine, 3 œufs,
+> 50 cl de lait, 1 pincée de sel. Adapte-la pour 10 personnes et fais-moi
+> la liste de courses.
+> ```
+>
+> Refaire la même demande dans un dossier sans la skill, puis comparer les deux exports (`/export`).
+>
+> > [!success]- Correction
+> > Résultat attendu avec la skill :
+> >
+> > ```
+> > Crêpes pour 10 personnes
+> > - 630 g de farine
+> > - 8 œufs
+> > - 125 cl de lait (1,25 l)
+> > - 3 pincées de sel
+> >
+> > Liste de courses
+> > - Frais : 8 œufs, 1,25 l de lait
+> > - Épicerie : 630 g de farine, sel
+> > - Fruits et légumes : rien
+> >
+> > Coefficient appliqué : × 2,5
+> > ```
+> >
+> > - Dans l'export, un appel à l'outil `skill` (avec `recette-ajustee`) précède la réponse : les instructions sont entrées dans le contexte à ce moment-là, pas avant.
+> > - Les règles sont appliquées : 7,5 œufs arrondis à 8, 625 g de farine arrondis à 630 g, liste rangée par rayon, ligne finale du coefficient.
+> > - Sans la skill, le format change d'une fois à l'autre, et l'on voit souvent « 7,5 œufs » ou une liste de courses non classée.
+> > - Si le modèle ne charge pas la skill, deux réglages : enrichir la description avec les mots de la demande (« recette », « personnes », « courses »), ou demander explicitement *Utilise la skill recette-ajustee*.
+
+> [!question] E9b · Trouver et installer une skill existante (pour aller plus loin · 25 min)
+> Avec le Qwen 3.8, demander simplement :
+>
+> ```
+> find a skill for png processing
+> ```
+>
+> Suivre ce que fait l'agent, puis, **avant d'accepter l'installation**, lui faire afficher le `SKILL.md` trouvé. Une fois la skill installée, vérifier avec `/skills`, puis demander : *Redimensionne photo.png à 50 %.*
+>
+> > [!success]- Correction
+> > - La demande déclenche la skill `find-skills`, si elle est installée (c'est le cas sur la machine d'accès, dans `~/.agents/skills/`). Elle décrit l'écosystème des skills ([skills.sh](https://skills.sh/)) et son CLI `npx skills find` / `npx skills add`.
+> > - `npx` n'est pas installé sur la machine d'accès : l'agent se rabat sur GitHub et trouve `github/awesome-copilot@image-manipulation-image-magick` (format `propriétaire/dépôt@skill`). Il l'installe dans `~/.agents/skills/image-manipulation-image-magick/SKILL.md`.
+> > - L'en-tête de la skill contient : `compatibility: Requires ImageMagick installed and available as magick on PATH`. Or ImageMagick n'est pas installé sur la machine d'accès : la demande de redimensionnement échoue (`magick` introuvable). Une skill apporte un savoir-faire, pas les outils qu'il utilise.
+> > - Deux issues : demander l'installation d'ImageMagick à l'administrateur, ou faire exécuter les commandes sur une autre machine, comme le sous-agent `remote-python` écrit plus loin dans cette séance (E12).
+> > - **Sécurité.** Une skill trouvée sur internet est écrite par un inconnu, et elle entre dans le contexte avec autorité. Elle peut faire lancer des commandes. On la lit avant de l'installer, comme un script, et les permissions (`"*": "ask"`) restent le filet de sécurité.
+
+> [!question] E9c · Une skill Excel : la recette en tableur (pour aller plus loin · 35 min · après E13)
+> Ajouter une skill de traitement de fichiers Excel, puis l'utiliser sur la recette de E9 :
+>
+> 1. Avec le Qwen 3.8, dans le dossier `cuisine/` : `find a skill for excel files`. Lire le `SKILL.md` proposé avant d'accepter l'installation, puis vérifier avec `/skills`.
+> 2. Demander ensuite :
+>
+> ```
+> À partir de la recette de crêpes ajustée pour 10 personnes, fabrique un
+> fichier recette.xlsx avec deux feuilles :
+> - "Recette" : le nombre de personnes de la recette (4) et le nombre voulu (10),
+>   le coefficient, puis un tableau Ingrédient / Unité / Pour 4 / Pour 10, où la
+>   colonne Pour 10 est calculée par des formules à partir du coefficient ;
+> - "Courses" : la liste de courses par rayon, qui reprend les quantités de la
+>   feuille Recette.
+> ```
+>
+> Récupérer `recette.xlsx` sur son poste, l'ouvrir dans Excel ou LibreOffice, puis changer le nombre de personnes voulues.
+>
+> > [!success]- Correction
+> > - `find-skills` propose la skill `xlsx` du dépôt `anthropics/skills` (`anthropics/skills@xlsx`). Elle s'installe dans `~/.agents/skills/xlsx/` avec un `SKILL.md`, une licence et un dossier `scripts/` (dont `recalc.py`).
+> > - Sa lecture montre ses prérequis : Python avec `openpyxl` et `pandas`, et LibreOffice pour recalculer les formules. Sur la machine d'accès, Python est interdit par les permissions (`python*: deny`), `openpyxl` n'est pas installé et LibreOffice non plus.
+> > - L'agent écrit donc le script (par exemple `creer_recette.py`) et le confie au sous-agent `remote-python` (E12), qui l'exécute sur `serveurllm` avec `~/.local/bin/uv run --with openpyxl creer_recette.py`, puis rapatrie `recette.xlsx` avec `scp`. D'où le prérequis : avoir fait E12 et E13.
+> > - La skill impose ses règles, et c'est tout son intérêt : police Arial, **formules plutôt que valeurs calculées**, hypothèses documentées. Feuille « Recette » attendue :
+> >
+> > | Cellule | Contenu | Valeur affichée |
+> > |---|---|---|
+> > | B1 | Personnes de la recette | 4 |
+> > | B2 | Personnes voulues | 10 |
+> > | B3 | `=B2/B1` | 2,5 |
+> > | D6 | Farine : `=ROUND(C6*$B$3,-1)` | 630 |
+> > | D7 | Œufs : `=ROUNDUP(C7*$B$3,0)` | 8 |
+> > | D8 | Lait (cl) : `=C8*$B$3` | 125 |
+> > | D9 | Sel (pincées) : `=ROUNDUP(C9*$B$3,0)` | 3 |
+> >
+> > - La feuille « Courses » renvoie à ces cellules (`=Recette!D7`…) plutôt que de recopier les nombres. En passant B2 de 10 à 6, toute la recette et la liste de courses se recalculent à l'ouverture.
+> > - L'étape de recalcul de la skill (`recalc.py`, qui appelle LibreOffice) échoue faute de LibreOffice. Ce n'est pas bloquant : Excel ou LibreOffice recalculent les formules à l'ouverture du fichier. C'est un nouvel exemple de skill dont un outil manque, comme ImageMagick en E9b.
 
 #### Les outils d'opencode et leur statut
 
@@ -880,7 +882,7 @@ La boucle tourne avec un agent principal, dans le TUI ou sans interface avec `op
 > >
 > > Ce qu'il faut retenir : un « agent » d'opencode est surtout un jeu de permissions, un prompt et un modèle appliqués à la même boucle.
 
-> [!question] E11 · Sous-agent d'exploration web sur le modèle 0,8b (agent · 45 min)
+> [!question] E11 · Sous-agent d'exploration web sur le modèle 0,8b (agent · 40 min)
 > Écrire le fichier agent d'un sous-agent `web-explore` qui fonctionne avec `litellm/ll_wired-qwen3.5:0.8b`, en lecture seule, avec uniquement les outils web et de lecture. Le tester depuis Build : *Utilise web-explore pour trouver la commande d'installation d'opencode sur opencode.ai.*
 >
 > > [!success]- Correction
@@ -920,7 +922,7 @@ La boucle tourne avec un agent principal, dans le TUI ou sans interface avec `op
 > >
 > > Vérification : `opencode debug agents | grep web-explore`. Pour un modèle de 0,8b, trois choses font la différence : une description précise (c'est elle qui fait choisir l'agent), une procédure numérotée courte, et `steps` pour couper les boucles d'outils. On peut montrer en contre-exemple le même agent avec un prompt long et vague : il boucle ou invente le contenu de la page.
 
-> [!question] E12 · Sous-agent d'exécution Python distante (agent · 50 min)
+> [!question] E12 · Sous-agent d'exécution Python distante (agent · 40 min)
 > La configuration globale interdit `python*`, `pip*`, `uv *` et `pytest*` en local. Écrire un sous-agent `remote-python` qui copie le projet sur la machine indiquée dans sa description, y exécute le script avec `uv` et rapporte la sortie. Il ne modifie aucun fichier.
 >
 > > [!success]- Correction

@@ -1408,10 +1408,9 @@ Trois projets plus longs, à mener en binôme en S4 à la place du quiz ou en tr
 >
 > **Démarche conseillée**
 >
-> 1. Dessiner le patron à la main sur papier quadrillé avant d'écrire la spécification.
-> 2. Dans `SPEC.md`, donner la **position de chaque pièce en millimètres**. C'est ce qui fait réussir un modèle de 27b : il recopie une géométrie, il ne l'invente pas.
-> 3. En Build, faire produire d'abord le carré du fond seul, l'ouvrir dans le navigateur et vérifier qu'il mesure 50 mm à la règle sur l'impression. Ajouter ensuite les pièces une à une.
-> 4. Imprimer, plier, monter, et noter dans le compte rendu ce qui ne s'emboîte pas.
+> 1. Dans `SPEC.md`, donner la **position de chaque pièce en millimètres**. C'est ce qui fait réussir un modèle de 27b : il recopie une géométrie, il ne l'invente pas.
+> 2. En Build, faire produire d'abord le carré du fond seul, l'ouvrir dans le navigateur et vérifier qu'il mesure 50 mm à la règle sur l'impression. Ajouter ensuite les pièces une à une.
+> 3. Imprimer, plier, monter, et noter dans le compte rendu ce qui ne s'emboîte pas.
 >
 > > [!success]- Correction
 > > Extrait de `SPEC.md` qui suffit au modèle :
@@ -1725,11 +1724,10 @@ Trois projets à mener en binôme. Tous suivent la même démarche : on écrit d
 >
 > **Étapes**
 >
-> 1. Dessinez le patron à la main sur une feuille à petits carreaux, en vous aidant de l'exemple.
-> 2. Demandez à l'assistant de créer un fichier `SPEC.md` (votre cahier des charges) contenant le tableau des pièces ci-dessous.
-> 3. Demandez : *À partir de SPEC.md, crée patron.svg. Commence seulement par le carré du fond.* Récupérez le fichier comme en G2, imprimez-le en « taille réelle » et mesurez à la règle : le carré doit faire 5 cm.
-> 4. Faites ajouter les autres pièces une à une, en vérifiant à chaque fois.
-> 5. Imprimez, découpez, pliez, collez. Notez ce qui ne s'emboîte pas.
+> 1. Demandez à l'assistant de créer un fichier `SPEC.md` (votre cahier des charges) contenant le tableau des pièces ci-dessous.
+> 2. Demandez : *À partir de SPEC.md, crée patron.svg. Commence seulement par le carré du fond.* Récupérez le fichier comme en G2, imprimez-le en « taille réelle » et mesurez à la règle : le carré doit faire 5 cm.
+> 3. Faites ajouter les autres pièces une à une, en vérifiant à chaque fois.
+> 4. Imprimez, découpez, pliez, collez. Notez ce qui ne s'emboîte pas.
 >
 > > [!success]- Le tableau des pièces à fournir à l'assistant
 > > ```

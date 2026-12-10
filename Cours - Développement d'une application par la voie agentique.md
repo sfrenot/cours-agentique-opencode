@@ -1273,47 +1273,6 @@ Exemple : *Lance 3 assistants pour comparer le prix des yaourts chez Auchan, Lec
 > >
 > > On **déplace** plutôt qu'on ne supprime : un retour arrière reste possible. On arrête le service avant de toucher à la base, sinon il la réécrit. `opencode uninstall` conserve volontairement sessions, configuration et état. Au niveau 6, il faut refaire `opencode auth login` si les identifiants étaient stockés là.
 
-> [!question] E17 · Mini-projet : un quiz en approche ingénierie (projet · 70 min)
-> Par binôme, dans un dossier `quiz/` vierge, écrire un fichier `SPEC.md` qui propose la génération d'un QCM dans un domaine d'ingénierie à choisir dans la liste des départements de spécialité de l'INSA de Lyon : Biosciences (BS), Génie civil et urbanisme (GCU), Génie électrique (GE), Génie énergétique et environnement (GEN), Génie industriel (GI), Génie mécanique (GM), Informatique (IF), Science et génie des matériaux (SGM), Télécommunications, services et usages (TC).
->
-> 1. Écrire à la main `SPEC.md` (une demi-page au plus), qui fixe le domaine choisi, et `AGENTS.md`, en reprenant E5.
-> 2. En agent Plan : *Lis SPEC.md et propose un plan en étapes de moins de 50 lignes de code chacune.*
-> 3. En Build : réaliser étape par étape, vérifier dans le navigateur après chaque étape et utiliser `/undo` si besoin.
-> 4. Option : ajouter `check.py`, qui valide le fichier `questions.json`, et le faire exécuter par `remote-python`.
-> 5. Exporter la session et noter le nombre de tours et d'échecs d'`edit`.
->
-> > [!success]- Correction : exemple de SPEC.md et grille
-> > ```
-> > # Quiz HTML
-> >
-> > ## But
-> > Une page index.html autonome (aucune bibliothèque) qui pose 5 questions à choix multiple
-> > sur un domaine d'ingénierie : ici le Génie électrique (GE) de l'INSA de Lyon
-> > (loi d'Ohm, puissance, condensateur, transformateur, diode).
-> >
-> > ## Données
-> > questions.json : [{"q": "...", "choix": ["a","b","c"], "bonne": 1}, ...]
-> > Les questions sont aussi recopiées dans index.html (ouverture sans serveur).
-> >
-> > ## Comportement
-> > - Une question à la fois, 3 boutons de réponse.
-> > - Après un clic : vert si juste, rouge sinon, bouton "Suivante".
-> > - À la fin : score "x / 5" et bouton "Recommencer".
-> >
-> > ## Contraintes
-> > - Moins de 150 lignes au total. Français. Pas de framework.
-> > ```
-> >
-> > | Critère | Points |
-> > |---|---|
-> > | Le quiz fonctionne et respecte la spécification | 6 |
-> > | `SPEC.md` et `AGENTS.md` clairs, courts et testables | 4 |
-> > | Plan découpé, étapes vérifiées une à une | 4 |
-> > | Analyse de l'export : tours, échecs, ce qui a amélioré le comportement | 4 |
-> > | Option `remote-python` réussie | 2 |
-> >
-> > Pour la discussion finale, faire réaliser le même quiz par un autre binôme en approche **agile**, sans `SPEC.md`, puis comparer le nombre de tours, la taille du contexte en fin de session et le respect des contraintes.
-
 ### Séance 4 · Reprendre et réparer
 #généraliste
 
@@ -1389,10 +1348,51 @@ Exemple : *Lance 3 assistants pour comparer le prix des yaourts chez Auchan, Lec
 ### Mini-projets
 #informaticien
 
-Trois projets plus longs, à mener en binôme en S4 à la place du quiz ou en travail personnel. Ils suivent la même démarche : une spécification écrite à la main, un plan validé en agent Plan, une réalisation par petites étapes, puis une vérification qui ne dépend pas du modèle (une règle graduée, un script de contrôle).
+Quatre projets, à mener en binôme en S4 ou en travail personnel. Ils suivent la même démarche : une spécification écrite à la main, un plan validé en agent Plan, une réalisation par petites étapes, puis une vérification qui ne dépend pas du modèle (une règle graduée, un script de contrôle).
 
 > [!note]
 > **Règle commune.** Le modèle est mauvais en géométrie et en combinatoire. On ne lui demande donc ni de « calculer » un patron ni de « trouver » un emploi du temps de tête. On lui fait écrire le fichier ou le programme qui le fait, et on vérifie le résultat avec un outil.
+
+> [!question] E17 · Mini-projet : un quiz en approche ingénierie (projet · 70 min)
+> Par binôme, dans un dossier `quiz/` vierge, écrire un fichier `SPEC.md` qui propose la génération d'un QCM dans un domaine d'ingénierie à choisir dans la liste des départements de spécialité de l'INSA de Lyon : Biosciences (BS), Génie civil et urbanisme (GCU), Génie électrique (GE), Génie énergétique et environnement (GEN), Génie industriel (GI), Génie mécanique (GM), Informatique (IF), Science et génie des matériaux (SGM), Télécommunications, services et usages (TC).
+>
+> 1. Écrire à la main `SPEC.md` (une demi-page au plus), qui fixe le domaine choisi, et `AGENTS.md`, en reprenant E5.
+> 2. En agent Plan : *Lis SPEC.md et propose un plan en étapes de moins de 50 lignes de code chacune.*
+> 3. En Build : réaliser étape par étape, vérifier dans le navigateur après chaque étape et utiliser `/undo` si besoin.
+> 4. Option : ajouter `check.py`, qui valide le fichier `questions.json`, et le faire exécuter par `remote-python`.
+> 5. Exporter la session et noter le nombre de tours et d'échecs d'`edit`.
+>
+> > [!success]- Correction : exemple de SPEC.md et grille
+> > ```
+> > # Quiz HTML
+> >
+> > ## But
+> > Une page index.html autonome (aucune bibliothèque) qui pose 5 questions à choix multiple
+> > sur un domaine d'ingénierie : ici le Génie électrique (GE) de l'INSA de Lyon
+> > (loi d'Ohm, puissance, condensateur, transformateur, diode).
+> >
+> > ## Données
+> > questions.json : [{"q": "...", "choix": ["a","b","c"], "bonne": 1}, ...]
+> > Les questions sont aussi recopiées dans index.html (ouverture sans serveur).
+> >
+> > ## Comportement
+> > - Une question à la fois, 3 boutons de réponse.
+> > - Après un clic : vert si juste, rouge sinon, bouton "Suivante".
+> > - À la fin : score "x / 5" et bouton "Recommencer".
+> >
+> > ## Contraintes
+> > - Moins de 150 lignes au total. Français. Pas de framework.
+> > ```
+> >
+> > | Critère | Points |
+> > |---|---|
+> > | Le quiz fonctionne et respecte la spécification | 6 |
+> > | `SPEC.md` et `AGENTS.md` clairs, courts et testables | 4 |
+> > | Plan découpé, étapes vérifiées une à une | 4 |
+> > | Analyse de l'export : tours, échecs, ce qui a amélioré le comportement | 4 |
+> > | Option `remote-python` réussie | 2 |
+> >
+> > Pour la discussion finale, faire réaliser le même quiz par un autre binôme en approche **agile**, sans `SPEC.md`, puis comparer le nombre de tours, la taille du contexte en fin de session et le respect des contraintes.
 
 > [!question] E18 · Boîte en papier de 5 cm × 5 cm avec couvercle lié (projet · 70 à 90 min)
 > Produire un patron imprimable, à l'échelle réelle, d'une boîte cubique de 5 cm de côté, dont le couvercle est attaché au dos de la boîte et fermé par un rabat glissé à l'avant. On découpe le patron, on le plie et on le colle : la boîte doit se fermer.

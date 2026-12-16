@@ -1290,7 +1290,7 @@ Exemple : *Lance 3 assistants pour comparer le prix des yaourts chez Auchan, Lec
 | 0:00–0:30 | Exercice G14 : retrouver son travail |
 | 0:30–1:00 | Exercice G15 : quand ça ne marche plus |
 | 1:00–1:15 | Exercice G16 : faire du ménage (sessions, serveur de fond, `/pair`) |
-| 1:15–2:50 | Projet au choix : P1 à P4 (quiz d'ingénierie, boîte en papier, emploi du temps, bioscience) |
+| 1:15–2:50 | Projet au choix : P1 à P5 (quiz d'ingénierie, boîte en papier, emploi du temps, bioscience, génie civil) |
 | 2:50–3:00 | Bilan : au fil de la conversation ou avec un cahier des charges ? |
 
 > [!question] G14 · Retrouver son travail (manipulation · 30 min)
@@ -1717,7 +1717,9 @@ Quatre projets, à mener en binôme en S4 ou en travail personnel. Ils suivent l
 ### Projets
 #généraliste
 
-Quatre projets à mener en binôme. Tous suivent la même démarche : on écrit d'abord ce que l'on veut, on fait préparer un plan, on avance par petites étapes et on vérifie le résultat avec un moyen qui ne dépend pas de l'IA (une règle graduée, un programme de contrôle).
+Cinq projets à mener en binôme. Tous suivent la même démarche : on écrit d'abord ce que l'on veut, on fait préparer un plan, on avance par petites étapes et on vérifie le résultat avec un moyen qui ne dépend pas de l'IA (une règle graduée, un programme de contrôle).
+
+Trois projets sont propres à une spécialité : P2 (génie mécanique, GM), P4 (biosciences, BS) et P5 (génie civil, GCU). Choisissez la vôtre pour n'afficher que ses projets ; P1 et P3 restent affichés pour tous.
 
 > [!note]
 > **À savoir.** Ces modèles sont mauvais en géométrie et en casse-tête. On ne leur demande donc pas de « trouver » la solution de tête : on leur fait fabriquer le fichier ou le programme qui la produit, et on vérifie.
@@ -1750,7 +1752,7 @@ Quatre projets à mener en binôme. Tous suivent la même démarche : on écrit 
 > > - Une question fausse dans le quiz rappelle que l'assistant rédige avec assurance même quand il se trompe : c'est à vous de vérifier le contenu.
 > > - La version « Informaticien » du cours détaille la même démarche (exercice E17), avec une grille de notation.
 
-> [!question] P2 · Une boîte en papier de 5 cm avec couvercle attaché (projet · 90 min)
+> [!question] P2 · Une boîte en papier de 5 cm avec couvercle attaché (projet · GM · 90 min)
 > Faire produire un patron à imprimer, à taille réelle, d'une boîte en forme de cube de 5 cm de côté. Le couvercle est attaché au dos de la boîte et se ferme par un rabat glissé à l'avant. On découpe, on plie, on colle : la boîte doit se fermer.
 >
 > ![[schemas/figure-g7a.svg]]
@@ -1827,7 +1829,7 @@ Quatre projets à mener en binôme. Tous suivent la même démarche : on écrit 
 > > - Essayez d'ajouter une absence qui rend l'emploi du temps impossible : le programme doit le dire clairement, plutôt que de produire un emploi du temps faux.
 > > - Le code complet des deux programmes se trouve dans la version « Informaticien » du cours (exercice E19).
 
-> [!question] P4 · Bioscience : analyser des séquences d'ADN (projet · 90 min)
+> [!question] P4 · Bioscience : analyser des séquences d'ADN (projet · BS · 90 min)
 > À faire en utilisant : [https://github.com/GPTomics/bioSkills](https://github.com/GPTomics/bioSkills).
 >
 > Ce dépôt rassemble des fiches de savoir-faire (skills, voir la séance 3) en biologie : lire des fichiers de séquences, calculer des statistiques, traduire un gène en protéine, etc. On en installe quelques-unes, puis on fait analyser trois courtes séquences d'ADN par l'assistant.
@@ -1857,6 +1859,73 @@ Quatre projets à mener en binôme. Tous suivent la même démarche : on écrit 
 > > - Protéines : `MAIVMGR`, `MKRISTTITTTITITTGNGAG` et `MEFLAKEFG`. Le motif `GAATTC` n'apparaît que dans `gene3`, aux positions 4 et 19.
 > > - La première séquence contient un « stop » au milieu. Si les deux programmes ne s'arrêtent pas au même endroit, c'est que le cahier des charges n'était pas assez précis : c'est justement ce que la vérification doit révéler.
 > > - N'installez pas toutes les fiches : chacune occupe un peu de la mémoire de travail de l'assistant. Le détail est dans la version « Informaticien » (exercice E20).
+
+> [!question] P5 · Génie civil : contrôler le calcul d'une poutre (projet · GCU · 90 min)
+> À faire en utilisant : [https://github.com/orhnch/engineering-agent-skills](https://github.com/orhnch/engineering-agent-skills) (la fiche `structural-results-check`).
+>
+> Un logiciel de calcul de structures ne plante presque jamais sur un modèle faux : il donne des résultats sûrs d'eux pour une charge saisie deux fois ou une poutre posée sur le mauvais axe. Cette fiche de savoir-faire (skill, voir la séance 3) apprend à l'assistant à contrôler ces résultats par des calculs « à la main » indépendants : équilibre des réactions, recalcul d'une poutre, vraisemblance. Elle apporte un petit programme de calcul et une table d'« empreintes d'erreurs » : quand deux valeurs ne concordent pas, leur rapport indique la cause probable (× 2 : une charge comptée deux fois ; une puissance de 10 : une erreur d'unité, etc.).
+>
+> **La situation**
+>
+> Un collègue a modélisé une poutre continue en acier, un profilé IPE 300 (E = 210 GPa) : deux travées de 6 m et 8 m, une articulation en A, des appuis simples en B (à 6 m de A) et en C (à 14 m). Deux cas de charge :
+>
+> - **G** : 15 kN/m sur toute la longueur, poids propre compris ;
+> - **Q** : une charge ponctuelle de 40 kN à 3 m de A.
+>
+> Il vous transmet ses résultats, qui contiennent **deux erreurs**. Dans un dossier `controle-poutre`, créez les deux fichiers suivants (vous-mêmes, ou en les dictant à l'assistant).
+>
+> `reactions.csv`, les réactions d'appui exportées du logiciel :
+>
+> ```
+> Joint,OutputCase,F1,F2,F3
+> A,G,0,0,57.500
+> B,G,0,0,266.875
+> C,G,0,0,95.625
+> A,Q,0,0,16.786
+> B,Q,0,0,25.625
+> C,Q,0,0,-2.411
+> ```
+>
+> `resultats.md`, ses autres résultats pour le cas Q :
+>
+> ```
+> Moment maximal en travée 1 : 50,36 kN·m
+> Moment sur l'appui B : -19,29 kN·m
+> Flèche maximale en travée 1 : 107,9 mm
+> ```
+>
+> **Étapes**
+>
+> 1. Ouvrez opencode dans `controle-poutre`, choisissez le modèle **Qwen 3.8** et demandez : *Récupère le dépôt https://github.com/orhnch/engineering-agent-skills dans ~/engineering-agent-skills et copie seulement le dossier skills/structural-results-check dans .agents/skills/ de ce dossier. Explique-moi ce que tu fais avant de lancer une commande.* Quittez et rouvrez opencode, puis vérifiez avec `/skills` que la fiche est reconnue. Parcourez son `SKILL.md` (en anglais) et son fichier `references/error-fingerprints.md`.
+> 2. Passez en mode Plan (<kbd>Shift</kbd>+<kbd>Tab</kbd>) et donnez la demande ci-dessous. Elle ne nomme pas la fiche : c'est sa description qui doit la déclencher. Passez ensuite en mode Build pour faire réaliser le plan.
+> 3. Pendant que l'assistant travaille, notez les calculs qu'il lance (le programme `check.py` de la fiche, avec `equilibrium`, `beam` ou `compare`). Faites-vous expliquer chaque écart trouvé.
+> 4. Refaites la même demande dans un dossier qui n'a pas la fiche, et comparez les deux conclusions.
+> 5. **À vous :** faites corriger les deux fichiers par l'assistant, puis relancez le contrôle. Il ne doit plus rester d'écart.
+>
+> ```
+> Un collègue a modélisé une poutre continue en IPE 300 (acier, E = 210 GPa) :
+> deux travées de 6 m et 8 m, articulation en A, appuis simples en B (x = 6 m)
+> et C (x = 14 m).
+> Cas G : 15 kN/m sur toute la longueur (poids propre compris).
+> Cas Q : 40 kN ponctuels à 3 m de A.
+> Ses résultats sont dans reactions.csv et resultats.md. Peut-on les utiliser ?
+> Réponds en français.
+> ```
+>
+> > [!success]- Ce qu'il faut obtenir
+> > | Grandeur | Modèle | Contrôle | Rapport | Conclusion |
+> > |---|---|---|---|---|
+> > | Somme des réactions, cas G | 420,0 kN | 210,0 kN (15 × 14) | **2** | Charge appliquée deux fois : résultats inutilisables |
+> > | Somme des réactions, cas Q | 40,0 kN | 40,0 kN | 1 | Concorde |
+> > | Réactions A / B / C, cas Q | 16,79 / 25,63 / −2,41 kN | idem | 1 | Concorde (C se soulève) |
+> > | Moment en travée 1, cas Q | 50,36 kN·m | 50,36 kN·m | 1 | Concorde |
+> > | Moment sur l'appui B, cas Q | −19,29 kN·m | −19,29 kN·m | 1 | Concorde |
+> > | Flèche en travée 1, cas Q | 107,9 mm | 7,8 mm | **13,8** | Section tournée : la poutre fléchit sur son axe faible |
+> >
+> > - **Deux erreurs, deux empreintes.** Le rapport 2 dans le cas G désigne une charge saisie deux fois. Le rapport 13,8 est celui des deux inerties de l'IPE 300 (8 356 cm⁴ contre 604 cm⁴) : le profilé est posé à plat.
+> > - La section tournée ne change ni les réactions ni les moments, car la poutre a la même section partout. Seule la flèche la trahit. Un simple contrôle de vraisemblance suffisait : une flèche de L/56 est absurde, on vise en général L/300.
+> > - La fiche impose son vocabulaire : l'assistant doit écrire que les résultats sont « cohérents avec un contrôle indépendant », jamais qu'ils sont « vérifiés ».
+> > - Sans la fiche, l'assistant recalcule souvent chaque travée comme une poutre isolée, ce qui est faux pour une poutre continue. Il signale des écarts sans en trouver la cause.
 
 ## Points à retenir
 

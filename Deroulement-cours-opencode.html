@@ -109,6 +109,7 @@ svg .face-acc{fill:var(--accent-soft);stroke:var(--accent);stroke-width:1.5;stro
 .switch button:hover{color:var(--fg)}
 .switch button[aria-pressed="true"]{background:var(--accent);color:var(--bg)}
 .switch button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.switch.spe{max-width:420px;margin-bottom:12px}
 @media (max-width:900px){.switch{max-width:340px}}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
 .grid2>*{min-width:0}
@@ -184,11 +185,18 @@ html{scroll-behavior:smooth}
     <li><a href="#gp-s4">4 · Reprendre et réparer</a></li>
   </ol>
   <p>Projets</p>
+  <div class="switch spe" role="group" aria-label="Spécialité des projets">
+    <button type="button" data-spe-set="tous" aria-pressed="true">Toutes</button>
+    <button type="button" data-spe-set="BS" aria-pressed="false" title="Biosciences">BS</button>
+    <button type="button" data-spe-set="GCU" aria-pressed="false" title="Génie civil et urbanisme">GCU</button>
+    <button type="button" data-spe-set="GM" aria-pressed="false" title="Génie mécanique">GM</button>
+  </div>
   <ol>
     <li><a href="#gp-p1">Quiz d'ingénierie</a></li>
-    <li><a href="#gp-p2">Boîte en papier</a></li>
+    <li data-spe="GM"><a href="#gp-p2">Boîte en papier</a></li>
     <li><a href="#gp-p3">Emploi du temps</a></li>
-    <li><a href="#gp-p4">Bioscience</a></li>
+    <li data-spe="BS"><a href="#gp-p4">Bioscience</a></li>
+    <li data-spe="GCU"><a href="#gp-p5">Génie civil</a></li>
   </ol>
   <p>Annexes</p>
   <ol>
@@ -2261,7 +2269,7 @@ Ne devine jamais le contenu d'une page que tu n'as pas lue.</code></pre>
 <tr><td class="t">0:00–0:30</td><td>Exercice G14 : retrouver son travail</td></tr>
 <tr><td class="t">0:30–1:00</td><td>Exercice G15 : quand ça ne marche plus</td></tr>
 <tr><td class="t">1:00–1:15</td><td>Exercice G16 : faire du ménage (sessions, serveur de fond, <code>/pair</code>)</td></tr>
-<tr><td class="t">1:15–2:50</td><td>Projet au choix : P1 à P4 (quiz d'ingénierie, boîte en papier, emploi du temps, bioscience)</td></tr>
+<tr><td class="t">1:15–2:50</td><td>Projet au choix : P1 à P5 (quiz d'ingénierie, boîte en papier, emploi du temps, bioscience, génie civil)</td></tr>
 <tr><td class="t">2:50–3:00</td><td>Bilan : au fil de la conversation ou avec un cahier des charges ?</td></tr>
 </tbody></table></div>
 
@@ -2314,7 +2322,14 @@ opencode session delete &lt;sessionId&gt;     # supprime la conversation qui por
 
 <!-- ============ GP PROJETS ============ -->
 <h2 id="gp-projets">Projets</h2>
-<p>Quatre projets à mener en binôme. Tous suivent la même démarche : on écrit d'abord ce que l'on veut, on fait préparer un plan, on avance par petites étapes et on vérifie le résultat avec un moyen qui ne dépend pas de l'IA (une règle graduée, un programme de contrôle).</p>
+<p>Cinq projets à mener en binôme. Tous suivent la même démarche : on écrit d'abord ce que l'on veut, on fait préparer un plan, on avance par petites étapes et on vérifie le résultat avec un moyen qui ne dépend pas de l'IA (une règle graduée, un programme de contrôle).</p>
+<p>Trois projets sont propres à une spécialité : P2 (génie mécanique, GM), P4 (biosciences, BS) et P5 (génie civil, GCU). Choisissez la vôtre pour n'afficher que ses projets ; P1 et P3 restent affichés pour tous.</p>
+<div class="switch spe" role="group" aria-label="Spécialité des projets">
+  <button type="button" data-spe-set="tous" aria-pressed="true">Toutes</button>
+  <button type="button" data-spe-set="BS" aria-pressed="false" title="Biosciences">BS</button>
+  <button type="button" data-spe-set="GCU" aria-pressed="false" title="Génie civil et urbanisme">GCU</button>
+  <button type="button" data-spe-set="GM" aria-pressed="false" title="Génie mécanique">GM</button>
+</div>
 <div class="note"><p><b>À savoir.</b> Ces modèles sont mauvais en géométrie et en casse-tête. On ne leur demande donc pas de « trouver » la solution de tête : on leur fait fabriquer le fichier ou le programme qui la produit, et on vérifie.</p></div>
 
 <div class="ex" id="gp-p1">
@@ -2346,8 +2361,8 @@ sur le génie électrique (loi d'Ohm, puissance, condensateur, transformateur, d
 </details>
 </div>
 
-<div class="ex" id="gp-p2">
-<h4><span class="id">P2</span> Une boîte en papier de 5 cm avec couvercle attaché <span class="lvl">projet · 90 min</span></h4>
+<div class="ex" id="gp-p2" data-spe="GM">
+<h4><span class="id">P2</span> Une boîte en papier de 5 cm avec couvercle attaché <span class="lvl">projet · GM · 90 min</span></h4>
 <p>Faire produire un patron à imprimer, à taille réelle, d'une boîte en forme de cube de 5 cm de côté. Le couvercle est attaché au dos de la boîte et se ferme par un rabat glissé à l'avant. On découpe, on plie, on colle : la boîte doit se fermer.</p>
 <figure class="duo" id="fig-g7">
 <svg viewBox="0 0 310 250" role="img" aria-label="Exemple : boîte cubique de 5 cm montée, couvercle ouvert, attaché au bord arrière, avec son rabat.">
@@ -2481,8 +2496,8 @@ Découpe = trait plein. Pli = trait pointillé.
 </details>
 </div>
 
-<div class="ex" id="gp-p4">
-<h4><span class="id">P4</span> Bioscience : analyser des séquences d'ADN <span class="lvl">projet · 90 min</span></h4>
+<div class="ex" id="gp-p4" data-spe="BS">
+<h4><span class="id">P4</span> Bioscience : analyser des séquences d'ADN <span class="lvl">projet · BS · 90 min</span></h4>
 <p>À faire en utilisant : <a href="https://github.com/GPTomics/bioSkills">https://github.com/GPTomics/bioSkills</a>.</p>
 <p>Ce dépôt rassemble des fiches de savoir-faire (skills, voir <a href="#gp-skills">la séance 3</a>) en biologie : lire des fichiers de séquences, calculer des statistiques, traduire un gène en protéine, etc. On en installe quelques-unes, puis on fait analyser trois courtes séquences d'ADN par l'assistant.</p>
 <h4>Le fichier fourni</h4>
@@ -2506,6 +2521,64 @@ ATGGAATTCCTGGCTAAAGAATTCGGTTAA</code></pre>
 <li>Protéines : <code>MAIVMGR</code>, <code>MKRISTTITTTITITTGNGAG</code> et <code>MEFLAKEFG</code>. Le motif <code>GAATTC</code> n'apparaît que dans <code>gene3</code>, aux positions 4 et 19.</li>
 <li>La première séquence contient un « stop » au milieu. Si les deux programmes ne s'arrêtent pas au même endroit, c'est que le cahier des charges n'était pas assez précis : c'est justement ce que la vérification doit révéler.</li>
 <li>N'installez pas toutes les fiches : chacune occupe un peu de la mémoire de travail de l'assistant. Le détail est dans la version « Informaticien » (exercice E20).</li>
+</ul>
+</details>
+</div>
+
+<div class="ex" id="gp-p5" data-spe="GCU">
+<h4><span class="id">P5</span> Génie civil : contrôler le calcul d'une poutre <span class="lvl">projet · GCU · 90 min</span></h4>
+<p>À faire en utilisant : <a href="https://github.com/orhnch/engineering-agent-skills">https://github.com/orhnch/engineering-agent-skills</a> (la fiche <code>structural-results-check</code>).</p>
+<p>Un logiciel de calcul de structures ne plante presque jamais sur un modèle faux : il donne des résultats sûrs d'eux pour une charge saisie deux fois ou une poutre posée sur le mauvais axe. Cette fiche de savoir-faire (skill, voir <a href="#gp-skills">la séance 3</a>) apprend à l'assistant à contrôler ces résultats par des calculs « à la main » indépendants : équilibre des réactions, recalcul d'une poutre, vraisemblance. Elle apporte un petit programme de calcul et une table d'« empreintes d'erreurs » : quand deux valeurs ne concordent pas, leur rapport indique la cause probable (× 2 : une charge comptée deux fois ; une puissance de 10 : une erreur d'unité, etc.).</p>
+<h4>La situation</h4>
+<p>Un collègue a modélisé une poutre continue en acier, un profilé IPE 300 (E = 210 GPa) : deux travées de 6 m et 8 m, une articulation en A, des appuis simples en B (à 6 m de A) et en C (à 14 m). Deux cas de charge :</p>
+<ul>
+<li><b>G</b> : 15 kN/m sur toute la longueur, poids propre compris ;</li>
+<li><b>Q</b> : une charge ponctuelle de 40 kN à 3 m de A.</li>
+</ul>
+<p>Il vous transmet ses résultats, qui contiennent <b>deux erreurs</b>. Dans un dossier <code>controle-poutre</code>, créez les deux fichiers suivants (vous-mêmes, ou en les dictant à l'assistant).</p>
+<p><code>reactions.csv</code>, les réactions d'appui exportées du logiciel :</p>
+<pre><code>Joint,OutputCase,F1,F2,F3
+A,G,0,0,57.500
+B,G,0,0,266.875
+C,G,0,0,95.625
+A,Q,0,0,16.786
+B,Q,0,0,25.625
+C,Q,0,0,-2.411</code></pre>
+<p><code>resultats.md</code>, ses autres résultats pour le cas Q :</p>
+<pre><code>Moment maximal en travée 1 : 50,36 kN·m
+Moment sur l'appui B : -19,29 kN·m
+Flèche maximale en travée 1 : 107,9 mm</code></pre>
+<h4>Étapes</h4>
+<ol>
+<li>Ouvrez opencode dans <code>controle-poutre</code>, choisissez le modèle <b>Qwen 3.8</b> et demandez : <i>Récupère le dépôt https://github.com/orhnch/engineering-agent-skills dans ~/engineering-agent-skills et copie seulement le dossier skills/structural-results-check dans .agents/skills/ de ce dossier. Explique-moi ce que tu fais avant de lancer une commande.</i> Quittez et rouvrez opencode, puis vérifiez avec <code>/skills</code> que la fiche est reconnue. Parcourez son <code>SKILL.md</code> (en anglais) et son fichier <code>references/error-fingerprints.md</code>.</li>
+<li>Passez en mode Plan (<kbd>Shift</kbd>+<kbd>Tab</kbd>) et donnez la demande ci-dessous. Elle ne nomme pas la fiche : c'est sa description qui doit la déclencher. Passez ensuite en mode Build pour faire réaliser le plan.</li>
+<li>Pendant que l'assistant travaille, notez les calculs qu'il lance (le programme <code>check.py</code> de la fiche, avec <code>equilibrium</code>, <code>beam</code> ou <code>compare</code>). Faites-vous expliquer chaque écart trouvé.</li>
+<li>Refaites la même demande dans un dossier qui n'a pas la fiche, et comparez les deux conclusions.</li>
+<li><b>À vous :</b> faites corriger les deux fichiers par l'assistant, puis relancez le contrôle. Il ne doit plus rester d'écart.</li>
+</ol>
+<pre><code>Un collègue a modélisé une poutre continue en IPE 300 (acier, E = 210 GPa) :
+deux travées de 6 m et 8 m, articulation en A, appuis simples en B (x = 6 m)
+et C (x = 14 m).
+Cas G : 15 kN/m sur toute la longueur (poids propre compris).
+Cas Q : 40 kN ponctuels à 3 m de A.
+Ses résultats sont dans reactions.csv et resultats.md. Peut-on les utiliser ?
+Réponds en français.</code></pre>
+<details><summary>Ce qu'il faut obtenir</summary>
+<div class="tbl"><table>
+<thead><tr><th>Grandeur</th><th>Modèle</th><th>Contrôle</th><th>Rapport</th><th>Conclusion</th></tr></thead>
+<tbody>
+<tr><td>Somme des réactions, cas G</td><td>420,0 kN</td><td>210,0 kN (15 × 14)</td><td><b>2</b></td><td>Charge appliquée deux fois : résultats inutilisables</td></tr>
+<tr><td>Somme des réactions, cas Q</td><td>40,0 kN</td><td>40,0 kN</td><td>1</td><td>Concorde</td></tr>
+<tr><td>Réactions A / B / C, cas Q</td><td>16,79 / 25,63 / −2,41 kN</td><td>idem</td><td>1</td><td>Concorde (C se soulève)</td></tr>
+<tr><td>Moment en travée 1, cas Q</td><td>50,36 kN·m</td><td>50,36 kN·m</td><td>1</td><td>Concorde</td></tr>
+<tr><td>Moment sur l'appui B, cas Q</td><td>−19,29 kN·m</td><td>−19,29 kN·m</td><td>1</td><td>Concorde</td></tr>
+<tr><td>Flèche en travée 1, cas Q</td><td>107,9 mm</td><td>7,8 mm</td><td><b>13,8</b></td><td>Section tournée : la poutre fléchit sur son axe faible</td></tr>
+</tbody></table></div>
+<ul>
+<li><b>Deux erreurs, deux empreintes.</b> Le rapport 2 dans le cas G désigne une charge saisie deux fois. Le rapport 13,8 est celui des deux inerties de l'IPE 300 (8 356 cm⁴ contre 604 cm⁴) : le profilé est posé à plat.</li>
+<li>La section tournée ne change ni les réactions ni les moments, car la poutre a la même section partout. Seule la flèche la trahit. Un simple contrôle de vraisemblance suffisait : une flèche de L/56 est absurde, on vise en général L/300.</li>
+<li>La fiche impose son vocabulaire : l'assistant doit écrire que les résultats sont « cohérents avec un contrôle indépendant », jamais qu'ils sont « vérifiés ».</li>
+<li>Sans la fiche, l'assistant recalcule souvent chaque travée comme une poutre isolée, ce qui est faux pour une poutre continue. Il signale des écarts sans en trouver la cause.</li>
 </ul>
 </details>
 </div>
@@ -2638,6 +2711,40 @@ ATGGAATTCCTGGCTAAAGAATTCGGTTAA</code></pre>
   });
 })();
 
+/* Spécialité : n'affiche que les projets de la spécialité choisie (version Généraliste) */
+(function () {
+  var KEY = 'cours-opencode-specialite';
+  function show(s, save) {
+    document.querySelectorAll('[data-spe]').forEach(function (el) {
+      el.hidden = s !== 'tous' && el.getAttribute('data-spe') !== s;
+    });
+    document.querySelectorAll('[data-spe-set]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-spe-set') === s));
+    });
+    if (save) { try { localStorage.setItem(KEY, s); } catch (e) {} }
+  }
+  function fromHash() {
+    var el = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+    var box = el ? el.closest('[data-spe]') : null;
+    return box && box.hidden ? box.getAttribute('data-spe') : null;
+  }
+  document.querySelectorAll('[data-spe-set]').forEach(function (b) {
+    b.addEventListener('click', function () { show(b.getAttribute('data-spe-set'), true); });
+  });
+  var s = null;
+  try { s = localStorage.getItem(KEY); } catch (e) {}
+  show(['BS', 'GCU', 'GM'].indexOf(s) >= 0 ? s : 'tous', false);
+  function suivre() {
+    var h = fromHash();
+    if (h) {
+      show(h, false);
+      document.getElementById(location.hash.slice(1)).scrollIntoView();
+    }
+  }
+  suivre();
+  window.addEventListener('hashchange', suivre);
+})();
+
 /* Sommaire : surligne la section en cours de lecture */
 (function () {
   var nav = document.querySelector('nav.toc');
@@ -2670,7 +2777,7 @@ ATGGAATTCCTGGCTAAAGAATTCGGTTAA</code></pre>
   window.addEventListener('scroll', demander, { passive: true });
   window.addEventListener('resize', demander);
   window.addEventListener('hashchange', demander);
-  document.querySelectorAll('[data-set]').forEach(function (b) { b.addEventListener('click', function () { setTimeout(maj, 0); }); });
+  document.querySelectorAll('[data-set],[data-spe-set]').forEach(function (b) { b.addEventListener('click', function () { setTimeout(maj, 0); }); });
   maj();
 })();
 </script>

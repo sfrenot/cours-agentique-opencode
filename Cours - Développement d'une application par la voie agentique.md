@@ -1290,7 +1290,7 @@ Exemple : *Lance 3 assistants pour comparer le prix des yaourts chez Auchan, Lec
 | 0:00–0:30 | Exercice G14 : retrouver son travail |
 | 0:30–1:00 | Exercice G15 : quand ça ne marche plus |
 | 1:00–1:15 | Exercice G16 : faire du ménage (sessions, serveur de fond, `/pair`) |
-| 1:15–2:50 | Projet au choix : P1 à P5 (quiz d'ingénierie, emploi du temps, boîte en papier, bioscience, génie civil) |
+| 1:15–2:50 | Projet au choix : P1 à P6 (quiz d'ingénierie, emploi du temps, boîte en papier, bioscience, génie civil) |
 | 2:50–3:00 | Bilan : au fil de la conversation ou avec un cahier des charges ? |
 
 > [!question] G14 · Retrouver son travail (manipulation · 30 min)
@@ -1717,7 +1717,7 @@ Quatre projets, à mener en binôme en S4 ou en travail personnel. Ils suivent l
 ### Projets
 #généraliste
 
-Cinq projets à mener en binôme. Tous suivent la même démarche : on écrit d'abord ce que l'on veut, on fait préparer un plan, on avance par petites étapes et on vérifie le résultat avec un moyen qui ne dépend pas de l'IA (une règle graduée, un programme de contrôle).
+Six projets à mener en binôme. Tous suivent la même démarche : on écrit d'abord ce que l'on veut, on fait préparer un plan, on avance par petites étapes et on vérifie le résultat avec un moyen qui ne dépend pas de l'IA (une règle graduée, un programme de contrôle).
 
 > [!note]
 > **À savoir.** Ces modèles sont mauvais en géométrie et en casse-tête. On ne leur demande donc pas de « trouver » la solution de tête : on leur fait fabriquer le fichier ou le programme qui la produit, et on vérifie.
@@ -1795,7 +1795,7 @@ Cinq projets à mener en binôme. Tous suivent la même démarche : on écrit d'
 
 #### Projets de spécialité
 
-Les trois projets suivants sont propres à une spécialité : P3 (génie mécanique, GM), P4 (biosciences, BS) et P5 (génie civil, GCU). Choisissez la vôtre pour n'afficher que ses projets.
+Les quatre projets suivants sont propres à une spécialité : P3 (génie mécanique, GM), P4 (biosciences, BS), P5 et P6 (génie civil, GCU). Choisissez la vôtre pour n'afficher que ses projets.
 
 > [!question] P3 · Une boîte en papier de 5 cm avec couvercle attaché (projet · GM · 90 min)
 > Faire produire un patron à imprimer, à taille réelle, d'une boîte en forme de cube de 5 cm de côté. Le couvercle est attaché au dos de la boîte et se ferme par un rabat glissé à l'avant. On découpe, on plie, on colle : la boîte doit se fermer.
@@ -1928,6 +1928,117 @@ Les trois projets suivants sont propres à une spécialité : P3 (génie mécani
 > > - La section tournée ne change ni les réactions ni les moments, car la poutre a la même section partout. Seule la flèche la trahit. Un simple contrôle de vraisemblance suffisait : une flèche de L/56 est absurde, on vise en général L/300.
 > > - La fiche impose son vocabulaire : l'assistant doit écrire que les résultats sont « cohérents avec un contrôle indépendant », jamais qu'ils sont « vérifiés ».
 > > - Sans la fiche, l'assistant recalcule souvent chaque travée comme une poutre isolée, ce qui est faux pour une poutre continue. Il signale des écarts sans en trouver la cause.
+
+> [!question] P6 · Génie civil : choisir les poutres d'une passerelle (projet · GCU · 90 min)
+> Une passerelle piétonne de 2 m de large repose sur deux poutres en acier S235, des profilés IPE posés sur deux appuis. Le bureau d'études veut savoir quel profilé choisir pour chaque portée, de 6 à 16 m par pas de 2 m, et quelle masse d'acier cela représente.
+>
+> Un modèle d'IA ne connaît pas de façon fiable les règles de calcul ni les caractéristiques des profilés : il les invente ou en oublie. Vous allez donc lui écrire trois fiches de savoir-faire (skills, voir la séance 3) : les charges, la vérification d'une poutre avec le catalogue des profilés, et le format de la note de calcul. Ce sont des **règles simplifiées**, inspirées des Eurocodes : ni déversement, ni effort tranchant, ni vibrations.
+>
+> **Les trois fiches**
+>
+> Dans un dossier `passerelle`, ouvrez opencode, choisissez le modèle **Qwen 3.8** et faites créer les fichiers suivants, comme en G10 (*Crée le fichier … avec exactement ce contenu :*).
+>
+> `.agents/skills/charges-passerelle/SKILL.md`
+>
+> ```
+> ---
+> name: charges-passerelle
+> description: Hypothèses de charges d'une passerelle piétonne et combinaisons ELU et ELS. À utiliser dès qu'on calcule les charges, le poids propre ou les combinaisons de charges d'une passerelle ou d'une poutre de passerelle.
+> ---
+> 1. Chaque poutre reprend une bande de 1 m de largeur de passerelle.
+> 2. Charges permanentes G (kN/m) : plancher 0,5 kN/m² × 1 m, plus le poids
+>    propre du profilé : masse (kg/m) × 9,81 / 1000.
+> 3. Charge d'exploitation piétonne Q : 5 kN/m² × 1 m = 5 kN/m.
+> 4. Combinaisons : ELU p = 1,35 G + 1,5 Q ; ELS p = G + Q.
+> 5. Indique toujours les valeurs de G, Q, p ELU et p ELS utilisées.
+> ```
+>
+> `.agents/skills/verif-poutre-acier/SKILL.md`
+>
+> ```
+> ---
+> name: verif-poutre-acier
+> description: Vérifie et choisit un profilé IPE en acier S235 pour une poutre sur deux appuis chargée uniformément. À utiliser dès qu'on dimensionne, choisit ou vérifie une poutre IPE, un profilé en acier ou une flèche.
+> ---
+> 1. Les profilés autorisés et leurs caractéristiques sont dans le fichier
+>    ipe.csv, à côté de ce fichier. N'utilise jamais d'autre valeur.
+> 2. Moment maximal : M = p ELU × L² / 8 (kN·m).
+> 3. Résistance : σ = M / Wel ≤ 235 MPa (M en N·mm, Wel en mm³).
+> 4. Flèche : f = 5 × p ELS × L⁴ / (384 × E × I), avec E = 210 000 MPa.
+>    Il faut f ≤ L / 300.
+> 5. Le poids propre dépend du profilé : recalcule les charges pour chaque
+>    profilé essayé.
+> 6. Retiens le plus petit IPE du fichier qui passe les deux vérifications,
+>    et indique quel critère est le plus proche de sa limite.
+> ```
+>
+> `.agents/skills/verif-poutre-acier/ipe.csv` : une fiche peut aussi transporter des données, pas seulement des consignes.
+>
+> ```
+> profil,Iy_cm4,Wel_cm3,masse_kg_m
+> IPE 160,869,109,15.8
+> IPE 180,1317,146,18.8
+> IPE 200,1943,194,22.4
+> IPE 220,2772,252,26.2
+> IPE 240,3892,324,30.7
+> IPE 270,5790,429,36.1
+> IPE 300,8356,557,42.2
+> IPE 330,11770,713,49.1
+> IPE 360,16270,904,57.1
+> IPE 400,23130,1156,66.3
+> IPE 450,33740,1500,77.6
+> IPE 500,48200,1928,90.7
+> IPE 550,67120,2441,106.0
+> IPE 600,92080,3069,122.0
+> ```
+>
+> `.agents/skills/note-de-calcul/SKILL.md`
+>
+> ```
+> ---
+> name: note-de-calcul
+> description: Format d'une note de calcul de pré-dimensionnement. À utiliser dès qu'on rédige une note de calcul, un rapport de dimensionnement ou une synthèse de résultats de structure.
+> ---
+> 1. Un titre, puis un paragraphe « Hypothèses » : charges, matériau, limites.
+> 2. Un tableau, une ligne par portée : portée, profilé, M (kN·m), σ (MPa),
+>    taux en résistance (%), flèche (mm), limite L/300 (mm), taux en
+>    flèche (%), critère dimensionnant.
+> 3. Unités SI ; une décimale pour M et la flèche, aucune pour σ et les taux.
+> 4. Une conclusion de trois phrases au plus.
+> 5. Termine par : « Pré-dimensionnement, à faire valider par un ingénieur. »
+> ```
+>
+> **Étapes**
+>
+> 1. Quittez et rouvrez opencode, puis vérifiez avec `/skills` que les trois fiches sont reconnues.
+> 2. Passez en mode Plan (<kbd>Shift</kbd>+<kbd>Tab</kbd>) et donnez la demande ci-dessous. Relisez le plan : il doit s'appuyer sur les trois fiches. Passez ensuite en mode Build pour le faire réaliser.
+> 3. Pendant que l'assistant travaille, repérez le moment où il charge chaque fiche. Ouvrez ensuite `note.md` et le graphique.
+> 4. Recommencez dans un dossier `passerelle-sans`, qui n'a pas les fiches, et comparez les profilés choisis.
+> 5. **À vous :** refaites le calcul pour une passerelle de 3 m de large (chaque poutre reprend alors 1,5 m). Quelle fiche faut-il modifier ?
+>
+> ```
+> Pour une passerelle piétonne de 2 m de large portée par deux poutres IPE,
+> portées de 6 à 16 m par pas de 2 m : choisis le profilé de chaque portée,
+> écris un programme Python qui fait le calcul, produis resultats.csv, un
+> graphique tonnage-acier.png (masse d'acier des deux poutres en fonction de
+> la portée) et la note de calcul note.md.
+> ```
+>
+> > [!success]- Ce qu'il faut obtenir
+> > | Portée | Profilé | M (kN·m) | Taux en résistance | Flèche / limite | Acier, deux poutres |
+> > |---|---|---|---|---|---|
+> > | 6 m | IPE 220 | 38,3 | 65 % | 16,7 / 20,0 mm (83 %) | 314 kg |
+> > | 8 m | IPE 270 | 69,2 | 69 % | 25,7 / 26,7 mm (96 %) | 578 kg |
+> > | 10 m | IPE 330 | 110,3 | 66 % | 31,5 / 33,3 mm (95 %) | 982 kg |
+> > | 12 m | IPE 400 | 163,0 | 60 % | 34,2 / 40,0 mm (85 %) | 1 591 kg |
+> > | 14 m | IPE 450 | 225,5 | 64 % | 44,2 / 46,7 mm (95 %) | 2 173 kg |
+> > | 16 m | IPE 550 | 306,5 | 53 % | 39,6 / 53,3 mm (74 %) | 3 392 kg |
+> >
+> > - **C'est la flèche qui décide**, à toutes les portées : la résistance n'est utilisée qu'aux deux tiers environ. La note de calcul doit le dire.
+> > - La masse d'acier croît bien plus vite que la portée : la portée est multipliée par 2,7, la masse par 11.
+> > - Avec les fiches, l'assistant les charge avant d'écrire le programme, et le format de la note est le même d'un essai à l'autre.
+> > - Sans les fiches, on voit souvent des caractéristiques de profilés inventées, le poids propre oublié, ou la seule résistance vérifiée : les profilés choisis sont alors trop petits.
+> > - Pour la passerelle de 3 m, seule la fiche `charges-passerelle` change (bande de 1,5 m) : les autres fiches restent valables.
 
 ## Points à retenir
 

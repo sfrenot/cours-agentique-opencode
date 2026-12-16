@@ -1290,7 +1290,7 @@ Exemple : *Lance 3 assistants pour comparer le prix des yaourts chez Auchan, Lec
 | 0:00–0:30 | Exercice G14 : retrouver son travail |
 | 0:30–1:00 | Exercice G15 : quand ça ne marche plus |
 | 1:00–1:15 | Exercice G16 : faire du ménage (sessions, serveur de fond, `/pair`) |
-| 1:15–2:50 | Projet au choix : P1 à P5 (quiz d'ingénierie, boîte en papier, emploi du temps, bioscience, génie civil) |
+| 1:15–2:50 | Projet au choix : P1 à P5 (quiz d'ingénierie, emploi du temps, boîte en papier, bioscience, génie civil) |
 | 2:50–3:00 | Bilan : au fil de la conversation ou avec un cahier des charges ? |
 
 > [!question] G14 · Retrouver son travail (manipulation · 30 min)
@@ -1719,8 +1719,6 @@ Quatre projets, à mener en binôme en S4 ou en travail personnel. Ils suivent l
 
 Cinq projets à mener en binôme. Tous suivent la même démarche : on écrit d'abord ce que l'on veut, on fait préparer un plan, on avance par petites étapes et on vérifie le résultat avec un moyen qui ne dépend pas de l'IA (une règle graduée, un programme de contrôle).
 
-Trois projets sont propres à une spécialité : P2 (génie mécanique, GM), P4 (biosciences, BS) et P5 (génie civil, GCU). Choisissez la vôtre pour n'afficher que ses projets ; P1 et P3 restent affichés pour tous.
-
 > [!note]
 > **À savoir.** Ces modèles sont mauvais en géométrie et en casse-tête. On ne leur demande donc pas de « trouver » la solution de tête : on leur fait fabriquer le fichier ou le programme qui la produit, et on vérifie.
 
@@ -1752,41 +1750,7 @@ Trois projets sont propres à une spécialité : P2 (génie mécanique, GM), P4 
 > > - Une question fausse dans le quiz rappelle que l'assistant rédige avec assurance même quand il se trompe : c'est à vous de vérifier le contenu.
 > > - La version « Informaticien » du cours détaille la même démarche (exercice E17), avec une grille de notation.
 
-> [!question] P2 · Une boîte en papier de 5 cm avec couvercle attaché (projet · GM · 90 min)
-> Faire produire un patron à imprimer, à taille réelle, d'une boîte en forme de cube de 5 cm de côté. Le couvercle est attaché au dos de la boîte et se ferme par un rabat glissé à l'avant. On découpe, on plie, on colle : la boîte doit se fermer.
->
-> ![[schemas/figure-g7a.svg]]
-> ![[schemas/figure-g7b.svg]]
-> **Figure G7 · La boîte et son patron.** À gauche, la boîte montée, couvercle ouvert. À droite, son patron : traits pleins à découper, pointillés à plier. Les quatre pattes « colle » se collent à l'intérieur du dos et de l'avant.
->
-> **Étapes**
->
-> 1. Demandez à l'assistant de créer un fichier `SPEC.md` (votre cahier des charges) contenant le tableau des pièces ci-dessous.
-> 2. Demandez : *À partir de SPEC.md, crée patron.svg. Commence seulement par le carré du fond.* Récupérez le fichier comme en G2, imprimez-le en « taille réelle » et mesurez à la règle : le carré doit faire 5 cm.
-> 3. Faites ajouter les autres pièces une à une, en vérifiant à chaque fois.
-> 4. Imprimez, découpez, pliez, collez. Notez ce qui ne s'emboîte pas.
->
-> > [!success]- Le tableau des pièces à fournir à l'assistant
-> > ```
-> > # Patron de boîte 5 cm avec couvercle attaché
-> > Unités : millimètres. Fichier SVG : width="160mm" height="222mm" viewBox="0 0 160 222".
-> > Découpe = trait plein. Pli = trait pointillé.
-> >
-> > | Pièce      | Position : gauche, haut, largeur, hauteur      |
-> > |------------|------------------------------------------------|
-> > | couvercle  | 55, 15, 50, 50                                 |
-> > | dos        | 55, 65, 50, 50                                 |
-> > | fond       | 55, 115, 50, 50                                |
-> > | avant      | 55, 165, 50, 50                                |
-> > | côté gauche| 5, 115, 50, 50                                 |
-> > | côté droit | 105, 115, 50, 50                               |
-> > | rabat      | trapèze (57,15) (61,5) (99,5) (103,15)        |
-> > | pattes     | trapèzes de 10 mm en haut et en bas des côtés  |
-> > ```
-> >
-> > Pourquoi donner les positions ? Un petit modèle ne sait pas « imaginer » un patron, mais il recopie très bien un tableau. Erreurs fréquentes : un dessin en pixels au lieu de millimètres (la boîte imprimée n'a pas la bonne taille), un couvercle attaché au fond au lieu du dos, des pattes de collage oubliées, une impression réduite par le navigateur. La règle graduée détecte trois de ces quatre erreurs.
-
-> [!question] P3 · L'emploi du temps d'un département (projet · 2 × 90 min)
+> [!question] P2 · L'emploi du temps d'un département (projet · 2 × 90 min)
 > Construire l'emploi du temps d'une semaine pour plusieurs groupes d'étudiants, à partir de trois tableaux : les cours, les salles et les absences des enseignants. Les contraintes ci-dessous sont un exemple. Elles seront remplacées par celles du département.
 >
 > **Les règles à respecter (exemple)**
@@ -1828,6 +1792,44 @@ Trois projets sont propres à une spécialité : P2 (génie mécanique, GM), P4 
 > > - Pourquoi deux programmes, écrits dans deux conversations différentes ? Si le même raisonnement construit et vérifie, il risque de faire deux fois la même erreur. Une conversation vierge donne un regard neuf.
 > > - Essayez d'ajouter une absence qui rend l'emploi du temps impossible : le programme doit le dire clairement, plutôt que de produire un emploi du temps faux.
 > > - Le code complet des deux programmes se trouve dans la version « Informaticien » du cours (exercice E19).
+
+#### Projets de spécialité
+
+Les trois projets suivants sont propres à une spécialité : P3 (génie mécanique, GM), P4 (biosciences, BS) et P5 (génie civil, GCU). Choisissez la vôtre pour n'afficher que ses projets.
+
+> [!question] P3 · Une boîte en papier de 5 cm avec couvercle attaché (projet · GM · 90 min)
+> Faire produire un patron à imprimer, à taille réelle, d'une boîte en forme de cube de 5 cm de côté. Le couvercle est attaché au dos de la boîte et se ferme par un rabat glissé à l'avant. On découpe, on plie, on colle : la boîte doit se fermer.
+>
+> ![[schemas/figure-g7a.svg]]
+> ![[schemas/figure-g7b.svg]]
+> **Figure G7 · La boîte et son patron.** À gauche, la boîte montée, couvercle ouvert. À droite, son patron : traits pleins à découper, pointillés à plier. Les quatre pattes « colle » se collent à l'intérieur du dos et de l'avant.
+>
+> **Étapes**
+>
+> 1. Demandez à l'assistant de créer un fichier `SPEC.md` (votre cahier des charges) contenant le tableau des pièces ci-dessous.
+> 2. Demandez : *À partir de SPEC.md, crée patron.svg. Commence seulement par le carré du fond.* Récupérez le fichier comme en G2, imprimez-le en « taille réelle » et mesurez à la règle : le carré doit faire 5 cm.
+> 3. Faites ajouter les autres pièces une à une, en vérifiant à chaque fois.
+> 4. Imprimez, découpez, pliez, collez. Notez ce qui ne s'emboîte pas.
+>
+> > [!success]- Le tableau des pièces à fournir à l'assistant
+> > ```
+> > # Patron de boîte 5 cm avec couvercle attaché
+> > Unités : millimètres. Fichier SVG : width="160mm" height="222mm" viewBox="0 0 160 222".
+> > Découpe = trait plein. Pli = trait pointillé.
+> >
+> > | Pièce      | Position : gauche, haut, largeur, hauteur      |
+> > |------------|------------------------------------------------|
+> > | couvercle  | 55, 15, 50, 50                                 |
+> > | dos        | 55, 65, 50, 50                                 |
+> > | fond       | 55, 115, 50, 50                                |
+> > | avant      | 55, 165, 50, 50                                |
+> > | côté gauche| 5, 115, 50, 50                                 |
+> > | côté droit | 105, 115, 50, 50                               |
+> > | rabat      | trapèze (57,15) (61,5) (99,5) (103,15)        |
+> > | pattes     | trapèzes de 10 mm en haut et en bas des côtés  |
+> > ```
+> >
+> > Pourquoi donner les positions ? Un petit modèle ne sait pas « imaginer » un patron, mais il recopie très bien un tableau. Erreurs fréquentes : un dessin en pixels au lieu de millimètres (la boîte imprimée n'a pas la bonne taille), un couvercle attaché au fond au lieu du dos, des pattes de collage oubliées, une impression réduite par le navigateur. La règle graduée détecte trois de ces quatre erreurs.
 
 > [!question] P4 · Bioscience : analyser des séquences d'ADN (projet · BS · 90 min)
 > À faire en utilisant : [https://github.com/GPTomics/bioSkills](https://github.com/GPTomics/bioSkills).

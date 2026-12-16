@@ -185,6 +185,11 @@ html{scroll-behavior:smooth}
     <li><a href="#gp-s4">4 · Reprendre et réparer</a></li>
   </ol>
   <p>Projets</p>
+  <ol>
+    <li><a href="#gp-p1">Quiz d'ingénierie</a></li>
+    <li><a href="#gp-p2">Emploi du temps</a></li>
+  </ol>
+  <p>Projets de spécialité</p>
   <div class="switch spe" role="group" aria-label="Spécialité des projets">
     <button type="button" data-spe-set="tous" aria-pressed="true">Toutes</button>
     <button type="button" data-spe-set="BS" aria-pressed="false" title="Biosciences">BS</button>
@@ -192,9 +197,7 @@ html{scroll-behavior:smooth}
     <button type="button" data-spe-set="GM" aria-pressed="false" title="Génie mécanique">GM</button>
   </div>
   <ol>
-    <li><a href="#gp-p1">Quiz d'ingénierie</a></li>
-    <li data-spe="GM"><a href="#gp-p2">Boîte en papier</a></li>
-    <li><a href="#gp-p3">Emploi du temps</a></li>
+    <li data-spe="GM"><a href="#gp-p3">Boîte en papier</a></li>
     <li data-spe="BS"><a href="#gp-p4">Bioscience</a></li>
     <li data-spe="GCU"><a href="#gp-p5">Génie civil</a></li>
   </ol>
@@ -2269,7 +2272,7 @@ Ne devine jamais le contenu d'une page que tu n'as pas lue.</code></pre>
 <tr><td class="t">0:00–0:30</td><td>Exercice G14 : retrouver son travail</td></tr>
 <tr><td class="t">0:30–1:00</td><td>Exercice G15 : quand ça ne marche plus</td></tr>
 <tr><td class="t">1:00–1:15</td><td>Exercice G16 : faire du ménage (sessions, serveur de fond, <code>/pair</code>)</td></tr>
-<tr><td class="t">1:15–2:50</td><td>Projet au choix : P1 à P5 (quiz d'ingénierie, boîte en papier, emploi du temps, bioscience, génie civil)</td></tr>
+<tr><td class="t">1:15–2:50</td><td>Projet au choix : P1 à P5 (quiz d'ingénierie, emploi du temps, boîte en papier, bioscience, génie civil)</td></tr>
 <tr><td class="t">2:50–3:00</td><td>Bilan : au fil de la conversation ou avec un cahier des charges ?</td></tr>
 </tbody></table></div>
 
@@ -2323,13 +2326,6 @@ opencode session delete &lt;sessionId&gt;     # supprime la conversation qui por
 <!-- ============ GP PROJETS ============ -->
 <h2 id="gp-projets">Projets</h2>
 <p>Cinq projets à mener en binôme. Tous suivent la même démarche : on écrit d'abord ce que l'on veut, on fait préparer un plan, on avance par petites étapes et on vérifie le résultat avec un moyen qui ne dépend pas de l'IA (une règle graduée, un programme de contrôle).</p>
-<p>Trois projets sont propres à une spécialité : P2 (génie mécanique, GM), P4 (biosciences, BS) et P5 (génie civil, GCU). Choisissez la vôtre pour n'afficher que ses projets ; P1 et P3 restent affichés pour tous.</p>
-<div class="switch spe" role="group" aria-label="Spécialité des projets">
-  <button type="button" data-spe-set="tous" aria-pressed="true">Toutes</button>
-  <button type="button" data-spe-set="BS" aria-pressed="false" title="Biosciences">BS</button>
-  <button type="button" data-spe-set="GCU" aria-pressed="false" title="Génie civil et urbanisme">GCU</button>
-  <button type="button" data-spe-set="GM" aria-pressed="false" title="Génie mécanique">GM</button>
-</div>
 <div class="note"><p><b>À savoir.</b> Ces modèles sont mauvais en géométrie et en casse-tête. On ne leur demande donc pas de « trouver » la solution de tête : on leur fait fabriquer le fichier ou le programme qui la produit, et on vérifie.</p></div>
 
 <div class="ex" id="gp-p1">
@@ -2361,8 +2357,66 @@ sur le génie électrique (loi d'Ohm, puissance, condensateur, transformateur, d
 </details>
 </div>
 
-<div class="ex" id="gp-p2" data-spe="GM">
-<h4><span class="id">P2</span> Une boîte en papier de 5 cm avec couvercle attaché <span class="lvl">projet · GM · 90 min</span></h4>
+<div class="ex" id="gp-p2">
+<h4><span class="id">P2</span> L'emploi du temps d'un département <span class="lvl">projet · 2 × 90 min</span></h4>
+<p>Construire l'emploi du temps d'une semaine pour plusieurs groupes d'étudiants, à partir de trois tableaux : les cours, les salles et les absences des enseignants. Les contraintes ci-dessous sont un exemple. Elles seront remplacées par celles du département.</p>
+<h4>Les règles à respecter (exemple)</h4>
+<ul>
+<li>Du lundi au vendredi, 4 créneaux par jour : 8 h, 10 h 15, 14 h, 16 h 15.</li>
+<li>Un groupe, un enseignant ou une salle ne peut pas être à deux endroits au même créneau.</li>
+<li>Les TP ont lieu en salle de TP, les TD en salle de TD.</li>
+<li>Un enseignant n'a pas cours quand il est absent.</li>
+<li>Un groupe a au plus une séance d'une même matière par jour.</li>
+</ul>
+<h4>Les tableaux fournis</h4>
+<p>Ce sont de simples tableaux au format CSV, que l'on peut ouvrir et enregistrer avec Excel ou LibreOffice :</p>
+<div class="grid2">
+<div class="tbl"><table>
+<thead><tr><th>Groupe</th><th>Matière</th><th>Enseignant</th><th>Salle</th><th>Séances</th></tr></thead>
+<tbody>
+<tr><td>3TC-G1</td><td>Réseaux</td><td>Martin</td><td>TP</td><td>2</td></tr>
+<tr><td>3TC-G1</td><td>Programmation</td><td>Bernard</td><td>TP</td><td>2</td></tr>
+<tr><td>3TC-G1</td><td>Maths</td><td>Petit</td><td>TD</td><td>2</td></tr>
+<tr><td colspan="5">… même chose pour 3TC-G2, puis 4TC-G1 : Systèmes et IA</td></tr>
+</tbody></table></div>
+<div class="tbl"><table>
+<thead><tr><th>Absences</th><th>Jour</th><th>Créneau</th></tr></thead>
+<tbody>
+<tr><td>Martin</td><td>Lundi</td><td>8 h</td></tr>
+<tr><td>Martin</td><td>Mercredi</td><td>14 h</td></tr>
+<tr><td>Bernard</td><td>Vendredi</td><td>16 h 15</td></tr>
+<tr><td>Petit</td><td>Mardi</td><td>10 h 15</td></tr>
+</tbody></table></div>
+</div>
+<h4>Étapes</h4>
+<ol>
+<li>Faites écrire par l'assistant un cahier des charges, <code>SPEC.md</code>, qui reprend les règles ci-dessus en phrases simples.</li>
+<li>Demandez <b>un programme</b> qui construit l'emploi du temps à partir des tableaux. Ne demandez pas à l'assistant de le construire de tête : il se tromperait.</li>
+<li>Faites exécuter ce programme par l'assistant de calcul (vu en G13).</li>
+<li>Démarrez une <b>nouvelle conversation</b> avec <code>/clear</code> et demandez un <b>second programme</b> qui vérifie chaque règle sur le résultat, à partir du seul <code>SPEC.md</code>.</li>
+<li>Demandez enfin une page web qui affiche l'emploi du temps de chaque groupe sous forme de grille.</li>
+</ol>
+<details><summary>Ce qu'il faut obtenir</summary>
+<ul>
+<li>Avec les tableaux d'exemple, le premier programme place les 16 séances, et le second annonce « aucune règle violée ».</li>
+<li>Pourquoi deux programmes, écrits dans deux conversations différentes ? Si le même raisonnement construit et vérifie, il risque de faire deux fois la même erreur. Une conversation vierge donne un regard neuf.</li>
+<li>Essayez d'ajouter une absence qui rend l'emploi du temps impossible : le programme doit le dire clairement, plutôt que de produire un emploi du temps faux.</li>
+<li>Le code complet des deux programmes se trouve dans la version « Informaticien » du cours (exercice E19).</li>
+</ul>
+</details>
+</div>
+
+<h3 id="gp-projets-spe">Projets de spécialité</h3>
+<p>Les trois projets suivants sont propres à une spécialité : P3 (génie mécanique, GM), P4 (biosciences, BS) et P5 (génie civil, GCU). Choisissez la vôtre pour n'afficher que ses projets.</p>
+<div class="switch spe" role="group" aria-label="Spécialité des projets">
+  <button type="button" data-spe-set="tous" aria-pressed="true">Toutes</button>
+  <button type="button" data-spe-set="BS" aria-pressed="false" title="Biosciences">BS</button>
+  <button type="button" data-spe-set="GCU" aria-pressed="false" title="Génie civil et urbanisme">GCU</button>
+  <button type="button" data-spe-set="GM" aria-pressed="false" title="Génie mécanique">GM</button>
+</div>
+
+<div class="ex" id="gp-p3" data-spe="GM">
+<h4><span class="id">P3</span> Une boîte en papier de 5 cm avec couvercle attaché <span class="lvl">projet · GM · 90 min</span></h4>
 <p>Faire produire un patron à imprimer, à taille réelle, d'une boîte en forme de cube de 5 cm de côté. Le couvercle est attaché au dos de la boîte et se ferme par un rabat glissé à l'avant. On découpe, on plie, on colle : la boîte doit se fermer.</p>
 <figure class="duo" id="fig-g7">
 <svg viewBox="0 0 310 250" role="img" aria-label="Exemple : boîte cubique de 5 cm montée, couvercle ouvert, attaché au bord arrière, avec son rabat.">
@@ -2444,55 +2498,6 @@ Découpe = trait plein. Pli = trait pointillé.
 | rabat      | trapèze (57,15) (61,5) (99,5) (103,15)        |
 | pattes     | trapèzes de 10 mm en haut et en bas des côtés  |</code></pre>
 <p>Pourquoi donner les positions ? Un petit modèle ne sait pas « imaginer » un patron, mais il recopie très bien un tableau. Erreurs fréquentes : un dessin en pixels au lieu de millimètres (la boîte imprimée n'a pas la bonne taille), un couvercle attaché au fond au lieu du dos, des pattes de collage oubliées, une impression réduite par le navigateur. La règle graduée détecte trois de ces quatre erreurs.</p>
-</details>
-</div>
-
-<div class="ex" id="gp-p3">
-<h4><span class="id">P3</span> L'emploi du temps d'un département <span class="lvl">projet · 2 × 90 min</span></h4>
-<p>Construire l'emploi du temps d'une semaine pour plusieurs groupes d'étudiants, à partir de trois tableaux : les cours, les salles et les absences des enseignants. Les contraintes ci-dessous sont un exemple. Elles seront remplacées par celles du département.</p>
-<h4>Les règles à respecter (exemple)</h4>
-<ul>
-<li>Du lundi au vendredi, 4 créneaux par jour : 8 h, 10 h 15, 14 h, 16 h 15.</li>
-<li>Un groupe, un enseignant ou une salle ne peut pas être à deux endroits au même créneau.</li>
-<li>Les TP ont lieu en salle de TP, les TD en salle de TD.</li>
-<li>Un enseignant n'a pas cours quand il est absent.</li>
-<li>Un groupe a au plus une séance d'une même matière par jour.</li>
-</ul>
-<h4>Les tableaux fournis</h4>
-<p>Ce sont de simples tableaux au format CSV, que l'on peut ouvrir et enregistrer avec Excel ou LibreOffice :</p>
-<div class="grid2">
-<div class="tbl"><table>
-<thead><tr><th>Groupe</th><th>Matière</th><th>Enseignant</th><th>Salle</th><th>Séances</th></tr></thead>
-<tbody>
-<tr><td>3TC-G1</td><td>Réseaux</td><td>Martin</td><td>TP</td><td>2</td></tr>
-<tr><td>3TC-G1</td><td>Programmation</td><td>Bernard</td><td>TP</td><td>2</td></tr>
-<tr><td>3TC-G1</td><td>Maths</td><td>Petit</td><td>TD</td><td>2</td></tr>
-<tr><td colspan="5">… même chose pour 3TC-G2, puis 4TC-G1 : Systèmes et IA</td></tr>
-</tbody></table></div>
-<div class="tbl"><table>
-<thead><tr><th>Absences</th><th>Jour</th><th>Créneau</th></tr></thead>
-<tbody>
-<tr><td>Martin</td><td>Lundi</td><td>8 h</td></tr>
-<tr><td>Martin</td><td>Mercredi</td><td>14 h</td></tr>
-<tr><td>Bernard</td><td>Vendredi</td><td>16 h 15</td></tr>
-<tr><td>Petit</td><td>Mardi</td><td>10 h 15</td></tr>
-</tbody></table></div>
-</div>
-<h4>Étapes</h4>
-<ol>
-<li>Faites écrire par l'assistant un cahier des charges, <code>SPEC.md</code>, qui reprend les règles ci-dessus en phrases simples.</li>
-<li>Demandez <b>un programme</b> qui construit l'emploi du temps à partir des tableaux. Ne demandez pas à l'assistant de le construire de tête : il se tromperait.</li>
-<li>Faites exécuter ce programme par l'assistant de calcul (vu en G13).</li>
-<li>Démarrez une <b>nouvelle conversation</b> avec <code>/clear</code> et demandez un <b>second programme</b> qui vérifie chaque règle sur le résultat, à partir du seul <code>SPEC.md</code>.</li>
-<li>Demandez enfin une page web qui affiche l'emploi du temps de chaque groupe sous forme de grille.</li>
-</ol>
-<details><summary>Ce qu'il faut obtenir</summary>
-<ul>
-<li>Avec les tableaux d'exemple, le premier programme place les 16 séances, et le second annonce « aucune règle violée ».</li>
-<li>Pourquoi deux programmes, écrits dans deux conversations différentes ? Si le même raisonnement construit et vérifie, il risque de faire deux fois la même erreur. Une conversation vierge donne un regard neuf.</li>
-<li>Essayez d'ajouter une absence qui rend l'emploi du temps impossible : le programme doit le dire clairement, plutôt que de produire un emploi du temps faux.</li>
-<li>Le code complet des deux programmes se trouve dans la version « Informaticien » du cours (exercice E19).</li>
-</ul>
 </details>
 </div>
 
